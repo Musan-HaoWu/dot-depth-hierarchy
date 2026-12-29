@@ -66,4 +66,6 @@ To reuse prebuilt dependencies, set `MATHLIB_PACKAGES_DIR` to an absolute Lake p
 
 The [compiler output](verification/single-4.33.1.log) and [dependency inspection](verification/trace-single.log) report only `propext`, `Classical.choice` and `Quot.sound`. The theorem has no `sorry` dependency. The [fresh kernel replay](verification/leanchecker-fresh.log) exited with status 0. These logs record local verification.
 
-The two modules in [Definitions/](Definitions/) are unchanged public definitions from Formalpedia. The proof does not import the open problem template. See [NOTICE.md](NOTICE.md) and [LICENSE.formalpedia](LICENSE.formalpedia) for provenance and license scope.
+The original Lean formalization, build and verification scripts, and accompanying documentation are licensed under the [Apache License, Version 2.0](../LICENSE).
+
+The two modules in [Definitions/](Definitions/) are unchanged public definitions from Formalpedia. The proof does not import the open problem template. See [NOTICE.md](NOTICE.md) for attribution and [LICENSE.formalpedia](LICENSE.formalpedia) for the upstream license.

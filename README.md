@@ -9,7 +9,7 @@
 - [Hao Wu](https://musan-haowu.github.io/) ([ORCID](https://orcid.org/0000-0001-9368-4744)) — Institute of Science and Technology Austria (ISTA)
 - Liangran Zhao ([ORCID](https://orcid.org/0009-0006-4316-5528)) — School of Computer Science, Peking University (PKU)
 
-[**TCS500 #178**](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) · [Formal statement](lean/Endpoint.lean) · [Lean proof](lean/DotDepth.lean) · [Verification guide](lean/README.md) · [Paper directory](paper/)
+[**TCS500 #178**](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) · [Formal statement](lean/Endpoint.lean) · [Lean proof](lean/DotDepth.lean) · [Verification guide](lean/README.md) · [Paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex)
 
 > **Theorem (uniform decidability).** Given a nonnegative integer *k* and a deterministic finite automaton *D* over a finite nonempty alphabet *A*, one can decide whether the language recognized by *D* belongs to DD<sub><i>k</i></sub>(<i>A</i>).
 
@@ -52,3 +52,11 @@ bash verify.sh
 The proof uses Lean **4.33.1** and a [pinned Mathlib revision](lean/lakefile.toml). See the [kernel replay instructions](lean/README.md#reproduce-the-checks), [verification logs](lean/verification/) and [guide to the source](lean/README.md#reading-the-proof).
 
 The only warning during verification comes from the deprecated import `Mathlib.Data.Nat.Lattice` in the [TCS500 definitions](lean/Definitions/hex_59/hex_d0/Def_TCS500_A_Foundations.lean#L19), which we use unchanged.
+
+## License
+
+We license the original Lean formalization, build and verification scripts, and accompanying documentation, including this README, under the [Apache License, Version 2.0](LICENSE) (`Apache-2.0`).
+
+The [Formalpedia definitions](lean/Definitions/) retain their [upstream Apache 2.0 license](lean/LICENSE.formalpedia) and [attribution](lean/NOTICE.md).
+
+The project license excludes the [manuscript](paper/), including its LaTeX source and PDF. No separate license for the manuscript is granted here.

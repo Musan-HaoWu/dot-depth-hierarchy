@@ -9,4 +9,4 @@ The two files below are unmodified exports of declarations by @vasek rozhon from
 
 The [challenge](https://prove2.me/theorems/aa254501-056f-576c-9c4c-c2277cd3ee2c) and its [public template](https://raw.githubusercontent.com/prove2me/formalpedia/919d330fa98a790175cff0dde487f3b2602b875f/envs/0df444a/Theorems/hex_aa/hex_25/Thm_TCS500_Atlas_TCS6561.lean) specify the name `TCS500.Atlas.TCS6561` and type `AtlasA.TCS6561`. The open template is absent from the source distribution and from the import graph. The last module supplies a proof locally. This is a local verification exercise without a platform submission or endorsement.
 
-The external license file here concerns the above Formalpedia definitions. It does not purport to license the surrounding research proof.
+[LICENSE.formalpedia](LICENSE.formalpedia) covers the two upstream definitions. The project's own Lean proof, scripts and documentation are separately licensed under the [Apache License, Version 2.0](../LICENSE).
