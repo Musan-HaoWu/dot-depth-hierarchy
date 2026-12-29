@@ -38,6 +38,8 @@ The [toolchain](lean-toolchain) selects Lean 4.33.1. The [Lake configuration](la
 
 [verify.sh](verify.sh) checks [file hashes](SHA256SUMS), rebuilds the two benchmark definition modules and the proof in a temporary directory, then runs [Endpoint.lean](Endpoint.lean) and [TraceSingle.lean](TraceSingle.lean). The second file checks declaration origins and traverses the proof dependencies.
 
+The only warning comes from the [unmodified TCS500 Foundations file](Definitions/hex_59/hex_d0/Def_TCS500_A_Foundations.lean#L19), which imports `Mathlib.Order.Lattice.Nat` through the deprecated module `Mathlib.Data.Nat.Lattice`. The script checks `DotDepth.lean` with warnings treated as errors.
+
 | Command | Scope |
 | --- | --- |
 | `bash verify.sh` | Rebuild and check the statement and dependencies. |

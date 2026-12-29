@@ -50,3 +50,5 @@ bash verify.sh
 ```
 
 The proof uses Lean **4.33.1** and a [pinned Mathlib revision](lean/lakefile.toml). See the [kernel replay instructions](lean/README.md#reproduce-the-checks), [verification logs](lean/verification/) and [guide to the source](lean/README.md#reading-the-proof).
+
+The only warning during verification comes from the deprecated import `Mathlib.Data.Nat.Lattice` in the [TCS500 definitions](lean/Definitions/hex_59/hex_d0/Def_TCS500_A_Foundations.lean#L19), which we use unchanged.
