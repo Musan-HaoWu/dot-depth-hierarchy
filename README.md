@@ -2,7 +2,7 @@
 
 > **AI disclosure**
 >
-> AI systems carried out most of the research and the Lean formalization with minimal human guidance. AI also generated most of the current draft of the paper. We are revising and reorganizing the manuscript.
+> GPT-6.3 Astra carried out most of the research and the Lean formalization. It also generated most of the current draft of the paper. We are revising and reorganizing the manuscript.
 
 **Authors**
 
