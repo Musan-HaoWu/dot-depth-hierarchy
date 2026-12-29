@@ -1,0 +1,24 @@
+# Lean and Lake build outputs
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+
+# Local files
+.DS_Store
+*.swp
+*~
+
+# LaTeX intermediates. Keep paper sources, figures and PDFs trackable.
+paper/*.aux
+paper/*.bcf
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.run.xml
+paper/*.synctex.gz
+paper/*.toc
