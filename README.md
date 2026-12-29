@@ -1,5 +1,14 @@
 # Decidability of the dot-depth hierarchy
 
+> **AI disclosure**
+>
+> AI systems carried out most of the research and the Lean formalization with minimal human guidance. AI also generated most of the current draft of the paper. We are revising and reorganizing the manuscript.
+
+**Authors**
+
+- [Hao Wu](https://orcid.org/0000-0001-9368-4744) — Institute of Science and Technology Austria (ISTA)
+- [Liangran Zhao](https://orcid.org/0009-0006-4316-5528) — School of Computer Science, Peking University
+
 [**TCS500 #178**](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) · [Formal statement](lean/Endpoint.lean) · [Lean proof](lean/DotDepth.lean) · [Verification guide](lean/README.md) · [Paper directory](paper/)
 
 > **Theorem (uniform decidability).** Given a nonnegative integer *k* and a deterministic finite automaton *D* over a finite nonempty alphabet *A*, one can decide whether the language recognized by *D* belongs to DD<sub><i>k</i></sub>(<i>A</i>).
