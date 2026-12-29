@@ -6,8 +6,8 @@
 
 **Authors**
 
-- [Hao Wu](https://orcid.org/0000-0001-9368-4744) — Institute of Science and Technology Austria (ISTA)
-- [Liangran Zhao](https://orcid.org/0009-0006-4316-5528) — School of Computer Science, Peking University
+- [Hao Wu](https://musan-haowu.github.io/) ([ORCID](https://orcid.org/0000-0001-9368-4744)) — Institute of Science and Technology Austria (ISTA)
+- [Liangran Zhao](https://orcid.org/0009-0006-4316-5528) — School of Computer Science, Peking University (PKU)
 
 [**TCS500 #178**](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) · [Formal statement](lean/Endpoint.lean) · [Lean proof](lean/DotDepth.lean) · [Verification guide](lean/README.md) · [Paper directory](paper/)
 
