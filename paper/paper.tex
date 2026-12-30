@@ -77,26 +77,30 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-We give one algorithm that takes a deterministic finite automaton and a
-nonnegative integer \(h\) and decides membership in level \(h\) of the
-dot-depth hierarchy. It computes a finite quotient that works for all
-accepting sets of the recognizing monoid.
+The dot-depth of a star-free language measures how often concatenation
+and Boolean operations must alternate to define it. Given a deterministic
+finite automaton and an integer \(h\ge 0\), we decide whether its
+language belongs to level \(h\) of the dot-depth hierarchy.
 
-On a finite colored set with several preorders, which finite trees can
-we realize above a point if edge grades never decrease along a path?
-We construct a universal tree by grouping mutually comparable points
-into reusable slots. Repeating each group gives a single test for
-inclusion of all such trees in a finite target.
+More generally, let \(\alpha:A^*\to M\) be a morphism into a finite
+monoid. We compute a finite partition \(\mathcal P\) of \(A^*\) into
+level-\(h\) languages with the following property. For every other
+such partition \(\mathcal Q\) and every \(P\in\mathcal P\), there is
+a \(Q\in\mathcal Q\) with \(\alpha(P)\subseteq\alpha(Q)\).
+Thus a language recognized by \(\alpha\) belongs to level \(h\) if
+and only if it is a union of parts of \(\mathcal P\).
 
-For word quotients we bound the requests that slots can make jointly
-under multiplication. A finite certificate lets us transfer a repeated
-chain of colors, which suffices for decidability. Transferring a branching
-tree gives one root for all grades. To prove that a certificate exists
-we split trees with a loss of precision independent of their size.
-Simon's factorization forest theorem reduces coverage of arbitrary
-products to coverage of generators. Almost-fullness of finite trees then
-forces the search to terminate. The same computation decides
-pointlikeness, separation and covering at every integer level.
+Only finitely many families of images in \(M\) can occur, so a common
+refinement of one partition for each family proves existence.
+To determine when to stop refining, we construct a finite certificate
+using universal trees. These trees record which comparisons between
+words can hold simultaneously at different levels. We show how to
+split an entire tree along a factorization of a word, with a loss of
+precision independent of the size of the tree.
+
+The same construction decides pointlikeness, separation, and covering
+at level \(h\). A reduction of Place and Zeitoun then yields
+decidability of membership at the half levels.
 \end{abstract}
 
 \input{section/01-transfer}
