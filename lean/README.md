@@ -1,6 +1,6 @@
 # Lean proofs for TCS500 #178 · v2
 
-[Paper](../paper/paper.pdf) · [Statement](Definitions/hex_ec/hex_7f/Def_TCS500_A_Automata.lean#L66) · [Verification log](verification.log) · [中文证明索引](README-zh.md) · [Upstream definitions](NOTICE.md)
+[Paper](../paper/paper.pdf) · [Statement](Definitions/hex_ec/hex_7f/Def_TCS500_A_Automata.lean#L66) · [Verification log](verification.log) · [Upstream definitions](NOTICE.md)
 
 ## Formal statement
 

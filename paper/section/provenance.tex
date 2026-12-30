@@ -1,42 +1,54 @@
 % !TeX root = ../paper.tex
 \clearpage
-\section*{Provenance and formalization}\label{ai-disclosure}
-\addcontentsline{toc}{section}{Provenance and formalization}
+\section*{Formalization and AI Disclosure}\label{ai-disclosure}
+\addcontentsline{toc}{section}{Formalization and AI Disclosure}
 \begingroup\small
-The earlier \vone\ proves the decision statement using tree certificates.
-The \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v2/lean}{current Lean~4 development (v2)}
-uses the TCS500 definitions~\cite{tcs}. It builds on our earlier work on
-finite quotients and machine construction and proves the decision statement
-in two ways.
+\noindent\textbf{Formalization.}
+In Lean~4.33.1 we proved
+\href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/v2/lean/Direct/DirectConclusion.lean\#L351}{\texttt{AtlasA.TCS6561}},
+the statement of TCS500 Problem~178~\cite{tcs}, using the unmodified
+definitions distributed by Formalpedia. This establishes decidability
+at each fixed integer level. For the uniform statement of
+Theorem~\ref{thm:main}, we used the binary encoding of
+Corollary~\ref{cor:machine}. The Lean theorem
+\href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/blob/v2/lean/Direct/DirectConclusion.lean\#L345}{\texttt{DirectTests.Finite.uniform\_machine}}
+establishes that a single deterministic Turing machine decides
+membership given both the level \(h\) and the DFA.
 
-The chain in Section~\ref{sec:chain} gives transfer at \(p_h\)
-and hence at \(K=N_1\). In \texttt{V6ChainMachine.lean} we derive the
-fixed-depth and uniform machine theorems from this argument.
-The proof in Section~\ref{sec:joint-root} uses the universal tree of
-Theorem~\ref{thm:universal} and the common annotation of
-Lemma~\ref{lem:decorate} to choose a single root for all grades.
-From this stronger result, \texttt{DirectConclusion.lean} derives
-\texttt{TCS500.Atlas.TCS6561} for each fixed depth and
-\texttt{DirectTests.Finite.uniform\_machine} for a depth supplied as input.
+We verified the finite quotient transfer theorem
+(Theorem~\ref{thm:transfer}), including the computation of \(K\)
+from \(h\), the multiplication table and identity of \(M\), and the
+images of the letters. We also verified the universal tree theorem
+(Theorem~\ref{thm:universal}), both proofs of transfer
+(Sections~\ref{sec:chain} and~\ref{sec:joint-root}), and the criteria
+for pointlikeness and covering (Corollaries~\ref{cor:point}
+and~\ref{cor:cover}). The reduction of Place and Zeitoun for half
+levels and the polynomial time bound for the tree inclusion test
+lie outside the formalization.
 
-Both proofs use the height bound of Theorem~\ref{thm:tree-split},
-the block decomposition and product coverage of
-Lemmas~\ref{lem:blocks} and~\ref{lem:coverage}, and the choice of
-reference precision in Lemma~\ref{lem:reference}. For
-Corollary~\ref{cor:all-levels}, \texttt{simultaneousTables} gives one
-computable list of representatives at \(p_h\) for all grades.
+\smallskip
+\noindent\textbf{Dependencies and verification.}
+We proved in Lean the versions of Simon's factorization forest
+theorem and Kruskal's tree theorem used here.
+The build specifies Mathlib commit
+\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}}.
+The archived log does not record the revision of the precompiled library.
 
-Two separate Lean proofs cover the existence argument by stabilization
-in Section~1.5 and the unary example in Section~\ref{sec:supply}.
-The external half-level reduction and the running time of the
-inclusion test lie outside the formalization.
-See also the \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy}{project repository}.
+We replayed the proofs with \texttt{leanchecker --fresh} and checked
+the axiom dependencies of 488 named theorems, including both decision
+results. The only axioms used were \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}.
+\par\noindent The code, build instructions, and verification log are available at\par
+\noindent\url{https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v2/lean}.
 
-We used OpenAI Codex agents running GPT-6.3 Astra for most of the mathematical
-research, formalization, and drafting of the original manuscript. We also
-used OpenAI Codex to revise the splitting and matching arguments, develop
-the alternative transfer proof, and update the earlier Lean code and
-exposition. We used Codex agents for the universal tree argument, the restructuring of the realization,
-splitting, coverage and matching proofs, and checks of this revision.
-We take responsibility for the contents of this paper.
+\smallskip
+\noindent\textbf{AI disclosure.}
+We used OpenAI Codex agents running GPT-6.3 Astra for most of the
+mathematical research, Lean formalization, and drafting of the original
+manuscript. For this revision, we used Codex agents to develop the
+universal tree argument and an alternative proof of transfer.
+They also helped us reorganize the proofs of finite realization,
+splitting, product coverage, and matching. We used Codex to revise
+and check both the manuscript and the Lean code. We take full responsibility for the
+paper and the formalization.
 \par\endgroup

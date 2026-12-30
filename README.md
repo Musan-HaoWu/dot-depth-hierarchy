@@ -1,6 +1,6 @@
 # Every Level of the Dot-Depth Hierarchy Is Decidable
 
-**v2** · [Paper (48 pages)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean 4 proofs](lean/) · [Verification log](lean/verification.log) · [中文导读](paper/README-zh.md) · [v1 archive](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v1)
+**v2** · [Paper (48 pages)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean 4 proofs](lean/) · [Verification log](lean/verification.log) · [v1 archive](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v1)
 
 **Authors**
 
@@ -12,8 +12,8 @@
 [TCS500 #178](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) asks for decidability at each fixed level. The [formal statement](lean/Definitions/hex_ec/hex_7f/Def_TCS500_A_Automata.lean#L66) is `AtlasA.TCS6561`. We also prove that a single machine decides membership when the level is part of the input.
 
 > **AI disclosure**
->
-> We used OpenAI Codex agents for much of the research, formalization and writing. We take responsibility for the paper. See [Provenance and formalization](paper/section/provenance.tex) on page 47 for details.
+>>
+> We used OpenAI Codex agents for much of the research, formalization and writing. We take responsibility for the paper. **We are still revising the manuscript to make the proofs easier to follow.**
 
 ## What changed in v2
 
@@ -47,7 +47,7 @@ From the repository root, compare the sources with the saved verification log an
 python3 -B lean/check.py --paper
 ```
 
-The [Lean guide](lean/README.md) explains how to rebuild from source and replay the proofs in a fresh kernel environment. The [chapter index](lean/README-zh.md) maps the paper to individual declarations.
+The [Lean guide](lean/README.md) explains how to rebuild from source and replay the proofs in a fresh kernel environment.
 
 To build the manuscript with pdfLaTeX, run the following command from the repository root. It places the output in a temporary directory, preserving the archived PDF.
 
