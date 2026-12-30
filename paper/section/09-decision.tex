@@ -1,0 +1,190 @@
+% !TeX root = ../paper.tex
+\section{Decision procedures and consequences}\label{sec:consequences}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transfer}]
+Enumerate the reference precisions as in Section~\ref{sec:certificate}.
+Each test is finite by Lemma~\ref{lem:one-tree} and the effective
+construction of joint labels. Uniform splitting, extension by one
+grade and the choice of parameters give Theorem~\ref{thm:exists}, so
+the search terminates. For the first successful certificate, the chain
+argument of Section~\ref{sec:chain} gives~\eqref{eq:transfer} by
+Theorem~\ref{thm:sound}.
+Thus \(\mathcal I_K\subseteq\mathcal I_k\) for every \(k\ge1\).
+For \(k\ge K\) projection gives the reverse inclusion.
+\end{proof}
+
+Record one row \(\Img_h(x)\) per \(\equiv_h\)-class in \(U_K\).
+The same table decides membership, pointlikeness, and covering.
+
+\subsection{Pointlike sets}
+
+Let \(f:A^*\to S\) have finite range. A tuple \((s_1,\ldots,s_b)\in S^b\)
+is \emph{pointlike for \(f\) at level \(h\)} if for every finite family
+\(\mathcal F\subseteq\BB_h\) there exist words \(w_1,\ldots,w_b\in A^*\)
+with \(f(w_a)=s_a\) for \(1\le a\le b\) that agree on every member of
+\(\mathcal F\). For morphisms, only the set of entries matters~\cite[Section~4.2]{generic}.
+
+\begin{corollary}\label{cor:point}
+Given \(h\ge0\) and a morphism \(\alpha\) into a finite monoid, a single
+computation decides pointlikeness at level \(h\) for all tuples. The same
+table applies to every output map of the form \(f=g\circ\alpha\), including
+the state reached by a DFA.
+\end{corollary}
+\begin{proof}
+Restrict \(\alpha\) to its image, refine by \(\delta\), and absorb the
+projection into \(g\). The empty tuple is pointlike. For \(b>0\), test
+\[
+         \exists x\in U_K\qquad \{s_1,\ldots,s_b\}\subseteq g(\Img_h(x)).
+\]
+Necessity follows by taking the tests at \(K\). Conversely, choose \(k\)
+determining a given finite \(\mathcal F\subseteq\BB_h\).
+Theorem~\ref{thm:transfer} puts representatives of all required images
+in one \(\equiv_h\)-class at \(k\). At \(h=0\), use the two \(\delta\)-classes.
+\end{proof}
+
+\subsection{Covering, separation, and the half levels}
+
+A \emph{separating cover} of regular languages \(L,L_1,\ldots,L_m\)
+is a finite cover of \(L\) in which each member misses at least one
+\(L_i\)~\cite{covering}. Use the product automaton refined by \(\delta\)
+to obtain a common morphism with accepting sets \(P,P_1,\ldots,P_m\).
+
+\begin{corollary}\label{cor:cover}
+There exists a separating cover of \(L,L_1,\ldots,L_m\) in \(\BB_h\) if and
+only if no \(x\in U_K\) has \(\Img_h(x)\) intersecting all of
+\(P,P_1,\ldots,P_m\).
+\end{corollary}
+\begin{proof}
+Suppose no row meets all \(m+1\) sets. Take the word preimages of the
+classes whose rows meet \(P\). These languages belong to \(\BB_h\) and
+cover \(L\). Each selected row misses some \(P_i\), so its language misses
+\(L_i\). Conversely, if one row meets all the sets, choose one image from
+each intersection, starting with \(P\). The tuple is pointlike by
+Corollary~\ref{cor:point}. For any proposed cover in \(\BB_h\), choose
+witness words agreeing on all its members. A member containing the first
+word must contain the others and thus meet every \(L_i\), a contradiction.
+\end{proof}
+
+For \(m=0\), only the empty cover qualifies, so the criterion is \(L=\varnothing\).
+For \(m=1\), a cover gives a separator by union, and a separator gives a
+singleton cover. This decides separation. Since \(\BB_h\) is a
+quotient-closed Boolean algebra of regular languages, the reduction of
+Place and Zeitoun~\cite[Theorem~50]{pzgeneric} gives uniform membership
+at the half levels \(\Pol(\BB_h)\).
+
+
+\subsection{One quotient for all grades}
+
+\begin{corollary}[Using the smallest reference precision]\label{cor:all-levels}
+Fix \(h\ge1\) and a common refined morphism \(\alpha\) recognizing
+the inputs. A single certificate suffices to decide membership,
+pointlikeness and covering at every integer level \(1\le i\le h\)
+from the corresponding class images in \(U_{p_h}\).
+\end{corollary}
+\begin{proof}
+Put \(p=p_h\). For any \(k\ge p\) and \(1\le i\le h\),
+Theorem~\ref{thm:joint-root} and projection give, respectively, the
+two inclusions in
+\[
+  \bigcup_{u\in U_p}\mathcal P\bigl(\alpha([u]_i)\bigr)
+   =\bigcup_{x\in U_k}\mathcal P\bigl(\alpha([x]_i)\bigr).
+\]
+Thus every row at either precision is contained in some row at the
+other precision. The excluded configurations in
+Corollaries~\ref{cor:criterion} and~\ref{cor:cover}, and the positive
+test in Corollary~\ref{cor:point}, persist under enlarging a row.
+Their proofs apply verbatim at grade \(i\), since every finite family
+in \(\BB_i\) is determined at some \(k\ge p\).
+\end{proof}
+The search still constructs \(U_K\) to check the certificate.
+The smaller quotient suffices for the final decisions. Below we keep
+the output convention \(K=N_1\) of the earlier machine.
+
+\subsection{From finite tests to a machine}\label{app:machine}
+
+For \(v\in\mathbb N\), let \(\operatorname{bin}(v)\) denote its canonical
+binary expansion (most significant bit first, with \(\operatorname{bin}(0)=0\)).
+Writing \(\ell=|\operatorname{bin}(v)|\), set
+\([v]=1^\ell 0\operatorname{bin}(v)\). For a DFA \(\mathcal M\), index its
+letters and states starting from zero, and let \(a\) and \(n\) be the numbers
+of letters and states, \(q\) the initial state, \(\Delta\) the transition
+function, and \(b_s\in\{0,1\}\) the acceptance bit of state \(s\). We encode
+\(\mathcal M\) as the binary string
+\[
+ \operatorname{code}(\mathcal M)=[a][n][q]\,
+     \left(\prod_{s=0}^{n-1}\prod_{i=0}^{a-1}[\Delta(s,i)]\right)
+                b_0\cdots b_{n-1},
+\]
+where products denote concatenation in the indicated order. To parse a field,
+count the leading ones, consume the separating zero, and read the same number
+of bits as counted. A decoder rejects empty or noncanonical expansions and
+truncated inputs, and verifies that \(a,n>0\), \(q<n\), exactly \(na\)
+transition fields lie below \(n\), and exactly \(n\) final bits remain with no trailing input.
+
+\begin{corollary}[Binary formulation]\label{cor:machine}
+Under this binary encoding, the set of
+codes of DFAs over finite nonempty alphabets recognizing languages in \(\BB_h\)
+is recursive, uniformly in \(h\ge0\).
+\end{corollary}
+\begin{proof}
+Reject malformed codes and apply Theorem~\ref{thm:main} to the decoded
+DFA, using the finite procedure below.
+\end{proof}
+
+\subparagraph*{Computing the certificate.}
+By storing tables row by row, encoding trees in preorder (recording the number
+of children at each node), and using length-prefixed lists for slots and
+requests (with strictly increasing grades under nesting), a Turing machine can
+carry out the following steps on finite strings.
+\begin{enumerate}[(i)]
+\item Construct the refined transition monoid and \(F_{\mathrm{acc}}\). If
+\(h=0\), check whether acceptance is constant on each of the two
+\(\delta\)-classes and halt.
+\item Enumerate \(p_1=1,2,\ldots\), constructing the quotients \(U_k\) through
+precision \(p_1\) via~\eqref{eq:tests} and~\eqref{eq:fibers}. For each strictly
+decreasing positive tail \(p_2,\ldots,p_h\), compute \(N_j=\Theta(p_j)\)
+and check~\eqref{eq:numbounds}. Whenever the bounds hold, construct the
+remaining quotients through \(K=N_1\).
+\item For each \(1\le j\le h\), set \(I=\{j+1,\ldots,h\}\) and
+\(J=\{1,\ldots,j\}\). For every \(\nn_I\le\mathbf N_I\) and every
+\((u,\FF_I)\in\Joint_{p_j}(\nn_I)\), search \(\Joint_K(\nn_I,\mathbf N_J)\)
+for a pair \((u^*,\FF^*)\) satisfying
+\[
+ \alpha u^*=\alpha u,\qquad
+ \FF_I\subseteq\FF_I^*,\qquad
+ \Univ_i(u)\in F_i^*\quad(i\in J),
+\]
+where \(\Univ_i(u)=\Univ_i^{\treebound(p_j)}(u)\). Because all labels are
+admissible and \(N_i\ge\treebound(p_j)\), Lemma~\ref{lem:one-tree} shows that
+this tests exactly~\eqref{eq:cert} (while the labels retain their full bounds
+\(N_i\)). Discard a vector if any input lacks a witness. Increase \(p_1\)
+only if every vector at this \(p_1\) fails. Otherwise keep \(K\) from
+a successful vector and exit the search.
+\item Partition the elements of \(U_K\) by their answers to \(\HH_{h,K}\), and
+accept if and only if every row \(\Img_h(x)\) is either contained in
+\(F_{\mathrm{acc}}\) or disjoint from it.
+\end{enumerate}
+
+\subparagraph*{Equivalent finite representations.}
+The Lean code augments the transition action with the
+precision-one tests and records cut pairs starting at \(U_1\).
+For any word \(w\), projecting its refined row gives exactly the original
+row, since both use all words agreeing with \(w\) on \(\HH_{h,k}\).
+A list of distinct class representatives is complete if it contains
+\(\eps\) up to equivalence and is closed under appending letters, by
+induction on word length.
+
+In step~(iii), any realized diagram dominating all realized diagrams at
+the stated bound works. It and the specified universal tree map into
+one another, so downward closure gives the same membership test.
+In step~(iv), a row is mixed exactly when two words in one test class
+reach states with different final bits. Thus a table of state pairs
+suffices for every choice of final states.
+
+\subparagraph*{Termination.}
+The bounds in Sections~\ref{sec:tests} and~\ref{sec:diagrams} ensure
+that each inner closure terminates. Theorem~\ref{thm:exists} guarantees
+termination of the outer search. The machine never evaluates~\eqref{eq:all-d}
+or enumerates guards. Stacks of finite strings on work tapes implement
+the bounded recursions. Reading \([h]\) before the automaton code gives
+a uniform machine. We claim no complexity bound.

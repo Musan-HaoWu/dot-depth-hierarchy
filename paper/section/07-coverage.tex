@@ -1,0 +1,379 @@
+% !TeX root = ../paper.tex
+\section{Uniform product coverage and extension by one grade}\label{sec:coverage}\label{sec:one-grade}
+
+Suppose we already have a joint label at a point \(x\). We want to
+add a grade \(j\) and cover \emph{all} the diagrams true above \(x\)
+at this grade up to a given bound \(r\). Two resources are available.
+We can raise the parameter of the new grade beyond \(r\), and we can
+pass to a coarser quotient. How much of each do we need?
+
+\begin{proposition}[Adjoining one coordinate]\label{prop:full}
+Fix a set \(I\) of old grades with parameters \(\nn_I\), a new grade
+\(j\notin I\), an observation bound \(r\ge0\), and an output precision
+\(k\ge1\). One can compute \(d\ge k\) such that for every
+\(n_j\ge r+|\Values_j(r)|\), every \(m\ge d\), and every
+\((x,\FF_I)\in\Joint_m(\nn_I)\), there exists a joint element satisfying
+\begin{equation}\label{eq:full}
+ \begin{gathered}
+   (\pi_k x,\Gvec)\in\Joint_k(\nn_I,n_j),\\
+   \underbrace{\FF_I\subseteq\Gvec_I}_{\text{old grades}},
+   \qquad
+   \underbrace{\ThAt{j}{x}{r}\subseteq G_j|_r}_{\text{new grade}} .
+ \end{gathered}
+\end{equation}
+\end{proposition}
+
+The lower bound on \(n_j\) is independent of \(k\) and the old labels.
+The key is to reduce coverage of arbitrary products to coverage of
+generators. Stabilization gives a rule for idempotents, and a block
+decomposition lets us apply it once per block. Lemma~\ref{lem:coverage}
+combines these ideas with bounded splitting. Only the generators then
+remain to be checked in Section~\ref{sec:generators}.
+
+\subsection{Stabilization of observations}\label{sec:stabilization}
+
+Write
+\[
+  Y=\prod_{i\in I}\Values_i(n_i),\qquad
+  B=\Values_j(r),\qquad b=|B|,\qquad Q(x)=\ThAt{j}{x}{r}
+\]
+with \(Y\) the trivial monoid for \(I=\varnothing\) and \(Q\) defined
+at every precision. For \(n=n_j\ge r\), keep the old labels in full
+and observe the new label only at \(r\). This gives
+\begin{equation}\label{eq:observed}
+ \Obs(n)=\Obs^r_k(\nn_I,n)
+ =\{(x,\Gvec_I,G_j|_r):(x,\Gvec)\in\Joint_k(\nn_I,n)\}
+ \subseteq U_k\times Y\times B.
+\end{equation}
+Restriction preserves products and the unit by
+Proposition~\ref{prop:values}. Hence \(\Obs(n)\) is a submonoid, and
+any idempotent observation has an idempotent preimage obtained by
+raising a preimage to its \(\omega\)-power. Lifting at \(j\) preserves
+the observation, so \(\Obs(n)\subseteq\Obs(n+1)\).
+
+An expansion at \(j\) takes an idempotent observation
+\((e,\Gvec_I,f)\) at \(n\) to \((e,\Gvec_I,g)\) at \(n+1\), where
+\[
+                        g=fQ(e)f,\qquad g^2=g,\qquad fg=gf=g.
+\]
+Indeed the two lifts restrict to \(f\), the middle factor restricts to
+\(Q(e)\) by Proposition~\ref{prop:truth}(i), and the identities follow
+by restricting Lemma~\ref{lem:absorb}. If \(f=g\) we can omit this
+expansion. Otherwise the right ideal strictly shrinks.
+
+\begin{lemma}[Rank of an observation]\label{lem:rank}
+For \(f\in B\) put \(\rk(f)=b+1-|fB|\). Then \(1\le\rk(f)\le b\)
+and \(\rk(fg)\ge\max\{\rk(f),\rk(g)\}\). If \(g^2=g\), \(fg=gf=g\)
+and \(f\ne g\), then \(\rk(g)>\rk(f)\).
+\end{lemma}
+\begin{proof}
+We have \(f\in fB\), \((fg)B\subseteq fB\) and
+\((fg)B=f(gB)\), proving the bounds. Under the additional hypotheses,
+\(gB\subseteq fB\), but \(f\notin gB\). Indeed \(f=ga\) would give
+\(g=gf=g^2a=ga=f\).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Stabilization]\label{lem:stabilize}
+Every observation \((x,\Gvec_I,g)\) at any \(n\ge r\) can be obtained
+at parameter \(r+\rk(g)\). In particular,
+\[
+                    \Obs(n)=\Obs(r+b)\qquad(n\ge r+b)
+\]
+uniformly in \(k\), \(I\) and \(\nn_I\).
+\end{lemma}
+\begin{proof}
+Induct on \(n+\sum_{i\in I}n_i\). At \(n=r\) we need only lift.
+For \(n>r\) it suffices to treat the generators of
+Definition~\ref{def:joint}. Indeed, in a product with observed entry
+\(g\), every factor has observed rank at most \(\rk(g)\). Once we have
+obtained each factor at its asserted parameter, we lift all of them to
+\(r+\rk(g)\) and multiply. A diagonal, including the unit, has the same
+observation at every parameter.
+
+For a lift or expansion at \(j\), the premise at \(n-1\) has observed
+entry \(f\). By induction we can obtain its observation at \(r+\rk(f)\).
+If \(g=f\) this already gives the required triple. Otherwise the rule
+was an expansion. Take an idempotent preimage and expand it at \(j\).
+The result has the same entry \(g=fQ(e)f\) as before, and the parameter
+is \(r+\rk(f)+1\le r+\rk(g)\) by Lemma~\ref{lem:rank}. Lift if necessary.
+
+For a rule at \(i\in I\), the premise has a smaller old parameter \(n_i-1\)
+and the same observed entry \(g\). Induction gives its observation at
+\(r+\rk(g)\). Choose a preimage, idempotent for an expansion, and repeat
+the rule at \(i\). It uses the same point and the same old labels, so it
+produces the desired observation. The equality of the monoids follows
+from the increasing chain and \(\rk(g)\le b\).
+\end{proof}
+
+Set \(n_0=r+b\) and abbreviate \(\Obs^r_k(\nn_I,n_0)\) by \(\Obs\).
+For an idempotent triple we now have the rule
+\begin{equation}\label{eq:expandobserved}
+ (e,\Gvec_I,g)\in\Obs\quad\Longrightarrow\quad
+ (e,\Gvec_I,gQ(e)g)\in\Obs .
+\end{equation}
+Expand an idempotent preimage at \(n_0\) and use
+Lemma~\ref{lem:stabilize} to return from \(n_0+1\) to \(n_0\).
+
+\subsection{Two short ends around a long interval}\label{sec:blocks}
+
+In Place's cover of an idempotent node~\cite[Lemma~6.2]{place}, two
+ends of equal idempotent rating enclose a language containing the whole
+fiber of \(e\). Here we keep the ends short and count the intervening
+interval as one piece, since \(Q(e)\) covers it regardless of length.
+
+\Needspace{8\baselineskip}
+\begin{lemma}[Bounded decomposition into blocks]\label{lem:blocks}
+Let \(B\) be a finite monoid, \(b=|B|\) and \(s=2^b\). Every finite
+sequence in \(B\) can be partitioned into single entries and blocks
+\[
+        \underbrace{A}_{\text{product }g}\quad
+        \underbrace{W}_{\text{nonempty}}\quad
+        \underbrace{A'}_{\text{product }g},
+        \qquad 1\le |A|,|A'|\le s,\qquad g^2=g .
+\]
+The idempotent can vary between blocks. Count each \(W\) as one piece
+and every entry outside these middle intervals as one piece. There are
+at most \(L=b(2s+1)+s\) pieces in all.
+\end{lemma}
+\begin{proof}
+First, any \(s\) consecutive entries contain a nonempty interval with
+idempotent product. Let \(D_a\) be the set of products of nonempty
+suffixes of the first \(a\) of these entries. Two of
+\(D_0,\ldots,D_s\) coincide, say \(D_a=D_c\) with \(a<c\). For the
+product \(f\) of entries \(a+1,\ldots,c\), we have \(f\in D_c\) and
+\(D_cf=D_af\subseteq D_c\). Hence \(D_c\) contains every positive
+power of \(f\), including \(f^\omega\).
+
+Divide the sequence into consecutive groups of \(s\) entries and a
+final remainder of length less than \(s\). In each full group mark one
+such interval. Starting with the first remaining group, take its marked
+product \(g\) and the last group marked with \(g\). Process all groups
+from the first through that last group together. If the two marks are
+distinct and separated by a nonempty interval, use the two marked
+intervals as \(A,A'\) and everything between them as \(W\). Leave
+the other entries as singles. If the marks coincide or touch, there
+are at most two groups and we keep every entry single.
+
+In both cases we count at most \(2s+1\) pieces, since only entries
+in the two extreme groups can lie outside \(W\) when a block is used.
+No remaining group is marked with \(g\). After at most \(b\) steps only
+the final remainder is left, which we keep as singles.
+\end{proof}
+
+\subsection{Uniform coverage of products}\label{sec:products}
+
+The color of a product is determined by the colors of the factors.
+Its demand may depend on finer information. We ask when the observations
+available at a fixed precision \(k\) suffice to cover that demand,
+uniformly in the number of factors.
+
+\begin{itemize}
+\item Let \(P_m\) be monoids for \(m\ge k\), with morphisms
+\(\pi_t:P_m\to P_t\) for \(k\le t\le m\). Assume \(\pi_m\) is the
+identity on \(P_m\) and \(\pi_q\pi_t=\pi_q\) for \(k\le q\le t\le m\).
+The color of \(u\in P_m\) is \(\pi_k u\) in the finite monoid \(C=P_k\).
+\item Let \(B\) be a finite ordered monoid. At each precision let
+\(Q:P_m\to B\) satisfy \(Q(u)\le Q(\pi_t u)\). Suppose that for each
+\(t\ge k\) and \(L\ge1\) we have \(\sigma(t,L)\ge t\) such that, for
+\(p\ge\sigma(t,L)\), \(1\le\ell\le L\) and \(u_1,\ldots,u_\ell\in P_p\),
+\begin{equation}\label{eq:bounded-split}
+            Q(u_1\cdots u_\ell)\le\prod_{a=1}^\ell Q(\pi_t u_a).
+\end{equation}
+\item Let \(R\subseteq C\times B\) be closed under multiplication.
+Suppose it admits the following operation on idempotent pairs.
+\begin{equation}\label{eq:trigger}
+     (e,g)\in R,\quad e^2=e,\quad g^2=g
+          \quad\Longrightarrow\quad (e,gQ(e)g)\in R .
+\end{equation}
+\end{itemize}
+
+Call \(u\in P_m\) \emph{covered at threshold \(t\)}, for \(k\le t\le m\),
+if some \(g\in B\) satisfies
+\[
+                  (\pi_k u,g)\in R,\qquad Q(\pi_t u)\le g .
+\]
+The same \(g\) works at every \(t'\) with \(t\le t'\le m\), since
+\(Q(\pi_{t'}u)\le Q(\pi_t u)\).
+
+\Needspace{8\baselineskip}
+\begin{lemma}[Uniform coverage of products]\label{lem:coverage}
+Under these assumptions, let \(\Gamma_m\subseteq P_m\) for \(m\ge k\).
+Suppose there is a \(t_0\ge k\) such that for every \(m\ge t_0\) each
+member of \(\Gamma_m\) is covered at threshold \(t_0\).
+Let \(L\) be the bound in Lemma~\ref{lem:blocks} for \(B\), and set
+\[
+               H=3|C|,\qquad
+               t_{a+1}=\sigma(t_a,L)\quad(0\le a<H).
+\]
+Then for every \(m\ge t_H\) all nonempty products of elements of
+\(\Gamma_m\) are covered at threshold \(t_H\). This includes the unit
+if \(1_{P_m}\in\Gamma_m\).
+\end{lemma}
+\begin{proof}
+Color the factors by \(\pi_k\). By Simon's factorization forest
+theorem~\cite{simon,kuf}, every nonempty sequence of these colors
+has an ordered factorization tree of height at most \(H\), counting
+leaves at height zero. Each node has the product color of its leaves.
+An internal node is binary or has at least three children of the
+same idempotent color.
+
+We prove coverage at threshold \(t_a\) for products represented by
+trees of height at most \(a\), for all \(m\ge t_a\). The hypothesis
+handles leaves. At an internal node of height at most \(a+1\), put
+\(t=t_a\), \(p=t_{a+1}\) and fix \(m\ge p\). Let \(u_\nu\in P_m\)
+be the product below child \(\nu\). By induction there are \(g_\nu\)
+such that
+\begin{equation}\label{eq:childcover}
+       (\pi_k u_\nu,g_\nu)\in R,\qquad Q(\pi_t u_\nu)\le g_\nu .
+\end{equation}
+At a binary node, apply~\eqref{eq:bounded-split} to \(\pi_p u_1,\pi_p u_2\)
+and multiply the two pairs in~\(R\). This works since \(L\ge2\).
+
+Otherwise let \(e\) be the common idempotent color. For any nonempty
+interval \(A\) write \(u_A\) and \(g_A\) for the corresponding ordered
+products. In particular \(\pi_k u_A=e\). Apply Lemma~\ref{lem:blocks}
+to the sequence of \(g_\nu\). List its \emph{pieces} in order as
+\(J_1,\ldots,J_\ell\), so every entry in either end of a block counts
+separately. For the entire product \(u\), a single split gives
+\[
+       Q(\pi_p u)
+          = Q\Bigl(\prod_{\lambda=1}^{\ell}\pi_p u_{J_\lambda}\Bigr)
+          \le \prod_{\lambda=1}^{\ell}Q(\pi_t u_{J_\lambda}),
+          \qquad \ell\le L .
+\]
+Use~\eqref{eq:childcover} for single entries outside blocks. For a block
+\(AWA'\), we have \(g_A=g_{A'}=g=g^2\). Its contribution is at most
+\[
+   \underbrace{\prod_{\nu\in A} Q(\pi_t u_\nu)}_{\le g}
+   \ \underbrace{Q(\pi_t u_W)}_{\le Q(e)}
+   \ \underbrace{\prod_{\nu\in A'} Q(\pi_t u_\nu)}_{\le g}
+   \ \le\ gQ(e)g .
+\]
+Here \(W\) is nonempty, so its color is \(e\) regardless of its length.
+The pairs for the left end multiply to \((e,g)\in R\).
+Rule~\eqref{eq:trigger} gives \((e,gQ(e)g)\in R\), covering the whole
+block. Multiply these pairs and those for the remaining singles in
+order. Monotonicity of multiplication in \(B\) proves coverage at
+threshold \(p\). Taking \(a=H\) finishes the proof.
+\end{proof}
+
+\subsection{Keeping the old labels and covering the generators}\label{sec:generators}
+
+Return to \(Y,B,Q,\Obs\) of Section~\ref{sec:stabilization}. Take
+\(P_m=U_m\times Y\), with \(\pi_t(x,\FF_I)=(\pi_t x,\FF_I)\), and put
+\(Q(x,\FF_I)=Q(x)\). This projection keeps the old labels
+unchanged. We work in the whole product \(P_m\) because projecting a
+joint element may require enlarging its old labels. By
+Propositions~\ref{prop:truth}(ii) and~\ref{prop:split}, the hypotheses
+on \(Q\) hold with \(\sigma(t,L)=\Split_{j,r}(t,L)\).
+
+To record how much of the old labels we must keep, set
+\begin{equation}\label{eq:observed-relation}
+ ((v,\FF_I),g)\in R
+ \quad\Longleftrightarrow\quad
+ \exists\Gvec_I\supseteq\FF_I\quad (v,\Gvec_I,g)\in\Obs .
+\end{equation}
+This relation is closed under products by monotonicity and the submonoid
+property of \(\Obs\). For~\eqref{eq:trigger}, suppose \(v,\FF_I,g\)
+are idempotent. The chosen \(\Gvec_I\) need not be idempotent. Take
+the following two steps inside \(\Obs\).
+\[
+  (v,\Gvec_I,g)
+    \ \xrightarrow{\ \omega\ }\ (v,\Gvec_I^\omega,g)
+    \ \xrightarrow{\ \eqref{eq:expandobserved}\ }\
+       (v,\Gvec_I^\omega,gQ(v)g).
+\]
+Since \(\Gvec_I^\omega\supseteq\FF_I^\omega=\FF_I\), this proves the
+rule. In particular, two ends of a block can use different enlarged
+old labels. It suffices that they give the same idempotent \(g\).
+
+Thus an input \((x,\FF_I)\in\Joint_m(\nn_I)\) is covered at threshold
+\(t\) exactly when some \(\Gvec_I,g\) satisfy
+\begin{equation}\label{eq:coverat}
+      (\pi_k x,\Gvec_I,g)\in\Obs,\qquad
+      \FF_I\subseteq\Gvec_I,\quad Q(\pi_t x)\subseteq g .
+\end{equation}
+In particular \(Q(x)\subseteq Q(\pi_t x)\subseteq g\subseteq Q(\pi_k x)\),
+where the last inclusion uses Proposition~\ref{prop:joint}(i).
+
+\subparagraph*{A block in the parity example.}
+Take \(I=\varnothing\), \(h=j=2\), \(r=0\) and \(v=\beta_k(a^\ell)\)
+with \(\ell=|U_k|!\) as in Section~\ref{sec:slots}. For
+\(t\ge\max\{k,\ell\}\) put \(p=\Split_{2,0}(t,3)\), and let
+\(u=\beta_p(a^\ell)\), \(w=\beta_p(a^{|U_t|!})\).
+Both have color \(v\), since \(v^2=v\) and \(\ell\) divides \(|U_t|!\).
+The singleton \(\{a^\ell\}\) is a positive test at precision \(t\),
+so \(Q(\pi_t u)=C_2^0(e)=g\), the idempotent diagonal label at \(v\).
+But \(\pi_t w\) is idempotent and Corollary~\ref{cor:powers} gives
+\(D_o\in Q(\pi_t w^n)\setminus g\) for every \(n\ge1\).
+One split into three pieces suffices for every \(n\).
+\[
+   Q(uw^nu)\subseteq gQ(\pi_t w^n)g\subseteq gQ(v)g=Q(v)\supsetneq g .
+\]
+The equality holds because every slot above \(v\) has color \(e\) or \(o\)
+by grade-zero equivalence, and \(e\) acts as the identity on both.
+Rule~\eqref{eq:expandobserved} supplies this larger label at \(v\).
+
+\begin{proof}[Proof of Proposition~\ref{prop:full}]
+Fix \(k,j,r\) and \(n_0=r+b\). By induction on \(\sum_{i\in I}n_i\)
+we compute \(d\ge k\) such that~\eqref{eq:coverat} holds at threshold
+\(d\) for all \(m\ge d\) and all inputs in \(\Joint_m(\nn_I)\).
+The old label monoid \(Y\) and relation \(R\) vary with \(\nn_I\).
+
+Let \(\Gamma_m\) consist of the diagonals of words of length at most
+one and all lifts and full expansions at old grades. These generate
+\(\Joint_m(\nn_I)\) since every point is represented by a word and
+the diagonal is multiplicative. The diagonal of \(\eps\) is the unit.
+By Lemma~\ref{lem:coverage} it remains to find a common threshold for
+these generators. For \(|w|\le1\), Proposition~\ref{prop:truth}(iii)
+gives \(Q(\beta_k w)=C_j^r(\alpha w)\), so the output diagonal works
+at threshold \(k\). This handles all generators when the parameter
+sum is zero.
+
+Fix \(i\in I\) with \(n_i>0\), and let \(\nn'_I\) decrease this
+parameter by one. Obtain \(q\ge k\) by induction for \(\nn'_I\), and set
+\(d_i=\Split_{j,r}(q,b!)\). For any \(m\ge d_i\) and any premise
+\((x,\FF_I^0)\in\Joint_m(\nn'_I)\), choose a preimage of the observation
+given by induction, so
+\[
+  z=(\pi_k x,\Gvec^0)\in\Joint_k(\nn'_I,n_0),\qquad
+  \FF_I^0\subseteq\Gvec_I^0,\qquad
+  Q(\pi_q x)\subseteq g=G_j^0|_r .
+\]
+For a lift at \(i\), lift \(z\) there. This preserves \(g\) and covers
+the lifted old labels by monotonicity. Since \(d_i\ge q\), it suffices.
+
+For a full expansion at \(i\), the input premise is idempotent.
+Take \(z^\omega\) as output premise. Its point remains \(\pi_k x\),
+and \((\Gvec_I^0)^\omega\supseteq(\FF_I^0)^\omega=\FF_I^0\).
+The observed entry may change. Since restriction is a monoid morphism,
+Section~\ref{sec:omega} gives
+\begin{equation}\label{eq:omega-observed}
+                ((G_j^0)^\omega)|_r=g^\omega=g^{b!}.
+\end{equation}
+This explains the choice of \(d_i\). Split \(b!\) copies of the
+idempotent point \(\pi_{d_i}x\) by Proposition~\ref{prop:split} to get
+\[
+  Q(\pi_{d_i}x)
+    =Q\bigl((\pi_{d_i}x)^{b!}\bigr)
+    \subseteq Q(\pi_q x)^{b!}
+    \subseteq g^{b!}.
+\]
+Thus the new grade is still covered. Expanding \(z^\omega\) at \(i\)
+preserves this entry. Both outer factors at \(i\) cover the corresponding
+lifts by monotonicity, and the middle factor covers
+\(\ThAt{i}{x}{n_i}\) by projection to \(k\). This proves coverage of
+the expanded generator at \(d_i\).
+
+Take \(t_0\) to be the maximum of \(k\) and all these \(d_i\).
+Coverage persists at larger thresholds, so Lemma~\ref{lem:coverage}
+gives \(d=t_H\) and completes the induction. All bounds are computable
+from the finite monoids and Proposition~\ref{prop:split}.
+
+Finally, choose a preimage at \(n_0\) of the observation in
+\eqref{eq:coverat}. Its new label satisfies
+\(Q(x)\subseteq Q(\pi_d x)\subseteq G_j|_r\), and its old labels cover
+\(\FF_I\). Lifting at \(j\) preserves the old labels and the restriction
+to \(r\). Hence the same \(d\) works for every \(n_j\ge n_0\).
+\end{proof}

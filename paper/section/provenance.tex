@@ -1,0 +1,42 @@
+% !TeX root = ../paper.tex
+\clearpage
+\section*{Provenance and formalization}\label{ai-disclosure}
+\addcontentsline{toc}{section}{Provenance and formalization}
+\begingroup\small
+The earlier \vone\ proves the decision statement using tree certificates.
+The \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v2/lean}{current Lean~4 development (v2)}
+uses the TCS500 definitions~\cite{tcs}. It builds on our earlier work on
+finite quotients and machine construction and proves the decision statement
+in two ways.
+
+The chain in Section~\ref{sec:chain} gives transfer at \(p_h\)
+and hence at \(K=N_1\). In \texttt{V6ChainMachine.lean} we derive the
+fixed-depth and uniform machine theorems from this argument.
+The proof in Section~\ref{sec:joint-root} uses the universal tree of
+Theorem~\ref{thm:universal} and the common annotation of
+Lemma~\ref{lem:decorate} to choose a single root for all grades.
+From this stronger result, \texttt{DirectConclusion.lean} derives
+\texttt{TCS500.Atlas.TCS6561} for each fixed depth and
+\texttt{DirectTests.Finite.uniform\_machine} for a depth supplied as input.
+
+Both proofs use the height bound of Theorem~\ref{thm:tree-split},
+the block decomposition and product coverage of
+Lemmas~\ref{lem:blocks} and~\ref{lem:coverage}, and the choice of
+reference precision in Lemma~\ref{lem:reference}. For
+Corollary~\ref{cor:all-levels}, \texttt{simultaneousTables} gives one
+computable list of representatives at \(p_h\) for all grades.
+
+Two separate Lean proofs cover the existence argument by stabilization
+in Section~1.5 and the unary example in Section~\ref{sec:supply}.
+The external half-level reduction and the running time of the
+inclusion test lie outside the formalization.
+See also the \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy}{project repository}.
+
+We used OpenAI Codex agents running GPT-6.3 Astra for most of the mathematical
+research, formalization, and drafting of the original manuscript. We also
+used OpenAI Codex to revise the splitting and matching arguments, develop
+the alternative transfer proof, and update the earlier Lean code and
+exposition. We used Codex agents for the universal tree argument, the restructuring of the realization,
+splitting, coverage and matching proofs, and checks of this revision.
+We take responsibility for the contents of this paper.
+\par\endgroup

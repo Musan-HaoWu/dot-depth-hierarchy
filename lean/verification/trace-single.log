@@ -1,8 +1,0 @@
-Tue Dec 29 12:59:18 UTC 2026
-Exact closed target, proof term and declaration origins checked.
-20247 constants (4623 named under TreeCertificate), 538 modules.
-Definitions modules in the term closure: [Definitions.hex_ec.hex_7f.Def_TCS500_A_Automata,
- Definitions.hex_59.hex_d0.Def_TCS500_A_Foundations].
-Direct and cached axiom scans agree: [propext, Classical.choice, Quot.sound].
-Tue Dec 29 12:59:43 UTC 2026
-exit=0

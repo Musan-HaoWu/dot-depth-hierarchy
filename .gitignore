@@ -22,3 +22,7 @@ paper/*.out
 paper/*.run.xml
 paper/*.synctex.gz
 paper/*.toc
+paper/*.vtc
+__pycache__/
+*.pyc
+lean/verification-new.log

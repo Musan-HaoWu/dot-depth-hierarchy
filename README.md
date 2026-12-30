@@ -1,19 +1,30 @@
-# Decidability of the dot-depth hierarchy
+# Every Level of the Dot-Depth Hierarchy Is Decidable
 
-> **AI disclosure**
->
-> GPT-6.3 Astra carried out most of the research and the Lean formalization. It also generated most of the current draft of the paper. We are reviewing, revising, and reorganizing the manuscript.
+**v2** · [Paper (48 pages)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean 4 proofs](lean/) · [Verification log](lean/verification.log) · [中文导读](paper/README-zh.md) · [v1 archive](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v1)
 
 **Authors**
 
 - [Hao Wu](https://musan-haowu.github.io/) ([ORCID](https://orcid.org/0000-0001-9368-4744)) — Institute of Science and Technology Austria (ISTA)
 - Liangran Zhao ([ORCID](https://orcid.org/0009-0006-4316-5528)) — School of Computer Science, Peking University (PKU)
 
-[**TCS500 #178**](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) · [Formal statement](lean/Endpoint.lean) · [Lean proof](lean/DotDepth.lean) · [Verification guide](lean/README.md) · [Paper (PDF)](paper/paper.pdf) · [LaTeX source](paper/paper.tex)
+**Theorem.** Given a deterministic finite automaton over a finite nonempty alphabet and a nonnegative integer $h$, one can decide whether its language belongs to level $h$ of the dot-depth hierarchy.
 
-> **Theorem (uniform decidability).** Given a nonnegative integer *k* and a deterministic finite automaton *D* over a finite nonempty alphabet *A*, one can decide whether the language recognized by *D* belongs to DD<sub><i>k</i></sub>(<i>A</i>).
+[TCS500 #178](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) asks for decidability at each fixed level. The [formal statement](lean/Definitions/hex_ec/hex_7f/Def_TCS500_A_Automata.lean#L66) is `AtlasA.TCS6561`. We also prove that a single machine decides membership when the level is part of the input.
 
-Problem TCS-6561 asks for a decision procedure for each fixed level. The [Lean 4 proof](lean/README.md#formal-statement) gives a single algorithm that takes the level as input and halts on every instance. It gives no running-time bound.
+> **AI disclosure**
+>
+> We used OpenAI Codex agents for much of the research, formalization and writing. We take responsibility for the paper. See [Provenance and formalization](paper/section/provenance.tex) on page 47 for details.
+
+## What changed in v2
+
+The [earlier proof](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v1) uses tree certificates. This version constructs a finite quotient that works for every choice of accepting states. A certificate tells the algorithm when it can stop refining the quotient.
+
+[Section 3](paper/section/03-universal.tex) treats finite colored sets with several preorders. The universal tree theorem reduces inclusion of two families of finite trees to a single finite test. [Section 5](paper/section/05-realization.tex) gives two proofs of transfer. Repeating a chain of colors at the highest grade suffices for the decision procedure. Expanding a branching tree gives one common witness for every grade.
+
+| Proof | Fixed level | Level supplied as input |
+| --- | --- | --- |
+| [§5.7 Repeated chain](lean/Direct/V6ChainMachine.lean) | `TCS500.Atlas.TCS6561ByChain` | `DirectTests.Finite.uniformByChain` |
+| [§5.8 Common root](lean/Direct/DirectConclusion.lean) | `TCS500.Atlas.TCS6561` | `DirectTests.Finite.uniform_machine` |
 
 ## The hierarchy
 
@@ -28,30 +39,22 @@ Level zero distinguishes only the empty word ε from nonempty words. Each step a
 
 For example, over {<i>a</i>, <i>b</i>}, the language of words ending in <i>a</i> belongs to level one by the marked product <i>A</i><sup>∗</sup> <i>a</i> {ε}. It cannot belong to level zero because it contains <i>a</i> and excludes <i>b</i>.
 
-## Proof idea
+## Reproduce the results
 
-To recognize a **yes** instance, enumerate level-*k* expressions and test each for equivalence with the input automaton. If no expression works, the search runs forever.
+From the repository root, compare the sources with the saved verification log and the paper.
 
-For a **no** answer, consider a fixed pair of states, one accepting and one rejecting. Call the pair *pointlike* if every finite family of level-*k* languages admits two words that reach the respective states and agree on membership in every language in the family. The words may depend on the family.
-
-The [pair criterion](lean/DotDepth.lean#L7430-L7450) says that membership fails exactly when such a pair exists. If the language belongs to the level, the language itself distinguishes all accepted words from all rejected words. Conversely, if no pair is pointlike, collect a finite family of distinguishing tests for each pair. The automaton has only finitely many pairs, so a Boolean combination of those tests recovers its language.
-
-The key step is to make these obstructions searchable. At levels two and above, the proof characterizes them by [finite certificates using regular tree languages](lean/DotDepth.lean#L35935-L35958). Separate arguments cover levels zero and one. Running the two searches in parallel gives a decision procedure because exactly one must succeed.
-
-## Verify the proof
-
-With Git, Bash and [Elan](https://github.com/leanprover/elan) installed, run these commands from the repository root.
-
-```bash
-cd lean
-MATHLIB_NO_CACHE_ON_UPDATE=1 lake update
-lake exe cache get $(cat mathlib-imports.txt)
-bash verify.sh
+```sh
+python3 -B lean/check.py --paper
 ```
 
-The proof uses Lean **4.33.1** and a [pinned Mathlib revision](lean/lakefile.toml). See the [kernel replay instructions](lean/README.md#reproduce-the-checks), [verification logs](lean/verification/) and [guide to the source](lean/README.md#reading-the-proof).
+The [Lean guide](lean/README.md) explains how to rebuild from source and replay the proofs in a fresh kernel environment. The [chapter index](lean/README-zh.md) maps the paper to individual declarations.
 
-The only warning during verification comes from the deprecated import `Mathlib.Data.Nat.Lattice` in the [TCS500 definitions](lean/Definitions/hex_59/hex_d0/Def_TCS500_A_Foundations.lean#L19), which we use unchanged.
+To build the manuscript with pdfLaTeX, run the following command from the repository root. It places the output in a temporary directory, preserving the archived PDF.
+
+```sh
+build_dir="$(mktemp -d)"
+latexmk -cd -pdf -interaction=nonstopmode -halt-on-error -outdir="$build_dir" paper/paper.tex
+```
 
 ## License
 
@@ -60,3 +63,5 @@ We license the original Lean formalization, build and verification scripts, and 
 The [Formalpedia definitions](lean/Definitions/) retain their [upstream Apache 2.0 license](lean/LICENSE.formalpedia) and [attribution](lean/NOTICE.md).
 
 The project license excludes the [manuscript](paper/), including its LaTeX source and PDF. No separate license for the manuscript is granted here.
+
+The [LIPIcs class](paper/lipics-v2021.cls) retains its [template license](paper/LICENSE-lipics.md).

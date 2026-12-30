@@ -6,3 +6,10 @@ lean-toolchain text eol=lf
 mathlib-imports.txt text eol=lf
 SHA256SUMS text eol=lf
 *.pdf binary
+*.tex text eol=lf
+*.py text eol=lf
+*.log text eol=lf
+lean/LICENSE -text
+lean/LICENSE.formalpedia -text
+lean/NOTICE.md -text
+paper/lipics-v2021.cls -text

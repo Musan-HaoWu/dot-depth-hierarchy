@@ -1,0 +1,132 @@
+% !TeX root = ../paper.tex
+\section{Finite certificates and simultaneous realization}\label{sec:certificate}
+
+A certificate makes a promise about finitely many diagrams. We will
+use it to realize ordinary trees of arbitrary size in any target
+quotient. The two parts of the proof meet at
+Definition~\ref{def:cert}. This section assumes a successful certificate
+and proves its sufficiency. Sections~\ref{sec:split}--\ref{sec:exist}
+construct one without using sufficiency.
+
+\subsection{The test performed by the algorithm}
+
+Imagine choosing a witnessing point at grade \(j\). At higher grades \(i>j\),
+the letter already specifies concrete requests that must be preserved. At
+grades \(i\le j\), by contrast, we do not yet know which continuation or guard
+the realization proof will demand, so we require the witness to cover
+\emph{every} true diagram up to the designated bound at each of those
+grades. Lemma~\ref{lem:one-tree} reduces each check to one tree.
+
+\subparagraph*{Choosing the bounds.}
+Our algorithm searches only over tuples of reference precisions
+\(p_1,\ldots,p_h\). At precision \(p\), we use the uniform observation bound
+\[
+    \Theta(p)=\treebound(p)+\max_{1\le i\le h}|\Values_i(\treebound(p))|.
+\]
+Here the first term accommodates the universal tree at precision \(p\), while
+the second bounds the number of possible labels at observation bound
+\(\treebound(p)\), as needed in Proposition~\ref{prop:full}.
+
+Set \(N_{h+1}=0\). For \(1\le j\le h\), require
+\begin{equation}\label{eq:numbounds}
+   p_j\ge\max\{1,N_{j+1}\},\qquad N_j=\Theta(p_j),\qquad K=N_1 .
+\end{equation}
+Thus \(N_j>p_j\ge N_{j+1}\), so \(p_j>p_{j+1}\) for \(j<h\).
+Enumerate \(p_1=1,2,\ldots\). For each \(p_1\), test the finitely many
+strictly decreasing positive tails. At the first \(p_1\) for which some
+vector satisfies~\eqref{eq:numbounds} and admits a certificate, keep any
+such vector.
+
+\begin{definition}[Certificate]\label{def:cert}
+Assume~\eqref{eq:numbounds}. For each \(1\le j\le h\), set
+\(I=\{j+1,\ldots,h\}\) and \(J=\{1,\ldots,j\}\), and write
+\(\mathbf N_S=(N_i)_{i\in S}\) for any \(S\subseteq\{1,\ldots,h\}\).
+A \emph{certificate} specifies, for every \(\nn_I\le\mathbf N_I\) and every
+\((u,\FF_I)\in\Joint_{p_j}(\nn_I)\), a single joint element
+\(z^*=(u^*,\FF^*)\in\Joint_K(\nn_I,\mathbf N_J)\) satisfying
+\begin{equation}\label{eq:cert}
+ \boxed{\begin{aligned}
+  \alpha u^*&=\alpha u &&\text{(preserve the image)},\\
+  \FF_I&\subseteq\FF_I^* &&\text{(retain the old labels)},\\
+  \ThAt{i}{u}{N_i}&\subseteq F_i^*\quad(i\in J) &&\text{(cover all continuations)}.
+ \end{aligned}}
+\end{equation}
+The parameter vector of \(z^*\) is \(n_i\) on \(I\) and \(N_i\) on \(J\).
+\end{definition}
+
+We do not require \(\pi_{p_j}u^*=u\). The labels may grow, but all
+inclusions must hold at the same point \(u^*\).
+For \(i\in J\), we have \(N_i\ge N_j\ge\treebound(p_j)\),
+so Lemma~\ref{lem:one-tree} reduces the final line of~\eqref{eq:cert} to
+\[
+           \Univ_i(u)\in F_i^*\qquad (i\in J).
+\]
+Thus every test is finite and the required tree can be constructed at
+bound \(\treebound(p_j)\) before we know the larger \(N_i\).
+\Needspace{3\baselineskip}
+\begin{example}[The two grades when \(h=2\)]\label{ex:twogrades}
+At \(j=2\), the input is simply a point \(u\in U_{p_2}\). At \(j=1\), the input
+is a pair \((u,F_2)\in\Joint_{p_1}(n_2)\) with \(0\le n_2\le N_2\). In both
+cases we must preserve \(\alpha u\). The table gives the other requirements.
+\[
+ \begin{array}{c@{\qquad}l@{\qquad}l}
+     &\text{grade-one label}&\text{grade-two label}\\[2pt]
+ j=2 &\ThAt{1}{u}{N_1}\subseteq F_1^*
+     &\ThAt{2}{u}{N_2}\subseteq F_2^*\\[2pt]
+ j=1 &\ThAt{1}{u}{N_1}\subseteq F_1^*
+     &F_2\subseteq F_2^* .
+ \end{array}
+\]
+For the second row, take \(u=y\) and the label \(F_2\) constructed in Section~\ref{sec:supply} (now at precision \(p_1\)), so that \(n_2=1\) and
+\(D_e\in F_2\). The witness \(z^*=(u^*,F_1^*,F_2^*)\) must retain \(D_e\) in
+\(F_2^*\) while simultaneously containing in \(F_1^*\) the one-slot diagram
+carrying \(\ell_1\) (since \(y\) supplies \(\ell_1\)).
+\end{example}
+
+\subparagraph*{Using the certificate for a letter.}
+For the finite realization argument we use the alphabet
+\[
+ \CertA{j}=\{\ell=(s,(n_i,L_i)_{i>j})\in \Letters_j(N_{j+1}):
+                          n_i\le N_i\text{ for all }i>j\}.
+\]
+These constraints apply only to the top-level bounds in \(\ell\). Nested
+diagrams retain the bounds of Definition~\ref{def:diagram}. In particular,
+\(\CertA{h}=M\) and \(\CertA{j}\subseteq\Letters_j(N_j)\).
+
+Whenever \(u\in U_{p_j}\) supplies a letter \(\ell\in\CertA{j}\), the
+inequalities \(n_i\le N_{j+1}\le p_j\) (\(i>j\)) ensure via~\eqref{eq:supply}
+that there exists an input \((u,\FF_I)\in\Joint_{p_j}(\nn_I)\) with
+\(L_i\subseteq F_i\) for every \(i>j\) (including coordinates with \(n_i=0\)).
+Fix one such input for each triple \((j,\ell,u)\). Its certificate witness
+in~\eqref{eq:cert} then retains every list, since
+\(L_i\subseteq F_i\subseteq F_i^*\).
+
+Conversely, given any joint input \((u,\FF_I)\in\Joint_{p_j}(\nn_I)\), set
+\(s=\alpha u\) and let \(L_i\) list every member of \(F_i\) once. Each list has
+length at most \(|\Diags_i(n_i)|\), Proposition~\ref{prop:joint} gives
+individual truth, and the input itself provides joint coverage. Hence \(u\)
+supplies the resulting letter in \(\CertA{j}\). At fixed bounds, one may
+therefore equivalently require~\eqref{eq:cert} for every pair \((u,\ell)\) with
+\(\ell\in\CertA{j}\) supplied by \(u\), replacing \(F_i\) by \(L_i\) for
+\(i>j\).
+
+\Needspace{8\baselineskip}
+\begin{theorem}[Sufficiency]\label{thm:sound}
+If \(K\) admits a certificate, then~\eqref{eq:transfer} holds for
+every target precision \(k\ge1\). In fact \(p_h\) itself also satisfies
+the transfer conclusion.
+\end{theorem}
+\begin{theorem}[Existence]\label{thm:exists}
+For every \(h\ge1\) and every refined morphism \(\alpha\), there exists a
+certificate.
+\end{theorem}
+
+To prove sufficiency, we first explain what the certificate lets us
+read at each point. We then separate three questions. How can one
+root support many children? How can insertion provide the witness for
+one child? Why do both recursive calls terminate? The answers are
+Lemmas~\ref{lem:common-witness}, \ref{lem:guard-insertion}
+and~\ref{lem:cost-descent}, respectively. Once combined in
+Theorem~\ref{thm:realize}, they give sufficiency by a single chain
+in Section~\ref{sec:chain}. Section~\ref{sec:joint-root} proves the
+stronger assertion~\eqref{eq:overview}.

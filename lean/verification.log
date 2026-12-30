@@ -1,0 +1,2871 @@
+Using prebuilt packages without Git metadata. Check the Mathlib revision against lakefile.toml.
+Lean (version 4.33.1, arm64-apple-darwin24.6.0, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+fae22c9b9acfc5a36cef69232118a0adea0fc308bf769c835f3a7ea60b53bd54 Route.lean
+edc28fb1634d07e6bdc660e03e2e1c1f8266f913ad23a46ed6481e22ba38cf2d Definitions/hex_59/hex_d0/Def_TCS500_A_Foundations.lean
+ff97c6d9201b95f3b2b08bf4e5116883637d548960b335a5d23101ea95483644 Definitions/hex_ec/hex_7f/Def_TCS500_A_Automata.lean
+155b471d83fd5882c29e79f95faaed408026401c7060ea5f38c3e431ed164aaa DirectAF.lean
+06428c5ef4b7507a5abd776d72f9f582bf88f1d34c12adc0317b7462ff9277a1 DirectAdjoin.lean
+02951af6c8e2b78ea656a4f1896bb425c29f54b4a48145eb01d328552570b4b6 DirectAdmissible.lean
+74acb7c5954368f261e32a6958b6031775890899aad15f6c60ed8efd5671ec93 DirectAlphabet.lean
+7c1b0e2a0a720cb21c57f95143d352bf4030d2c42b3da79e99b017372c4e1810 DirectAudit.lean
+66b80b7bffca8dd1bc19bfe7648729463c1064c57cd2818a3256b4330e745231 DirectBagCodes.lean
+198b608b527f74ba4e604e719d89ed5d7eabc85278e89c36c5bb92a09556971d DirectBagMachine.lean
+47f1e1bb26f2f53495c2c2f202b67964a6d92b704eee5db03402118581458357 DirectBounded.lean
+73b1d097192499d84a85558b18a06e584846c04bfdee939960fb6b11e1ec46a0 DirectBounds.lean
+0286951c73e4a1c6e917cf2aa02bd18d1a78481d8c4cd83fc4bf2c9e067e906e DirectBridge.lean
+e0b777590a74f89e2f4ce2c2dd63b55da9f945543b0c342db78a2f3ffa11cd89 DirectCandidate.lean
+7a19a4ab9bed48e9e0eab27a074c8072d9cd1061bea80174b4fe027cfa51c43c DirectCertificate.lean
+0f60fe3c3c9c29262cf8ef13d83a85a16b15450c3d84470d03c82d90b52faa59 DirectChain.lean
+9168e4f80d8b2c9a879b3783a2c5a65b247a00e851452a58f13c421c1e91b95b DirectChart.lean
+ee1298316a4556a760875b9a1cdf7f53ebca5af8da750f0cb779148ad74dbbd9 DirectChartProof.lean
+bf6267d96c66fe3253deac0e20b9b3483d132f625052ce6fdf10387ea00263c8 DirectClosure.lean
+c4aac714820c97400c3739b89ebe8c9f0022c16acf2ac591d55eedf9862ad52f DirectCodes.lean
+981a117f7ea55d3cf1ddfac2e23ddca65e2550ff893d1f015336315689ab2156 DirectCofinal.lean
+3bef68231c900a053c47faeeb5ff715f193f62d777f8feba39690939bbb7d5c2 DirectComparison.lean
+695261925b09d40d7b43291589c4d400bb6ea95bb49af62c646f263facc3793f DirectCompiler.lean
+c9e6ea3b6c9c0bc79769998f0f6adf94e9cca14a85e5f5d97db41857b3f385f2 DirectConclusion.lean
+4d4f4431406fbb8a98e82021d2b9c867b080e19c650ee28da1dc190136203c1a DirectConcrete.lean
+d53d77afae834b1667cbba4986d433ebee7f4daabc43e7090af868f08c19d176 DirectConfigure.lean
+e5e2e485e05bf1c3bceff3b049c40d8f8f3d4aa3374846d781b6157bdd12c3c5 DirectCost.lean
+264d301b52cd3177966b248d96f3d3181a91cc50c2fca29ca8fd3a07051c6aeb DirectCount.lean
+d0c2496b08865ab89bd3cae586f605d92039c0b78c3bf1ca7cb94a01b77f29e0 DirectCover.lean
+816cd3fed6ab82f7702f6a94b3c99b6d6d47ac1c889ef3fd3249f39612d1bfad DirectCriterion.lean
+e092696d8305aa1b06d498e24c040cdea6521a492cdee3e6b87249ff4109c90f DirectCut.lean
+3b95e65b48b972830264acaefc6664915e5872e06889c342f1e5be772bf70657 DirectDFA.lean
+6e5d756a28a50e85f71d5a9955a2eed7b3a450b5983fe947cac0664de47bb89d DirectDecrease.lean
+f1209e61d3027bd17978e106f212ff6de7d6e0cbbf164c5f26f228b9869a7950 DirectDescribe.lean
+16678afcf7add6235f5b2a0d0efa7c311365b98e78c39db807ee53cfa7ce7e5f DirectDiagonal.lean
+b4b3ffc91bfdaa6ef324dc2115dfcf50a6f2de03bf7c1745ef2bec06f6772e8d DirectDiagram.lean
+91bf41f5c94cfbbe072856545898e1e6ad2e18f3ef684e5422aecff5fa4f7d1e DirectDomains.lean
+05a7040df6fc8124dc6ef646b9235e805b6f3d9696a3131aa9a6f4373af8e157 DirectEffective.lean
+0e78de8a4e53ad4e479ff9a26fdc84f56b5af3d42f303882328f3ea4f73fefed DirectEncoding.lean
+dc8a93381c0bd656cc9814eb89e66c19ce4169526f9281d262bc90254a7c7e93 DirectEndpoint.lean
+2a3cb5e7085b9d568a20bd69e13976cd6246fe8d418af2bb8046f0d9de55e4d8 DirectEnumeration.lean
+92d113463f16b4e41b1c6387fb2dc080e213bb353b4f080b1544ff2189d2fb2e DirectExecute.lean
+651aeba8a3132132ce4eee793e835cf4d6e0d549f1b5f5f2e33458a58ff3c8ee DirectFamilies.lean
+77e49009b391444c920dac410c4ca33f9240755d44332932f7fe4d52f450fcf4 DirectFinite.lean
+fbe3ac014ae29da7244d7b926be063de4e08cf889087314ceddba74cf832334d DirectFirst.lean
+70a5f83edc6c8b6ed8d3736c13a39b50a8af92553f84e4f1acab0db6c1009276 DirectFixed.lean
+3a6b279199bbe08e14af615381e9795009fa80649441655aaca37c885f9eb11e DirectForest.lean
+96f132b54eb778ff1d93c57b15a583294a948da8983e2c749d35a34a2489d08e DirectFrame.lean
+1ea7b7488a35c309fe20156d9c9c36e14d6ce9450299f10653fc5214f1029041 DirectGenerated.lean
+23cabaf5f5b2aeb6a03a005f81d12ad4479b1f68f5017fc9145cc12966e13d50 DirectGenerator.lean
+3366d9927fff13db100283a7115a54f9cac64e96ceb6cf3d0c4c2d8d10e14496 DirectGuard.lean
+5d1fd786d27a0dc7554deedc9bcd55791d2523f1d85ef89a32d537f5aef0048c DirectInsert.lean
+3a8f5775840781ae9eeafe7f9f29256c9012ac180f7368d3493deaf03a4fdcd8 DirectInstance.lean
+661c3750ed52340b562143ef3d3759c01abcbf5319f00c615e4e6fe06c64cade DirectJobs.lean
+c1a37bc955ee97d0f6b0012f0ee4839f84c054d66f5cb3482900f21b0c407d19 DirectJointCode.lean
+e41ac03a78407abaf6daf4bae2ee7e41e7c1b2496cfcaa0d402f182606495572 DirectKernelCode.lean
+90f31dbd77a66ed96bc40bc8d51bec310a14961d23f9f46a1846ae43a379db39 DirectKernelProof.lean
+7be249f54f817ce393a6f0729ada7d09459a43e2ec7f458244a2be73313d4bca DirectLanguages.lean
+4aa9b0868148cd5728f89fd824e612c7db3513e92298eb96024ffed1645bf74c DirectLeaves.lean
+14bb5470759975e817886dcea9a5c5a848e6cbcf5e7b7ac131a2be95211c5ccc DirectLetterCodes.lean
+819d204f711709e4d27800d3b6fc743a8c85c035702444d99bd9ecf53309e142 DirectLevels.lean
+31025c8ba39824023d7bc429956cc19e14fbe56065eae7aa533a848161c012bb DirectMain.lean
+57eaa745193498c6e7cf96b47b21064c081de5d2f6499fac1cb5612b6b279c4d DirectMapTest.lean
+cd6fb9a7b5715bad3dba22249d2a31ddd6a4138106dc9012ebaf10a36a632a75 DirectMaps.lean
+75e6620ac7be186fed2736b908e0c98ec69d48deca5fc3f5f8706e33f1c369c4 DirectMatch.lean
+868a8cc285bbecc8762b8febdeaacadf77a2141d8f92ab53ff79761abf5d91a5 DirectMiddle.lean
+c293f1ed486420c4ee62d2a3ffc5268e22956ea2b1b5fa6899ccb4e2d35998c3 DirectModel.lean
+23adf30aa61e6ba7bd25005d31ddfa0e0621dd5d1a648ee68a43ea4f3ad39456 DirectMonochrome.lean
+b8ced88493566ad4c58a2267d7c7e3769fc941073eb4ff01819e6746ade01564 DirectNumbers.lean
+e27e57bb359963deb747b7ac07de91292acbd37c33701a3abda4e5d5dc011f9b DirectNumeric.lean
+23f337cc74f447108ffe2c2227da037a29d6a61258f0d024f6ccf257104d16fd DirectObserve.lean
+f86acee2ed0fb6f5b6b3c09bbc42e3a7bc9cbca4a76e1358139d7ac50a725612 DirectOneTree.lean
+ca466d7466a0e40cb6dac6bc473bb6c9ce91960b9147a42c0b6b62594de066f6 DirectPair.lean
+6514bb7325e045e2b5168fb9799e0f70d3317009bdd4129c9010f749636e7b3c DirectPool.lean
+6db7f5d12ea362d713d4a28853154f09f020ee03e2b53bd97c0b9ecc2a4c0212 DirectPower.lean
+5aa2502a976c9aa7e9e68e29c68ed94eb691b2b59148f3ab4c2886585b118289 DirectPowerLift.lean
+df3f95816b17d73bba862b104183ce124f2ad438143c592aa284374ecf021ee4 DirectPremises.lean
+2539bfcb42e67026eb472b688ca634930bc606f4260f55417f67b2cbd1fd0c0b DirectPresentation.lean
+4cc1f9f82f59ca87060dd0260035e00cf496b76f0c1da02bd0836c3ec9f7d80e DirectProductTest.lean
+d083972964e854208a66f0b071e3d279411945f8c522e09341d87fa1596d0bd8 DirectProducts.lean
+0b6b623788074f182a720f3e80c64612a6bded271d4afcf531223e52949002cc DirectProject.lean
+0976252d85c1ae1455c8e4558091678b0bf500db4f6f58c3ce47d3ade0de5a97 DirectQuotient.lean
+86db60298b2896f657014d9fc72d1f7415c1f878899d4a519b31e87e838e61cb DirectRanges.lean
+408fcc4fb094957286b37fc2ff7c09e3e934ddd71c24fa041ab564cc558e45aa DirectRateCode.lean
+613c3f1e87b756bc76413f87d617dff6bd3113a0d053511baf6efa161eb39ffb DirectRateProof.lean
+61f849496014fdccfa138d2f1abb84cea6ada9cde0797af4dcde7206cd2fe3ea DirectRateResult.lean
+4da9c2469e36c17c2269eb764e032b740ed074ac94f9b2bd02722021c37d814c DirectRead.lean
+2ef6ae0fcff84347c2b89062ddad1bd582d5594289a5844eb7869a1bfe05f1c7 DirectRealize.lean
+be4c38ecbe6ab8cafa9fc4f4e04cd409c2520a2f7c7f510c310132867567355b DirectRecover.lean
+9aef108a54f614764c14a4d383e1ae0a088c4d94956b9f6f27f4d4be2de1c44a DirectRecursor.lean
+bc96777a60ac7254b94a774beccb495d5fe3087e86a3a274694dd429ac89a493 DirectRefinement.lean
+1eae16203041a1714a802ff58324df18ab768ead188721f271e9b448b08140e6 DirectRepeat.lean
+ea5d5c5d52f3c7124c6221a2385d7023dcdbc582aa8f28c07ef296a291c237d8 DirectReplace.lean
+a70761be9c982f7245d0b4a79018162113c7f753d8ce3dadf593ba406e3e6210 DirectReport.lean
+032f3fdfe32d8fac130ded05a66d8b540b05c09adb89cd6bbc28125063aa9061 DirectRepresentatives.lean
+39666e5305e16339fb353ae9cfb4fd958428606646953bb92cd8f16c83f3ad55 DirectRoot.lean
+284b975a16a40530a30e89d34f760c0a17a78c79e06f5b30d6e268a7800822f2 DirectRowCheck.lean
+0978874ccc978393209d1fd1a302c5df99c2ec1e12b0836f509fc00dc6748586 DirectRowMachine.lean
+997e2852459c42456e4420e109a330f04c397b12cdb3d6dd45d7292eadde1092 DirectRows.lean
+7d39b55c79b494c430abe3744fa1e5d01d356c36cf7c01d05facc9fd67867980 DirectRuleMachine.lean
+6ae5934d3c9badfad42ae6e9d47648f6a057b986b4f9c458660461b079d909e0 DirectRules.lean
+3007a23deecd07ff2fd4e7455699a83712bb966fc151980e9f66c33a0c3d70d9 DirectSaturation.lean
+bb3f25987180b623dc36b0cfd023e2549995e7a4594d0da669b19db162daec40 DirectScan.lean
+ba6a9218788c16728f8d3300588be1ba6b809a155ec124be59cbfe7b5e295945 DirectSchedule.lean
+4d7dfb00c17e95323f58f76a81a63bf8e55b21cf9944ec7b77720439fd8006ae DirectSearch.lean
+48fbefc3fd6580ded3cfb6c72b23bbca18f3a0b9077260ecfb1fd0645cb3ccc7 DirectSelection.lean
+c91d35e951f0f62bc42ea9f355989412d2b4be35c834b98c0aa2ced8389ca7cd DirectShapeTests.lean
+19f7a54777a17504779597eeb22d5e1fa12a5dd116d9eb5172147e433def7132 DirectShort.lean
+9d90dac3c21e9cfa659f5a62ded877eb84b9cb9c20016c47e499bc156a3fec3b DirectShortcut.lean
+269836638f536cd3b80b0b35b850cfb9a289a3ef0a609f755a402b199fcbbf10 DirectSimon.lean
+f26867ca44793f40554df0e1c5e8b42563e7795301c9e16ff9f035e9b3b5dc85 DirectSlice.lean
+f4007b9a6db374307cae5829d1b6cf0c8cb973e0dbced0b8f3019f267b2c9372 DirectSplitting.lean
+ad2d12979de228616ae48d6cf0e3e1ff91c368846ac0c74073b4559d4be3494a DirectStabilize.lean
+0c0c31e5ca3e368a9f057662b615a54ed0167af434085788beba97b7c8374a55 DirectStage.lean
+3720dcfdd0a2cbb4845f7a842fe7ffe564bb4b0a905fadf389c16b12448dc8a1 DirectStateTable.lean
+3b2256a76f06bb1897a071a0b22e13df47559a2d4b07e1dffbe578bebbb02ed6 DirectSteps.lean
+b85450a8f61b94c90769a447907c04edea7772995825b7e49b4702b025f7d9b9 DirectSufficiency.lean
+437442316fe90c4deced6125cdbe9dd237e4eefa441c85979822096d52a155cb DirectSupply.lean
+0cb7860cce001f6c77559554c5f11372a7be2cac733910c3f3bb53f861f045e6 DirectSupplyMachine.lean
+8de3cfc9bc1514ffef61c085161eac2d8ce792e168d145a8642a24f95f12cb5f DirectSupplyProof.lean
+ec13a1c3dd4eb47aba4490c497adc961e7cb025347f70cf83e6206df7428f36c DirectSupport.lean
+a5675b715e4f267d14ece48898726e820e1ae7621ac7750d10eb44c117400db0 DirectSystem.lean
+311fd48cdbdcf7304966fd8dce0bce34a5bbfa28772133626ade4d7e65e4c4f4 DirectTails.lean
+015232ed538e6a723636479229f5056bd5ca094e825d66fb43a7e7b5a68c5b97 DirectTarget.lean
+4769f81ca67ab2c82e2a49a09b83968383840b1591915b217a788ecf405fc126 DirectTests.lean
+7344e4e11f43acf6bb54c190bb50d8268f81f2781938a42e420d6010d5eafae8 DirectThreshold.lean
+325ef19d8f542e2e659f0b8ffe1f475a065aac0515c6080afeae01a34f3de798 DirectTower.lean
+e43677681038132ecf5c46fa57b268882faaf3af5a9d153bee4ee08e4426dc70 DirectTransfer.lean
+e0a0ed93aed7d4b468f7208bbbc0e4b34c0801ae7ab220903f007e9aa73a4bd6 DirectTransitions.lean
+aa7698efe3fa077c97f74ea17a792f050c2ba2aad033c1f24177602882b10261 DirectTreeCodes.lean
+583a063f17b7278cd9f56055b72aab2b60a92980dba587759372b73a2c88f2ab DirectTrial.lean
+98f2e205dbeb9952fd40e5f74a33b8f79efb80c6a59c9ecdd0422e78de0a5cca DirectTruncate.lean
+3488ba4826fd02078fed799dca0846e891560086a089e004be26a25ebf482b19 DirectTruth.lean
+88d7c3c2d11040ac273ca94755f151b1eeeb9ef28238363f2ad9bbaccc866bd2 DirectTruthCode.lean
+e831c8944e4ca98a06c880e00b0b6f4676868c01002d513f5652fbe82ace7991 DirectTruthMachine.lean
+fadf7b5a3444e0db214ebee7bbc7c0e5ea3706b1be0effef18111da30ec74c5b DirectUnfold.lean
+f75a8caa1c9383489aaced38f3ed8c95155ff72180b2ffa8d3059bff4bec974c DirectUnit.lean
+b51e77e46d27281c659d46faf2f1c2761ff5b3d33692c22e829ed29d2e6f3499 DirectUniversal.lean
+8e7100bffec94a7bbad6a7a6e5149ea0b173af4cd5af67beaa3e5e6904a7a601 DirectVectorTest.lean
+4e8a7b4250af0c84f24fa3343fb44b3697155dc35d13f15b7184226b91a10e04 DirectVectors.lean
+48bf9d1a2524841af66afab43428d045e3809ece02b83eda2c769ecb1a0932ed DirectVisits.lean
+262d579bf0373c3371ffbe23ab470fb25a090c2da47ff27ae77e4c4b78957c61 DirectWordCode.lean
+ff5a915bc055a429f9f9babe6bca733ba8f152f47edb9b56a8801c64f0dbe248 DirectZip.lean
+8c52fc1711a109265cb5aa6f5a5a35ad277f7ee5b0c2852e339b1f6b8716c73c DirectZipCode.lean
+1a5783b0ad5a99bfe489dab0e8850e5d648339d1a2b669b62192e71cf6be39fe TCS178.lean
+e615d572cc121f2be67ae6683303e34baa634ec7b6b660f43e392e5b57f69cff V6Annotation.lean
+54216727c12bb2cbd9a7fafdc0895939f93825876729f186a0cfaab6f46692c8 V6Base.lean
+4805fd5de1039d56e77f902b90ac758ee27620a2ea58ce13c5fa2b8579556ef3 V6ChainFrame.lean
+f64ea935a3d112bfdd266c6b85bee394ddd60ef4e9aeddf58aae12741636f033 V6ChainMachine.lean
+fcfa14e2e39e86fe3ccbb21a5cd916334ec31a3d858d1d64faaadaa8405bf5ed V6ChainSlots.lean
+5bc468fb23e6a7e2a1cbaa75d3ba19a083dffc97cca75fdb278e02a40aa64ec1 V6Compat.lean
+41af92e3fed6fddc0288ef70d0a78a0a4ec44dd5d76f00949f50e16dbbb7cecb V6Counterexample.lean
+adf3e74787401f00116aa2be89b9aab00b8dad001fc7dd8c2e123db928f57f72 V6Decorate.lean
+1325c7e1e47a3d6e8366e26828473b555ba765ebdfc1858ba40f6a6409b16c75 V6Erase.lean
+aa5aaf3e71e0df3d651ded13319e9a97365c237d2d75b53b0640001d21d1ea4b V6Eventual.lean
+e0046a390ebc09bbaafa19d6df9663642112321e16663023653354ead43da280 V6Expand.lean
+4574e913c446e6aeb12b6a92785367fad048d04c000caec4052f7095a10c21fe V6Forest.lean
+2507290708de8882aa9bae67c1ee91fb5df088145199cc37178d16f3d7f4062d V6Forget.lean
+27d829212009cf6e8f5fadb8291aac7cb0c7009a37eca8fae535c394b95a9add V6Gap.lean
+7b511169ff0d93dbf7690b90ebb1d38f3682a0c677b977f177b50c8628d8afc6 V6Grade.lean
+e8db2e56bf9de211590e12d6813dafcdafa84efe992a05683d795a6038f79ca9 V6Guard.lean
+e81f886e3c81877c1400be753956274d0c3bb62847676a37c21186be532e6624 V6Precision.lean
+7b18d14013827cc918378da8df58ab5b1a78283e8006d64a319c92997055da8e V6Product.lean
+989e799acc57252eb78213a866481e54859053eee3198a3571d7194594c49f94 V6ProductInstance.lean
+dea028d9d62b8851b2bf5d67bcde47c7c4c6a85a5756ecc7504c8a55b5fbf17e V6Quotient.lean
+188cdfa8aaab54aa060b49166f199cfa5d47a3b73f5512461345c348839e5f8b V6Reading.lean
+1b1d326111f7b722c970e049d11f7af8910e900fedd5c7a6fac088bc95682b82 V6Rows.lean
+8a880d20ed77095ed58ad9fa038b7b82e886192098712b8ffa366dc21ad8895c V6Single.lean
+a017ae4e1239e44b4b47bb25a8fed29fe26db5be903e47525e775d15e0466aad V6Size.lean
+9cad6e11776aa20f05ae5d44defcb87075832bc9e986c01f92408f82f231d7c3 V6Splitting.lean
+89ca43464632901912d90f325193af3eecbd1002399f2f184bb6ed35709b5829 V6SupplyTree.lean
+8b62875e330f8d6fcc920e0925274219931f0c7e36e2cd8033354e7ee8d24b11 V6Table.lean
+f1f7e4515a6f8952f1b8ed69ea45b3820fa3da4114c587fb226b3fd935eb4ba9 V6Tags.lean
+0ebb4482c2ace9cbd1d90d4b6fb69abb7102ecf5d4935094cb7ed3de8503a405 V6Template.lean
+b55dc867515967fbffcf353eba01b407de5511e37ba8548c8edac756812b46f4 V6Test.lean
+f43cba955e3a44845b8dbe7068077c83034550c580910dea94d8a1b04436b7e3 V6TopChain.lean
+309fa13319951c6fc89f44e958f37f95d61d6b503903606affeafc8f2017c788 V6Universal.lean
+b16eb22dd4a29bf9a50e2f273079b376e5d9661b429813e35b8b4c7e3dbcd40c V6Witness.lean
+Checking 177 modules in the DirectAudit import closure.
+DirectPower exit=0 
+DirectAF exit=0 'Direct.Rose.kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+TCS178 exit=0 
+DirectSelection exit=0 'Direct.Selection.thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Selection.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Selection.badIntervals' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRules exit=0 
+DirectZip exit=0 
+V6Witness exit=0 'Direct.witnessProduct' depends on axioms: [propext, Quot.sound]
+'Direct.commonWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.commonWitnessIn' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectMatch exit=0 
+Definitions.hex_59.hex_d0.Def_TCS500_A_Foundations exit=0 Definitions/hex_59/hex_d0/Def_TCS500_A_Foundations.lean:16:0: warning: 
+'Mathlib.Data.Nat.Lattice' has been deprecated: please replace this import by
+
+import Mathlib.Order.Lattice.Nat
+DirectLanguages exit=0 
+DirectTower exit=0 'Direct.Universal.finite_test' depends on axioms: [propext, Quot.sound]
+'Direct.Universal.point_test' depends on axioms: [propext, Quot.sound]
+V6Splitting exit=0 'Direct.SplitSystem.exactHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.SplitSystem.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectForest exit=0 'Direct.Colour.simon_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRecover exit=0 'Direct.Requests.records' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTests exit=0 'DirectTests.Precision.exact_insertion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Precision.powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+Definitions.hex_ec.hex_7f.Def_TCS500_A_Automata exit=0 
+DirectRanges exit=0 'Direct.Colour.once' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCertificate exit=0 'Direct.Tower.eventual_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Tower.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Product exit=0 'Direct.Products.Tower.uniformCoverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCodes exit=0 
+DirectDiagram exit=0 'Direct.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Bag.liftMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectBounds exit=0 'Direct.Limits.lift_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectDiagonal exit=0 'Direct.Limits.diagMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTruth exit=0 'Direct.Limits.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.true_label' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectMaps exit=0 
+DirectAdmissible exit=0 
+DirectSupply exit=0 
+DirectStage exit=0 'Direct.Limits.Stage.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectFixed exit=0 'Direct.Limits.Stage.supply_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectFinite exit=0 'Direct.Limits.Stage.periodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCompiler exit=0 
+DirectProject exit=0 
+DirectCut exit=0 'Direct.Limits.Stage.splitSlot' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRead exit=0 'Direct.Read.lift' depends on axioms: [propext, Quot.sound]
+'Direct.Read.product' depends on axioms: [propext, Quot.sound]
+DirectVisits exit=0 'Direct.Visits.binaryHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Visits.binary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRoot exit=0 'Direct.Order.guardInsertion' depends on axioms: [propext, Quot.sound]
+'Direct.Order.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectBridge exit=0 'Direct.Tower.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Base exit=0 
+DirectGuard exit=0 'Direct.Tower.oneChoice' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Template exit=0 
+DirectUnfold exit=0 'Direct.View.unfoldTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Expand exit=0 'Direct.Graded.Frame.test_height' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Graded.Frame.readings_iff' depends on axioms: [propext, choice, Quot.sound]
+DirectFrame exit=0 'Direct.Limits.Stage.jointAdm' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Universal exit=0 'Direct.Graded.Frame.read_univ' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Graded.Frame.allGrades' depends on axioms: [propext, choice, Quot.sound]
+DirectUniversal exit=0 'Direct.Limits.Space.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6ChainFrame exit=0 'Direct.Graded.Frame.colorList' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Frame.repeatedChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Size exit=0 'Direct.Graded.Frame.outerBound' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Graded.Frame.pathBound' depends on axioms: [propext, choice, Quot.sound]
+V6Test exit=0 'Direct.Graded.Frame.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Frame.oneTree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Frame.fixedRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Frame.singleRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectReplace exit=0 
+V6Forest exit=0 'Direct.Graded.Frame.pinnedTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Frame.forest_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Table exit=0 'Direct.Graded.Frame.cell_iff' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Graded.Frame.cell_congr' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Graded.Frame.table_covers' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Graded.Frame.evaluate_iff' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Graded.Frame.table_size' depends on axioms: [propext, Quot.sound]
+DirectTruncate exit=0 'Direct.Limits.Stage.truthLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Stage.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Counterexample exit=0 'Direct.Graded.Counterexample.incompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Counterexample.fails_refinement' depends on axioms: [propext, Quot.sound]
+DirectRows exit=0 'Direct.Tower.search' depends on axioms: [propext, choice, Quot.sound]
+V6Gap exit=0 'Direct.Limits.Gap.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Gap.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectLevels exit=0 'Direct.Limits.Levels.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSystem exit=0 'Direct.Limits.Levels.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSearch exit=0 'Direct.Limits.Levels.existsCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Eventual exit=0 'Direct.Limits.Levels.eventual_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectDescribe exit=0 'Direct.Limits.Levels.listGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6SupplyTree exit=0 'Direct.Limits.Levels.supplyTree_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Levels.supplyTree_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Levels.supplyTree_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Levels.supplyTree_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectMiddle exit=0 'Direct.Limits.Levels.middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Reading exit=0 'Direct.Limits.Levels.supplyTree_of_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Levels.supplyTree_project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Levels.treeWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectChain exit=0 'Direct.Limits.Levels.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCost exit=0 'Direct.Cost.drop' depends on axioms: [propext, Quot.sound]
+DirectDecrease exit=0 'Direct.Cost.guard' depends on axioms: [propext, Quot.sound]
+DirectJobs exit=0 
+DirectSteps exit=0 
+DirectInsert exit=0 'Direct.Insert.dropInsert' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectPair exit=0 'Direct.Insert.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectPremises exit=0 
+DirectRealize exit=0 'Direct.Limits.RealData.finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSufficiency exit=0 'Direct.Limits.Levels.realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCount exit=0 'Direct.Limits.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Guard exit=0 'Direct.Limits.Levels.treeMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Levels.treeRealization' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectAlphabet exit=0 'Direct.Limits.Exact.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectQuotient exit=0 
+V6Decorate exit=0 'Direct.Limits.System.decorate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.retag_sized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.unretag' depends on axioms: [propext, Quot.sound]
+DirectSplitting exit=0 
+V6Forget exit=0 'Direct.Limits.QuotientData.forgetReal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.QuotientData.forgetWide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.QuotientData.jointRead' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSaturation exit=0 
+DirectProducts exit=0 'Direct.Limits.System.Cuts.splitOnQuotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Compat exit=0 
+DirectPool exit=0 
+DirectUnit exit=0 'Direct.Limits.units' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectClosure exit=0 'Direct.Limits.Stage.saturation' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Erase exit=0 'Direct.Limits.erase_wf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.QuotientData.eraseTrue' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectBounded exit=0 
+V6Tags exit=0 'Direct.Limits.erase_reads_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.QuotientData.models_iff_tagged' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectScan exit=0 'Direct.Limits.System.scanIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Annotation exit=0 'Direct.Limits.System.commonAnnotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCandidate exit=0 
+V6Single exit=0 'Direct.Limits.System.singleTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectShortcut exit=0 'Direct.Limits.System.treeCertificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSlice exit=0 'Direct.Limits.Slice.pool' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectObserve exit=0 'Direct.Limits.Stage.stepsRank' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectStabilize exit=0 'Direct.Limits.Stage.lowerObservation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.Stage.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTarget exit=0 'Direct.Limits.Stage.expandSeen' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCover exit=0 
+DirectPowerLift exit=0 'Direct.Limits.raiseIdem' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSimon exit=0 'Direct.simon' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectLeaves exit=0 
+DirectGenerator exit=0 'Direct.Limits.Task.expanded' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectGenerated exit=0 'Direct.Limits.Task.generated' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSchedule exit=0 
+V6ProductInstance exit=0 'Direct.Limits.Task.combineProducts' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectThreshold exit=0 'Direct.Limits.Task.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectAdjoin exit=0 'Direct.Limits.System.uniformAdjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.singleGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectMain exit=0 'Direct.Limits.System.oneGrade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRepeat exit=0 'Direct.Limits.System.transferOfChains' depends on axioms: [propext, choice, Quot.sound]
+DirectShort exit=0 'Direct.Limits.Stage.isolated' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6ChainSlots exit=0 'Direct.Limits.QuotientData.chainSlots' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectCriterion exit=0 'Direct.Limits.System.criterion' does not depend on any axioms
+'Direct.Limits.System.stable' depends on axioms: [propext, Quot.sound]
+V6TopChain exit=0 'Direct.Limits.System.topChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.chainSufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Quotient exit=0 'Direct.Limits.System.allTemplates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.jointRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.allReadings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.allLevels' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Rows exit=0 'Direct.Limits.System.tuple_iff' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Limits.System.separating_iff' depends on axioms: [propext, choice, Quot.sound]
+'Direct.Limits.System.allRowTests' depends on axioms: [propext, choice, Quot.sound]
+DirectTransfer exit=0 'Direct.Limits.System.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectComparison exit=0 
+DirectModel exit=0 
+DirectInstance exit=0 
+DirectCofinal exit=0 'DirectTests.eventualPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectDFA exit=0 
+DirectPresentation exit=0 
+DirectFamilies exit=0 'DirectTests.pointlikeIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.coverIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectReport exit=0 'DirectTests.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.checkPrim' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectEndpoint exit=0 'DirectTests.jobCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTrial exit=0 'DirectTests.trialSound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.trialTotal' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectWordCode exit=0 
+DirectChart exit=0 
+DirectChartProof exit=0 
+DirectRefinement exit=0 
+DirectConcrete exit=0 'DirectTests.Finite.successful' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectKernelCode exit=0 
+V6Grade exit=0 'DirectTests.Finite.gradeMoves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.stateCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectKernelProof exit=0 'DirectTests.Finite.equiv_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRepresentatives exit=0 'DirectTests.Finite.representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectStateTable exit=0 'DirectTests.Finite.table_computable' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectEncoding exit=0 
+DirectTreeCodes exit=0 
+DirectVectors exit=0 
+DirectLetterCodes exit=0 
+DirectEnumeration exit=0 'DirectTests.Finite.names_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectNumeric exit=0 'DirectTests.Finite.threshold_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.threshold_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectNumbers exit=0 'DirectTests.Finite.bound_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.numeric_semi' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectVectorTest exit=0 
+DirectRecursor exit=0 
+DirectMonochrome exit=0 
+DirectZipCode exit=0 
+DirectShapeTests exit=0 
+DirectProductTest exit=0 
+DirectMapTest exit=0 'DirectTests.Finite.prod_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.map_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSupport exit=0 
+DirectTruthCode exit=0 
+DirectRateCode exit=0 'DirectTests.Finite.Rates.single_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.Rates.add_comp' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRateProof exit=0 'DirectTests.Finite.Rates.single_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.Rates.add_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTruthMachine exit=0 
+DirectBagCodes exit=0 
+DirectDomains exit=0 
+DirectBagMachine exit=0 
+DirectTransitions exit=0 
+DirectJointCode exit=0 'DirectTests.Finite.joint_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.joint_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRuleMachine exit=0 
+DirectSupplyMachine exit=0 'DirectTests.Finite.jobs_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectSupplyProof exit=0 'DirectTests.Finite.ready_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectOneTree exit=0 'DirectTests.Finite.one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRowCheck exit=0 'DirectTests.Finite.checkAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRowMachine exit=0 'DirectTests.Finite.checkAt_pr' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectConfigure exit=0 'DirectTests.Finite.frameSetup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.canonical_peak' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectExecute exit=0 'DirectTests.Finite.run_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectEffective exit=0 'DirectTests.Finite.uniform_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTails exit=0 
+DirectFirst exit=0 'DirectTests.Finite.first_batch' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectConclusion exit=0 'DirectTests.Finite.ordered_member' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.uniform_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TCS500.Atlas.TCS6561' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6Precision exit=0 'DirectTests.Finite.computeLast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.simultaneousTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+V6ChainMachine exit=0 'DirectTests.Finite.memberByChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.uniformByChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TCS500.Atlas.TCS6561ByChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectRateResult exit=0 'DirectTests.Finite.Rates.revised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.Rates.split_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.Rates.cover_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.Rates.single_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.Rates.add_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.Rates.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectAudit exit=0 Verified 453 direct results. The project is self-contained relative to Mathlib.
+BEGIN independent kernel replay
+DirectAudit kernel replay exit=0 replaying DirectAudit with --fresh
+Proof dependency checks exit=0 DirectTests.Finite.ordered_reports depends on all 117 selected declarations [Direct.SplitSystem.uniform,
+ Direct.failedTests,
+ Direct.families,
+ Direct.minimal,
+ Direct.Visits.binaryHeight,
+ Direct.Visits.height,
+ Direct.Visits.tree,
+ Direct.Visits.splitLetters,
+ Direct.Visits.binary,
+ Direct.Limits.System.Cuts.splitMany,
+ Direct.Limits.System.Cuts.splitOnQuotients,
+ Direct.Limits.Slice.cardinality,
+ Direct.Limits.Stage.idempotentPreimage,
+ Direct.Limits.Stage.observationEquality,
+ Direct.Limits.Task.splitPower,
+ Direct.Limits.Task.lifted,
+ Direct.View.classes,
+ Direct.View.classOrder,
+ Direct.View.build,
+ Direct.View.unfoldTree,
+ Direct.Limits.Space.canonical,
+ Direct.Limits.Space.align,
+ Direct.Aligned.maps,
+ Direct.Limits.Stage.allChange,
+ Direct.Limits.Stage.replaceAt,
+ Direct.Tower.covers_trans,
+ Direct.Tower.visible_eq,
+ Direct.Requests.price,
+ Direct.Requests.recover,
+ Direct.Requests.lettersAF,
+ Direct.Selection.letters,
+ Direct.Selection.badIntervals,
+ Direct.Tower.eventual_reference,
+ Direct.Tower.descending,
+ Direct.Tower.certificate,
+ TCS178.Blocks.partition,
+ Direct.Limits.System.Cuts.fiberAt,
+ Direct.Limits.System.Cuts.jointSplitAt,
+ Direct.Limits.Stage.splitJoint,
+ Direct.Limits.Stage.firstOccurrence,
+ Direct.Limits.Stage.obsStable,
+ Direct.Limits.Stage.stationary,
+ Direct.Limits.Task.coverGenerators,
+ Direct.Limits.Task.uniformCoverage,
+ Direct.Limits.Task.generated,
+ Direct.Limits.Stage.truthLift,
+ Direct.Tower.covers_iff,
+ Direct.Tower.covers_down,
+ Direct.Universal.point_test,
+ Direct.Limits.Levels.mask_iff,
+ Direct.Limits.System.uniformAdjoin,
+ Direct.Limits.Task.extend,
+ Direct.Limits.Task.combine,
+ Direct.Limits.oldSize,
+ Direct.Colour.simon_linear,
+ Direct.Colour.Green.byClass,
+ Direct.Colour.Green.seat_count,
+ Direct.Colour.Green.Walk.start,
+ Direct.Colour.Green.Chain.path,
+ Direct.Colour.Green.Segment.loops,
+ Direct.Tower.addAt,
+ Direct.Limits.Levels.liftOneAt,
+ Direct.Limits.System.oneGrade,
+ Direct.Limits.System.certificate,
+ Direct.Limits.System.treeCertificate,
+ Direct.Universal.finite_test,
+ Direct.Limits.System.scanIff,
+ Direct.Limits.Stage.saturation,
+ Direct.Limits.Stage.fixedModel,
+ Direct.Limits.Stage.supply_iff,
+ Direct.Limits.Stage.expandSeen,
+ Direct.Limits.raiseIdem,
+ Direct.Limits.facPower,
+ Direct.Tower.reference,
+ Direct.Rose.kruskal,
+ Direct.Requests.records,
+ Direct.Limits.Task.combineProducts,
+ Direct.Products.Tower.onGenerated,
+ Direct.Products.Tower.scheduled,
+ Direct.Products.Tower.uniformCoverage,
+ TCS178.oldPower,
+ TCS178.readyMul,
+ Direct.Graded.Frame.universal,
+ Direct.Graded.Frame.oneTree,
+ Direct.Graded.Frame.singleRoot,
+ Direct.Graded.Frame.valid,
+ Direct.Graded.Frame.compress,
+ Direct.Graded.Frame.refineFrom,
+ Direct.Graded.Frame.choose,
+ Direct.Graded.Frame.allGrades,
+ Direct.Graded.Frame.read_univ,
+ Direct.Graded.Frame.recover,
+ Direct.Graded.Frame.constant_round,
+ Direct.Graded.Frame.test_height,
+ Direct.Limits.System.singleTest,
+ Direct.Limits.System.jointRoot,
+ Direct.Limits.System.commonAbove,
+ Direct.Limits.System.sound,
+ Direct.Limits.Levels.treeMiddle,
+ Direct.Limits.Levels.treeInputs,
+ Direct.Limits.Levels.treeRealization,
+ Direct.Limits.Levels.supplyTree_step,
+ Direct.Limits.Levels.treeWitness,
+ Direct.Limits.Levels.supplyTree_project,
+ Direct.Limits.RealData.finite,
+ Direct.Limits.RealData.oldVariants,
+ Direct.Variant.readings,
+ Direct.Variant.position,
+ DirectTests.byAtoms,
+ Direct.commonWitness,
+ Direct.commonWitnessIn,
+ Direct.witnessProduct,
+ Direct.Order.guardInsertion,
+ Direct.Limits.System.commonAnnotation,
+ Direct.Graded.Frame.read_annotated,
+ Direct.Graded.Frame.erase_annotated,
+ DirectTests.Precision.exact_insertion]
+DirectTests.trialTotal depends on all 82 selected declarations [Direct.SplitSystem.uniform,
+ Direct.failedTests,
+ Direct.families,
+ Direct.minimal,
+ Direct.Visits.binaryHeight,
+ Direct.Visits.height,
+ Direct.Visits.tree,
+ Direct.Visits.splitLetters,
+ Direct.Visits.binary,
+ Direct.Limits.System.Cuts.splitMany,
+ Direct.Limits.System.Cuts.splitOnQuotients,
+ Direct.Limits.Slice.cardinality,
+ Direct.Limits.Stage.idempotentPreimage,
+ Direct.Limits.Stage.observationEquality,
+ Direct.Limits.Task.splitPower,
+ Direct.Limits.Task.lifted,
+ Direct.View.classes,
+ Direct.View.classOrder,
+ Direct.View.build,
+ Direct.View.unfoldTree,
+ Direct.Limits.Space.canonical,
+ Direct.Limits.Space.align,
+ Direct.Aligned.maps,
+ Direct.Limits.Stage.allChange,
+ Direct.Limits.Stage.replaceAt,
+ Direct.Tower.covers_trans,
+ Direct.Tower.visible_eq,
+ Direct.Requests.price,
+ Direct.Requests.recover,
+ Direct.Requests.lettersAF,
+ Direct.Selection.letters,
+ Direct.Selection.badIntervals,
+ Direct.Tower.eventual_reference,
+ Direct.Tower.descending,
+ Direct.Tower.certificate,
+ TCS178.Blocks.partition,
+ Direct.Limits.System.Cuts.fiberAt,
+ Direct.Limits.System.Cuts.jointSplitAt,
+ Direct.Limits.Stage.splitJoint,
+ Direct.Limits.Stage.firstOccurrence,
+ Direct.Limits.Stage.obsStable,
+ Direct.Limits.Stage.stationary,
+ Direct.Limits.Task.coverGenerators,
+ Direct.Limits.Task.uniformCoverage,
+ Direct.Limits.Task.generated,
+ Direct.Limits.Stage.truthLift,
+ Direct.Tower.covers_iff,
+ Direct.Tower.covers_down,
+ Direct.Universal.point_test,
+ Direct.Limits.Levels.mask_iff,
+ Direct.Limits.System.uniformAdjoin,
+ Direct.Limits.Task.extend,
+ Direct.Limits.Task.combine,
+ Direct.Limits.oldSize,
+ Direct.Colour.simon_linear,
+ Direct.Colour.Green.byClass,
+ Direct.Colour.Green.seat_count,
+ Direct.Colour.Green.Walk.start,
+ Direct.Colour.Green.Chain.path,
+ Direct.Colour.Green.Segment.loops,
+ Direct.Tower.addAt,
+ Direct.Limits.Levels.liftOneAt,
+ Direct.Limits.System.oneGrade,
+ Direct.Limits.System.certificate,
+ Direct.Limits.System.treeCertificate,
+ Direct.Universal.finite_test,
+ Direct.Limits.System.scanIff,
+ Direct.Limits.Stage.saturation,
+ Direct.Limits.Stage.fixedModel,
+ Direct.Limits.Stage.supply_iff,
+ Direct.Limits.Stage.expandSeen,
+ Direct.Limits.raiseIdem,
+ Direct.Limits.facPower,
+ Direct.Tower.reference,
+ Direct.Rose.kruskal,
+ Direct.Requests.records,
+ Direct.Limits.Task.combineProducts,
+ Direct.Products.Tower.onGenerated,
+ Direct.Products.Tower.scheduled,
+ Direct.Products.Tower.uniformCoverage,
+ TCS178.oldPower,
+ TCS178.readyMul]
+TCS500.Atlas.TCS6561 depends on all 170 selected declarations [Direct.SplitSystem.uniform,
+ Direct.failedTests,
+ Direct.families,
+ Direct.minimal,
+ Direct.Visits.binaryHeight,
+ Direct.Visits.height,
+ Direct.Visits.tree,
+ Direct.Visits.splitLetters,
+ Direct.Visits.binary,
+ Direct.Limits.System.Cuts.splitMany,
+ Direct.Limits.System.Cuts.splitOnQuotients,
+ Direct.Limits.Slice.cardinality,
+ Direct.Limits.Stage.idempotentPreimage,
+ Direct.Limits.Stage.observationEquality,
+ Direct.Limits.Task.splitPower,
+ Direct.Limits.Task.lifted,
+ Direct.View.classes,
+ Direct.View.classOrder,
+ Direct.View.build,
+ Direct.View.unfoldTree,
+ Direct.Limits.Space.canonical,
+ Direct.Limits.Space.align,
+ Direct.Aligned.maps,
+ Direct.Limits.Stage.allChange,
+ Direct.Limits.Stage.replaceAt,
+ Direct.Tower.covers_trans,
+ Direct.Tower.visible_eq,
+ Direct.Requests.price,
+ Direct.Requests.recover,
+ Direct.Requests.lettersAF,
+ Direct.Selection.letters,
+ Direct.Selection.badIntervals,
+ Direct.Tower.eventual_reference,
+ Direct.Tower.descending,
+ Direct.Tower.certificate,
+ TCS178.Blocks.partition,
+ Direct.Limits.System.Cuts.fiberAt,
+ Direct.Limits.System.Cuts.jointSplitAt,
+ Direct.Limits.Stage.splitJoint,
+ Direct.Limits.Stage.firstOccurrence,
+ Direct.Limits.Stage.obsStable,
+ Direct.Limits.Stage.stationary,
+ Direct.Limits.Task.coverGenerators,
+ Direct.Limits.Task.uniformCoverage,
+ Direct.Limits.Task.generated,
+ Direct.Limits.Stage.truthLift,
+ Direct.Tower.covers_iff,
+ Direct.Tower.covers_down,
+ Direct.Universal.point_test,
+ Direct.Limits.Levels.mask_iff,
+ Direct.Limits.System.uniformAdjoin,
+ Direct.Limits.Task.extend,
+ Direct.Limits.Task.combine,
+ Direct.Limits.oldSize,
+ Direct.Colour.simon_linear,
+ Direct.Colour.Green.byClass,
+ Direct.Colour.Green.seat_count,
+ Direct.Colour.Green.Walk.start,
+ Direct.Colour.Green.Chain.path,
+ Direct.Colour.Green.Segment.loops,
+ Direct.Tower.addAt,
+ Direct.Limits.Levels.liftOneAt,
+ Direct.Limits.System.oneGrade,
+ Direct.Limits.System.certificate,
+ Direct.Limits.System.treeCertificate,
+ Direct.Universal.finite_test,
+ Direct.Limits.System.scanIff,
+ Direct.Limits.Stage.saturation,
+ Direct.Limits.Stage.fixedModel,
+ Direct.Limits.Stage.supply_iff,
+ Direct.Limits.Stage.expandSeen,
+ Direct.Limits.raiseIdem,
+ Direct.Limits.facPower,
+ Direct.Tower.reference,
+ Direct.Rose.kruskal,
+ Direct.Requests.records,
+ Direct.Limits.Task.combineProducts,
+ Direct.Products.Tower.onGenerated,
+ Direct.Products.Tower.scheduled,
+ Direct.Products.Tower.uniformCoverage,
+ TCS178.oldPower,
+ TCS178.readyMul,
+ Direct.Graded.Frame.universal,
+ Direct.Graded.Frame.oneTree,
+ Direct.Graded.Frame.singleRoot,
+ Direct.Graded.Frame.valid,
+ Direct.Graded.Frame.compress,
+ Direct.Graded.Frame.refineFrom,
+ Direct.Graded.Frame.choose,
+ Direct.Graded.Frame.allGrades,
+ Direct.Graded.Frame.read_univ,
+ Direct.Graded.Frame.recover,
+ Direct.Graded.Frame.constant_round,
+ Direct.Graded.Frame.test_height,
+ Direct.Limits.System.singleTest,
+ Direct.Limits.System.jointRoot,
+ Direct.Limits.System.commonAbove,
+ Direct.Limits.System.sound,
+ Direct.Limits.Levels.treeMiddle,
+ Direct.Limits.Levels.treeInputs,
+ Direct.Limits.Levels.treeRealization,
+ Direct.Limits.Levels.supplyTree_step,
+ Direct.Limits.Levels.treeWitness,
+ Direct.Limits.Levels.supplyTree_project,
+ Direct.Limits.RealData.finite,
+ Direct.Limits.RealData.oldVariants,
+ Direct.Variant.readings,
+ Direct.Variant.position,
+ DirectTests.byAtoms,
+ Direct.commonWitness,
+ Direct.commonWitnessIn,
+ Direct.witnessProduct,
+ Direct.Order.guardInsertion,
+ Direct.Limits.System.commonAnnotation,
+ Direct.Graded.Frame.read_annotated,
+ Direct.Graded.Frame.erase_annotated,
+ DirectTests.Precision.interleave,
+ DirectTests.Precision.gapRect,
+ DirectTests.Precision.polyRect,
+ DirectTests.Precision.polyClosed,
+ DirectTests.Precision.shuffle,
+ DirectTests.Precision.poly_ops,
+ DirectTests.Finite.sharedTable,
+ DirectTests.Finite.concreteMoves,
+ DirectTests.Finite.stateMoves,
+ DirectTests.Finite.smallMoves,
+ DirectTests.Finite.imageRows_pr,
+ DirectTests.Finite.imageRow_iff,
+ DirectTests.Finite.fullRows,
+ DirectTests.Finite.ClassTable.pairs,
+ DirectTests.Finite.ClassTable.cover,
+ DirectTests.Finite.ClassTable.tuple,
+ DirectTests.pointlikeIff,
+ DirectTests.coverIff,
+ DirectTests.trialTotal,
+ DirectTests.checkPrim,
+ LanguageBase.AtlasMachine.compile,
+ DirectTests.Finite.ordered_transfer,
+ DirectTests.Finite.large,
+ DirectTests.singletonPower,
+ DirectTests.Finite.chart_iff,
+ DirectTests.Finite.refinement,
+ DirectTests.Finite.equiv_iff,
+ DirectTests.Finite.reps_full,
+ DirectTests.Finite.rows_eq,
+ DirectTests.Finite.names_spec,
+ DirectTests.Finite.threshold_pr,
+ DirectTests.Finite.bound_eq,
+ DirectTests.Finite.mono_iff,
+ DirectTests.Finite.prod_iff,
+ DirectTests.Finite.map_iff,
+ DirectTests.Finite.real_iff,
+ DirectTests.Finite.joint_sound,
+ DirectTests.Finite.joint_complete,
+ DirectTests.Finite.jobs_pr,
+ DirectTests.Finite.ready_model,
+ DirectTests.Finite.one_iff,
+ DirectTests.Finite.checkAt_iff,
+ DirectTests.Finite.checkAt_pr,
+ DirectTests.Finite.run_iff,
+ DirectTests.Finite.uniform_test,
+ DirectTests.Finite.first_batch,
+ DirectTests.Finite.ordered_reports,
+ DirectTests.Finite.ordered_member,
+ DirectTests.jobCriterion,
+ Direct.Limits.System.criterion,
+ DirectTests.Finite.nested,
+ TCS178.zeroCoord,
+ Direct.Limits.full,
+ DirectTests.Precision.exact_insertion]
+DirectTests.Finite.uniform_machine depends on all 170 selected declarations [Direct.SplitSystem.uniform,
+ Direct.failedTests,
+ Direct.families,
+ Direct.minimal,
+ Direct.Visits.binaryHeight,
+ Direct.Visits.height,
+ Direct.Visits.tree,
+ Direct.Visits.splitLetters,
+ Direct.Visits.binary,
+ Direct.Limits.System.Cuts.splitMany,
+ Direct.Limits.System.Cuts.splitOnQuotients,
+ Direct.Limits.Slice.cardinality,
+ Direct.Limits.Stage.idempotentPreimage,
+ Direct.Limits.Stage.observationEquality,
+ Direct.Limits.Task.splitPower,
+ Direct.Limits.Task.lifted,
+ Direct.View.classes,
+ Direct.View.classOrder,
+ Direct.View.build,
+ Direct.View.unfoldTree,
+ Direct.Limits.Space.canonical,
+ Direct.Limits.Space.align,
+ Direct.Aligned.maps,
+ Direct.Limits.Stage.allChange,
+ Direct.Limits.Stage.replaceAt,
+ Direct.Tower.covers_trans,
+ Direct.Tower.visible_eq,
+ Direct.Requests.price,
+ Direct.Requests.recover,
+ Direct.Requests.lettersAF,
+ Direct.Selection.letters,
+ Direct.Selection.badIntervals,
+ Direct.Tower.eventual_reference,
+ Direct.Tower.descending,
+ Direct.Tower.certificate,
+ TCS178.Blocks.partition,
+ Direct.Limits.System.Cuts.fiberAt,
+ Direct.Limits.System.Cuts.jointSplitAt,
+ Direct.Limits.Stage.splitJoint,
+ Direct.Limits.Stage.firstOccurrence,
+ Direct.Limits.Stage.obsStable,
+ Direct.Limits.Stage.stationary,
+ Direct.Limits.Task.coverGenerators,
+ Direct.Limits.Task.uniformCoverage,
+ Direct.Limits.Task.generated,
+ Direct.Limits.Stage.truthLift,
+ Direct.Tower.covers_iff,
+ Direct.Tower.covers_down,
+ Direct.Universal.point_test,
+ Direct.Limits.Levels.mask_iff,
+ Direct.Limits.System.uniformAdjoin,
+ Direct.Limits.Task.extend,
+ Direct.Limits.Task.combine,
+ Direct.Limits.oldSize,
+ Direct.Colour.simon_linear,
+ Direct.Colour.Green.byClass,
+ Direct.Colour.Green.seat_count,
+ Direct.Colour.Green.Walk.start,
+ Direct.Colour.Green.Chain.path,
+ Direct.Colour.Green.Segment.loops,
+ Direct.Tower.addAt,
+ Direct.Limits.Levels.liftOneAt,
+ Direct.Limits.System.oneGrade,
+ Direct.Limits.System.certificate,
+ Direct.Limits.System.treeCertificate,
+ Direct.Universal.finite_test,
+ Direct.Limits.System.scanIff,
+ Direct.Limits.Stage.saturation,
+ Direct.Limits.Stage.fixedModel,
+ Direct.Limits.Stage.supply_iff,
+ Direct.Limits.Stage.expandSeen,
+ Direct.Limits.raiseIdem,
+ Direct.Limits.facPower,
+ Direct.Tower.reference,
+ Direct.Rose.kruskal,
+ Direct.Requests.records,
+ Direct.Limits.Task.combineProducts,
+ Direct.Products.Tower.onGenerated,
+ Direct.Products.Tower.scheduled,
+ Direct.Products.Tower.uniformCoverage,
+ TCS178.oldPower,
+ TCS178.readyMul,
+ Direct.Graded.Frame.universal,
+ Direct.Graded.Frame.oneTree,
+ Direct.Graded.Frame.singleRoot,
+ Direct.Graded.Frame.valid,
+ Direct.Graded.Frame.compress,
+ Direct.Graded.Frame.refineFrom,
+ Direct.Graded.Frame.choose,
+ Direct.Graded.Frame.allGrades,
+ Direct.Graded.Frame.read_univ,
+ Direct.Graded.Frame.recover,
+ Direct.Graded.Frame.constant_round,
+ Direct.Graded.Frame.test_height,
+ Direct.Limits.System.singleTest,
+ Direct.Limits.System.jointRoot,
+ Direct.Limits.System.commonAbove,
+ Direct.Limits.System.sound,
+ Direct.Limits.Levels.treeMiddle,
+ Direct.Limits.Levels.treeInputs,
+ Direct.Limits.Levels.treeRealization,
+ Direct.Limits.Levels.supplyTree_step,
+ Direct.Limits.Levels.treeWitness,
+ Direct.Limits.Levels.supplyTree_project,
+ Direct.Limits.RealData.finite,
+ Direct.Limits.RealData.oldVariants,
+ Direct.Variant.readings,
+ Direct.Variant.position,
+ DirectTests.byAtoms,
+ Direct.commonWitness,
+ Direct.commonWitnessIn,
+ Direct.witnessProduct,
+ Direct.Order.guardInsertion,
+ Direct.Limits.System.commonAnnotation,
+ Direct.Graded.Frame.read_annotated,
+ Direct.Graded.Frame.erase_annotated,
+ DirectTests.Precision.interleave,
+ DirectTests.Precision.gapRect,
+ DirectTests.Precision.polyRect,
+ DirectTests.Precision.polyClosed,
+ DirectTests.Precision.shuffle,
+ DirectTests.Precision.poly_ops,
+ DirectTests.Finite.sharedTable,
+ DirectTests.Finite.concreteMoves,
+ DirectTests.Finite.stateMoves,
+ DirectTests.Finite.smallMoves,
+ DirectTests.Finite.imageRows_pr,
+ DirectTests.Finite.imageRow_iff,
+ DirectTests.Finite.fullRows,
+ DirectTests.Finite.ClassTable.pairs,
+ DirectTests.Finite.ClassTable.cover,
+ DirectTests.Finite.ClassTable.tuple,
+ DirectTests.pointlikeIff,
+ DirectTests.coverIff,
+ DirectTests.trialTotal,
+ DirectTests.checkPrim,
+ LanguageBase.AtlasMachine.compile,
+ DirectTests.Finite.ordered_transfer,
+ DirectTests.Finite.large,
+ DirectTests.singletonPower,
+ DirectTests.Finite.chart_iff,
+ DirectTests.Finite.refinement,
+ DirectTests.Finite.equiv_iff,
+ DirectTests.Finite.reps_full,
+ DirectTests.Finite.rows_eq,
+ DirectTests.Finite.names_spec,
+ DirectTests.Finite.threshold_pr,
+ DirectTests.Finite.bound_eq,
+ DirectTests.Finite.mono_iff,
+ DirectTests.Finite.prod_iff,
+ DirectTests.Finite.map_iff,
+ DirectTests.Finite.real_iff,
+ DirectTests.Finite.joint_sound,
+ DirectTests.Finite.joint_complete,
+ DirectTests.Finite.jobs_pr,
+ DirectTests.Finite.ready_model,
+ DirectTests.Finite.one_iff,
+ DirectTests.Finite.checkAt_iff,
+ DirectTests.Finite.checkAt_pr,
+ DirectTests.Finite.run_iff,
+ DirectTests.Finite.uniform_test,
+ DirectTests.Finite.first_batch,
+ DirectTests.Finite.ordered_reports,
+ DirectTests.Finite.ordered_member,
+ DirectTests.jobCriterion,
+ Direct.Limits.System.criterion,
+ DirectTests.Finite.nested,
+ TCS178.zeroCoord,
+ Direct.Limits.full,
+ DirectTests.Precision.exact_insertion]
+DirectTests.Finite.Rates.revised depends on all 50 selected declarations [DirectTests.Finite.Rates.minimum_comp,
+ DirectTests.Finite.Rates.byHeight_comp,
+ DirectTests.Finite.table_computable,
+ DirectTests.Finite.Rates.restrict_pr,
+ DirectTests.Finite.Rates.read_restrict,
+ DirectTests.Finite.Rates.add_cons,
+ DirectTests.Finite.Rates.action_pr,
+ DirectTests.Finite.Rates.action_eval,
+ DirectTests.Finite.Rates.monoidTransfer,
+ DirectTests.Finite.Rates.transferStable,
+ DirectTests.Finite.sharedTable,
+ DirectTests.Finite.Rates.quotient_split,
+ DirectTests.Finite.Rates.coverage,
+ DirectTests.Finite.Rates.parity,
+ DirectTests.eventualPowers,
+ Direct.Limits.admRestrict,
+ Direct.Tower.covers_refl,
+ Direct.Tower.covers_reverse,
+ DirectTests.Finite.computed_transfer,
+ DirectTests.Finite.state_transfer,
+ Direct.Limits.System.stable,
+ DirectTests.Finite.Rates.generators_correct,
+ Direct.Limits.Task.uniformCoverage,
+ Direct.Tower.covers_iff,
+ TCS500.Atlas.TCS6561,
+ DirectTests.Finite.uniform_machine,
+ DirectTests.Finite.Rates.uniform,
+ DirectTests.Finite.Rates.parameter_comp,
+ DirectTests.Finite.Rates.parameter_eq,
+ DirectTests.Finite.Rates.cover_by_height,
+ DirectTests.Finite.Rates.split_comp,
+ DirectTests.Finite.Rates.split_correct,
+ DirectTests.Finite.Rates.split_empty,
+ DirectTests.Finite.Rates.split_large,
+ DirectTests.Finite.Rates.cover_comp,
+ DirectTests.Finite.Rates.cover_correct,
+ DirectTests.Finite.Rates.inputBound_comp,
+ DirectTests.Finite.Rates.single_correct,
+ DirectTests.Finite.Rates.add_comp,
+ DirectTests.Finite.Rates.add_correct,
+ DirectTests.Finite.Rates.single_eq,
+ DirectTests.Finite.Rates.add_eq,
+ DirectTests.Finite.Rates.compare_next,
+ DirectTests.Finite.Rates.split_grade,
+ DirectTests.Finite.Rates.slots_eq,
+ DirectTests.Finite.Rates.points_eq,
+ DirectTests.Finite.Rates.height_pr,
+ DirectTests.Finite.Rates.fac_pr,
+ Direct.Limits.System.uniformAdjoin,
+ Direct.Tower.addAt]
+TCS500.Atlas.TCS6561 uses universal trees and avoids the previous sufficiency proofs.
+DirectTests.Finite.uniform_machine uses universal trees and avoids the previous sufficiency proofs.
+TCS500.Atlas.TCS6561ByChain uses the repeated top-grade chain independently of the branching proof.
+DirectTests.Finite.uniformByChain uses the repeated top-grade chain independently of the branching proof.
+Direct.Order.assemble uses 2 required intermediate results [Direct.commonWitness, Direct.Order.guardInsertion]
+Direct.Limits.System.singleTest uses 2 required intermediate results [Direct.Limits.System.commonAnnotation,
+ Direct.Graded.Frame.read_annotated]
+Direct.Products.Tower.uniformCoverage uses 2 required intermediate results [TCS178.Blocks.partition,
+ Direct.Colour.simon_linear]
+DirectTests.Finite.simultaneousTables uses 9 required intermediate results [DirectTests.Finite.computeLast,
+ Direct.Limits.System.allLevels,
+ Direct.Limits.System.jointRoot,
+ DirectTests.Finite.readsGrade,
+ DirectTests.Finite.gradeMoves,
+ DirectTests.Finite.gradeTable,
+ DirectTests.Finite.stateCriterion,
+ DirectTests.Finite.ClassTable.tuple,
+ DirectTests.Finite.ClassTable.cover]
+Direct.Limits.System.jointRoot uses 4 required intermediate results [Direct.Graded.Frame.singleRoot,
+ Direct.Limits.System.singleTest,
+ Direct.Limits.Levels.treeRealization,
+ Direct.Limits.RealData.finite]
+Direct.Visits.binary uses 5 required intermediate results [Direct.SplitSystem.uniform,
+ Direct.Visits.binaryHeight,
+ Direct.Visits.height,
+ Direct.Visits.tree,
+ Direct.Visits.splitLetters]
+Direct.View.demandAF uses 4 required intermediate results [Direct.Rose.kruskal,
+ Direct.minimal,
+ Direct.families,
+ Direct.failedTests]
+Direct.Limits.Task.forest uses 8 required intermediate results [Direct.simon,
+ Direct.Colour.once,
+ Direct.Colour.interpret,
+ Direct.Colour.simon_linear,
+ Direct.Colour.boundedHeight,
+ Direct.Limits.oldSize,
+ Direct.Limits.stride_le,
+ TCS178.uniformCover]
+Direct.Colour.simon_linear uses 8 required intermediate results [Direct.Colour.Green.byClass,
+ Direct.Colour.Green.scan,
+ Direct.Colour.Green.Chain.bound,
+ Direct.Colour.Green.Chain.path,
+ Direct.Colour.Green.Walk.start,
+ Direct.Colour.Green.Walk.bound,
+ Direct.Colour.Green.Segment.loops,
+ Direct.Colour.Green.seat_count]
+Direct.Limits.RealData.expansion uses 7 required intermediate results [Direct.Limits.RealData.oldList,
+ Direct.Limits.RealData.oldVariants,
+ Direct.Variant.readings,
+ Direct.Variant.factors,
+ Direct.Variant.truncated,
+ Direct.Insert.pair,
+ Direct.Order.assemble]
+Direct.Limits.System.sound uses 2 required intermediate results [Direct.Limits.System.commonAbove,
+ Direct.Limits.System.jointRoot]
+Direct.Limits.Task.uniformCoverage uses 9 required intermediate results [Direct.Limits.Task.combineProducts,
+ Direct.Products.Tower.uniformCoverage,
+ TCS178.Blocks.partition,
+ Direct.Limits.System.Cuts.splitOnQuotients,
+ Direct.Visits.tree,
+ Direct.Visits.splitLetters,
+ Direct.Limits.Stage.idempotentPreimage,
+ Direct.Limits.Stage.observationEquality,
+ Direct.Limits.Slice.cardinality]
+Direct.Limits.Task.extend uses 4 required intermediate results [Direct.Limits.Task.uniformCoverage,
+ Direct.Limits.Task.splitPower,
+ Direct.Limits.facPower,
+ Direct.Limits.raiseIdem]
+Direct.Limits.Stage.base uses 5 required intermediate results [Direct.Limits.Space.align,
+ Direct.Limits.Space.canonical,
+ Direct.View.classes,
+ Direct.Aligned.maps,
+ Direct.Limits.Stage.truthLift]
+Direct.Requests.records uses 5 required intermediate results [Direct.Requests.recover,
+ Direct.Requests.price,
+ Direct.Tower.addAt,
+ Direct.Selection.letters,
+ Direct.Rose.kruskal]
+Direct.Tower.reference uses 3 required intermediate results [Direct.Selection.badIntervals,
+ Direct.Tower.eventual_reference,
+ Direct.Requests.records]
+Direct.Tower.certificate uses 5 required intermediate results [Direct.Tower.descending,
+ Direct.Tower.reference,
+ Direct.Tower.add,
+ Direct.Tower.addAt,
+ Direct.Tower.visible_eq]
+DirectTests.Finite.Rates.add_correct uses 4 required intermediate results [DirectTests.Finite.Rates.add_eq,
+ DirectTests.Finite.Rates.read_restrict,
+ Direct.Tower.addAt,
+ Direct.Limits.System.singleGrade]
+DirectTests.Finite.sharedTable uses 5 required intermediate results [DirectTests.Finite.ordered_transfer,
+ DirectTests.Finite.fullRows,
+ DirectTests.Finite.ClassTable.tuple,
+ DirectTests.coverIff,
+ DirectTests.pointlikeIff]
+DirectTests.coverIff uses 1 required intermediate results [DirectTests.pointlikeIff]
+DirectTests.Finite.Rates.uniform uses 5 required intermediate results [DirectTests.Finite.Rates.minimum_comp,
+ DirectTests.Finite.Rates.byHeight_comp,
+ DirectTests.Finite.Rates.add_comp,
+ DirectTests.Finite.Rates.inputBound_comp,
+ DirectTests.Finite.table_computable]
+DirectTests.Finite.ordered_member uses 4 required intermediate results [DirectTests.Finite.ordered_reports,
+ DirectTests.Finite.sharedTable,
+ DirectTests.jobCriterion,
+ Direct.Limits.System.criterion]
+Checked absence of obsolete alternative proofs.
+PROOF DirectChain Direct.Tower.fill.eq_1 both local
+PROOF DirectLevels Direct.Limits.Levels.base both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.run_step both local
+PROOF DirectTransitions DirectTests.Finite.lift_code both local
+PROOF DirectGenerator Direct.Limits.Task.lifted both audit
+PROOF DirectConclusion DirectTests.Finite.full_computable uniform audit
+PROOF DirectLetterCodes DirectTests.Finite.spell_unique both local
+PROOF DirectRules Direct.Colour.Green.Walk.bound both local
+PROOF DirectTruncate Direct.Limits.Stage.fixedModel both audit
+PROOF DirectRateResult DirectTests.Finite.Rates.parameter.eq_1 companion local
+PROOF DirectSupply Direct.Limits.Stage.down both local
+PROOF DirectRateCode DirectTests.Finite.Rates.cover_comp companion audit
+PROOF DirectDiagram Direct.Letter.pull both local
+PROOF DirectWordCode DirectTests.Finite.code.eq_1 both local
+PROOF DirectCount Direct.Limits.Exact.active both local
+PROOF DirectSupplyMachine DirectTests.Finite.entries_pr both local
+PROOF DirectRules Direct.Colour.Green.stableR both local
+PROOF DirectVectorTest DirectTests.Finite.attempt_iff both audit
+PROOF DirectThreshold Direct.Limits.Task.preSum both audit
+PROOF DirectBounds Direct.Limits.shape both local
+PROOF TCS178 TCS178.propagate both local
+PROOF DirectTails DirectTests.Finite.successful_tail both audit
+PROOF DirectRules Direct.Colour.Green.Walk.start both audit
+PROOF DirectLeaves Direct.Limits.Task.pos both local
+PROOF DirectJobs Direct.Variant.childLists both audit
+PROOF DirectTests DirectTests.Precision.H_union both local
+PROOF DirectTarget Direct.Limits.Old.mul both local
+PROOF DirectRoot Direct.Order.mul both local
+PROOF DirectRefinement DirectTests.Finite.kernel_zero both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.eval_snoc both local
+PROOF DirectCount Direct.Limits.AgreeAbove.diagrams both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.letter.injEq both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.dense both local
+PROOF DirectRead Direct.BelowNode.map both local
+PROOF DirectFamilies DirectTests.coverIff both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.unit_cut both local
+PROOF DirectCompiler AtlasA.TM.exec.eq_2 both local
+PROOF DirectJobs Direct.Jobs.variant both local
+PROOF DirectRowMachine DirectTests.Finite.setup_pr both local
+PROOF DirectRoot Direct.Order.atRoot both audit
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.Pattern.mark both local
+PROOF DirectBounds Direct.Shape.keepsList both local
+PROOF DirectShortcut Direct.Limits.System.treeScanIff both audit
+PROOF DirectRateProof Direct.Limits.System.coverBound.eq_1 companion local
+PROOF DirectEncoding DirectTests.Finite.Lists.card both local
+PROOF DirectUnit Direct.Neutral.left both local
+PROOF DirectProductTest DirectTests.Finite.prod_iff both audit
+PROOF DirectAF Direct.many both local
+PROOF DirectRateResult DirectTests.Finite.Rates.coverage companion audit
+PROOF DirectMonochrome DirectTests.Finite.actual_node both local
+PROOF DirectWordCode DirectTests.Finite.inject both local
+PROOF DirectObserve Direct.Limits.Stage.expValue both local
+PROOF DirectTower Direct.Tower.univ both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.cuts both local
+PROOF DirectSupport DirectTests.Finite.slots_spec both local
+PROOF TCS178 TCS178.Target.mul both local
+PROOF V6Universal Direct.Graded.Frame.compress both audit
+PROOF DirectChain Direct.Tower.restrictN.eq_1 both local
+PROOF DirectUnit Direct.Neutral.hit both local
+PROOF DirectQuotient Direct.Limits.System.zero both local
+PROOF DirectTower Direct.Universal.Frame.mono both local
+PROOF DirectUnit Direct.UnitInfo.right both local
+PROOF DirectUnfold Direct.View.build both audit
+PROOF DirectAdmissible Direct.Limits.downDiag both local
+PROOF DirectRateCode DirectTests.Finite.Rates.values_comp companion audit
+PROOF DirectTarget Direct.Limits.Stage.expandSeen both audit
+PROOF DirectRecursor DirectTests.Finite.sons_pr both local
+PROOF DirectRoot Direct.Order.Real.eq_1 both local
+PROOF DirectVisits Direct.Visits.split both local
+PROOF DirectConclusion DirectTests.Finite.Shared.pairs both local
+PROOF DirectTruth Direct.View.constant both local
+PROOF DirectBagCodes DirectTests.Finite.enlarge_ok both audit
+PROOF DirectCandidate Direct.Tower.finiteVector both audit
+PROOF DirectFixed Direct.Limits.Stage.before both local
+PROOF DirectRuleMachine DirectTests.Finite.raise_pr both local
+PROOF DirectCount Direct.Limits.Count.mono both local
+PROOF V6Size Direct.Graded.Frame.outerBound both audit
+PROOF DirectTrial DirectTests.pairWords both local
+PROOF TCS178 TCS178.Target.oldAll both local
+PROOF DirectTests DirectTests.Precision.lat_closed both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.instFiniteAction both local
+PROOF V6Splitting Direct.SplitSystem.Above.eq_def both local
+PROOF DirectWordCode DirectTests.Finite.lists_pr both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.short_letter both local
+PROOF TCS178 TCS178.Target.expand both local
+PROOF DirectRateCode DirectTests.Finite.Rates.add_comp companion audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.recursive_of_ends both local
+PROOF V6Compat Direct.Limits.QuotientData.supports_iff both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.letter_nonempty both local
+PROOF DirectRules Direct.Colour.Green.returns both local
+PROOF DirectAdjoin Direct.Limits.System.singleGrade both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Splits.read_mul both local
+PROOF DirectBridge Direct.BelowNode.all both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.run_snoc both local
+PROOF DirectReplace Direct.Limits.shortCmp both local
+PROOF DirectSteps Direct.constantRead both local
+PROOF DirectRules Direct.Colour.Green.Segment.loops both audit
+PROOF V6Product Direct.Products.Tower.threshold_ge both audit
+PROOF DirectLevels Direct.Limits.Levels.viewGood both local
+PROOF DirectSupport DirectTests.Finite.full_slot both local
+PROOF DirectMaps Direct.single_copy both local
+PROOF DirectTests DirectTests.Precision.eps both local
+PROOF V6Expand Direct.Graded.Template.singleton both local
+PROOF DirectExecute DirectTests.Finite.run_iff both audit
+PROOF DirectMaps Direct.into_comp both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Holds.push both local
+PROOF DirectChartProof DirectTests.Finite.pos_iff both local
+PROOF DirectRateResult DirectTests.Finite.Rates.split_empty companion audit
+PROOF V6Quotient Direct.Limits.System.projectSupport both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.more both local
+PROOF DirectTests DirectTests.Quotients.construct both local
+PROOF DirectSelection Direct.Selection.restrictColor both local
+PROOF DirectTruth Direct.Limits.Slots.trunc both local
+PROOF V6Base Direct.Graded.Frame.Real.eq_def both local
+PROOF DirectTruthMachine DirectTests.Finite.realStep_pr both local
+PROOF DirectRateCode DirectTests.Finite.Rates.restrict_pr companion audit
+PROOF DirectZipCode DirectTests.Finite.req_small both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.trans.eq_1 both local
+PROOF DirectSaturation Direct.Limits.Operator.keep both local
+PROOF V6Tags Direct.Limits.forgetTags both local
+PROOF DirectCount Direct.Limits.reduceList both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.translate.eq_2 both local
+PROOF DirectRecover Direct.Requests.eq both local
+PROOF TCS178 TCS178.OrdSem.mono both local
+PROOF DirectLanguages LanguageBase.Generation.initial_theory both local
+PROOF DirectTails DirectTests.Finite.padding both local
+PROOF DirectTests DirectTests.Precision.gap both local
+PROOF DirectCost Direct.Cost.peak_le both local
+PROOF DirectFirst DirectTests.Finite.success_semi both local
+PROOF V6Tags Direct.Limits.erase_reads_iff both audit
+PROOF DirectTower Direct.Tower.covers_reverse companion audit
+PROOF DirectConclusion DirectTests.Finite.full_iff uniform local
+PROOF V6Base Direct.Graded.Frame.refl both local
+PROOF V6Product Direct.Products.Tower.ge both local
+PROOF DirectFixed Direct.Limits.Stage.supply_iff both audit
+PROOF DirectSplitting Direct.Limits.System.Cuts.cat both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.atom_finite both local
+PROOF DirectZip Direct.Shape.Grove.zip both local
+PROOF V6Splitting Direct.SplitSystem.uniform both audit
+PROOF DirectRecursor DirectTests.Finite.roots.eq_1 both local
+PROOF DirectRecursor DirectTests.Finite.right both local
+PROOF DirectSupport DirectTests.Finite.tree_same both local
+PROOF DirectTruth Direct.Limits.true_label both audit
+PROOF TCS178 TCS178.ppAdd both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.init_stack both local
+PROOF DirectVisits Direct.Visits.Compatible.eq_def both local
+PROOF V6Splitting Direct.SplitSystem.mono both local
+PROOF DirectLeaves Direct.Limits.Task.generatedDiag both local
+PROOF TCS178 TCS178.subsets.eq_2 both local
+PROOF DirectRealize Direct.Limits.RealData.expansion both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.extension_embed both local
+PROOF DirectTransitions DirectTests.Finite.start_iff both local
+PROOF DirectRanges Direct.Colour.inkProd both local
+PROOF DirectConclusion DirectTests.Finite.computed_transfer companion audit
+PROOF DirectJobs Direct.Variant.readings both audit
+PROOF DirectCodes LanguageBase.Target.machine_pr both local
+PROOF DirectRateResult DirectTests.Finite.Rates.cover_by_height companion audit
+PROOF TCS178 TCS178.shifted both local
+PROOF DirectRefinement DirectTests.Finite.composeMul both local
+PROOF DirectTests DirectTests.Precision.polyRect both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.realize both local
+PROOF V6Product Direct.Products.Tower.mul both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.run_mem both local
+PROOF DirectScan Direct.Limits.System.scanIff both audit
+PROOF DirectSteps Direct.decreaseOld both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.basis.eq_2 both local
+PROOF DirectRuleMachine DirectTests.Finite.idem_pr both local
+PROOF V6Size Direct.Graded.Template.outerSize.eq_1 both local
+PROOF V6Base Direct.Graded.Frame.down both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.done both local
+PROOF DirectEffective DirectTests.Finite.performed_semi both local
+PROOF DirectMapTest Direct.into.eq_1 both local
+PROOF V6Test Direct.Graded.Frame.universal both audit
+PROOF DirectBridge Direct.Tower.antitone both local
+PROOF DirectDiagram Direct.Letter.mk.injEq both local
+PROOF DirectCost Direct.Cost.weight.eq_1 both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.all_mem both local
+PROOF DirectAdmissible Direct.Limits.cutSmall both local
+PROOF DirectVisits Direct.Visits.tree both audit
+PROOF DirectChartProof DirectTests.Finite.shortCode both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.markerOpen both local
+PROOF DirectRowCheck DirectTests.Finite.Link.height both local
+PROOF DirectBridge Direct.Tower.Reading.earlier both local
+PROOF V6Test Direct.Graded.Frame.oneTree both audit
+PROOF DirectRateCode DirectTests.Finite.Rates.minimum_comp companion audit
+PROOF DirectTower Direct.Tower.ad both local
+PROOF DirectAlphabet Direct.Limits.Exact.nonzero both local
+PROOF DirectRead Direct.Read.eq_1 both local
+PROOF DirectFinite Direct.Pool.diagrams_ok both audit
+PROOF V6Size Direct.Graded.Template.outer_eq both local
+PROOF DirectLetterCodes DirectTests.Finite.slot_spec both local
+PROOF DirectCodes LanguageBase.Target.readRow_putRow both local
+PROOF DirectZipCode DirectTests.Finite.copy_map both local
+PROOF DirectChartProof DirectTests.Finite.test_pr both audit
+PROOF V6Splitting Direct.SplitSystem.comp both local
+PROOF DirectProducts Direct.Limits.System.Cuts.splitOnQuotients both audit
+PROOF DirectRateProof DirectTests.Finite.Rates.rounds_eq companion audit
+PROOF DirectRuleMachine DirectTests.Finite.point_pr both local
+PROOF DirectUnit Direct.Neutral.right both local
+PROOF DirectRateProof Direct.Limits.System.rounds.eq_1 companion local
+PROOF DirectCertificate Direct.Tower.eventual_reference both audit
+PROOF DirectCodes LanguageBase.Target.valid_data both local
+PROOF DirectZipCode DirectTests.Finite.req_eq both local
+PROOF DirectTower Direct.Universal.Base.lift_eq both local
+PROOF DirectSelection Direct.Selection.simultaneous both local
+PROOF DirectUnfold Direct.View.complete both local
+PROOF DirectProject Direct.Limits.Stage.Projection.le both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.Polynomial.mark both local
+PROOF DirectConclusion DirectTests.Finite.sharedTable both audit
+PROOF DirectComparison DirectTests.Rel.eq_1 both local
+PROOF DirectCount Direct.Limits.AgreeAbove.height both local
+PROOF DirectMatch Direct.Demand.pos both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.short_unit_fibre both local
+PROOF DirectWordCode DirectTests.Finite.exec_code both local
+PROOF V6Annotation Direct.Graded.Frame.taggedSlot.eq_1 both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.letter_injective both local
+PROOF DirectEncoding DirectTests.Finite.node.eq_1 both local
+PROOF DirectTower Direct.Universal.finite_test both audit
+PROOF DirectRead Direct.Maps.top both local
+PROOF DirectRules Direct.Colour.Green.Above.trans both local
+PROOF DirectTower Direct.Tower.sound both local
+PROOF DirectTests DirectTests.Precision.powers companion local
+PROOF V6Template Direct.Graded.Frame.Models.eq_def both local
+PROOF DirectTests DirectTests.Precision.bool_closed both local
+PROOF V6Annotation Direct.Graded.Frame.annotated.eq_def both local
+PROOF DirectCount Direct.Limits.Enumerates.unique both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.some_mem both local
+PROOF DirectRateCode DirectTests.Finite.Rates.add.eq_1 companion local
+PROOF DirectRowCheck DirectTests.Finite.limits_ok both local
+PROOF V6Splitting Direct.SplitSystem.cut both local
+PROOF DirectRecursor DirectTests.Finite.LtList both local
+PROOF DirectTruthMachine DirectTests.Finite.depth_pr both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.next_stay both local
+PROOF DirectMonochrome DirectTests.Finite.active_zero both local
+PROOF DirectRecover Direct.Requests.bound both local
+PROOF V6Product Direct.Products.Tower.lower both local
+PROOF DirectFirst DirectTests.Finite.batch_neg both local
+PROOF DirectZipCode DirectTests.Finite.param.eq_1 both local
+PROOF DirectGenerator Direct.Limits.Task.price_ge both local
+PROOF DirectCost Direct.Cost.step both local
+PROOF DirectDiagonal Direct.single.eq_2 both local
+PROOF DirectEffective DirectTests.Finite.pass_iff both audit
+PROOF V6Splitting Direct.SplitSystem.steps_mono both local
+PROOF DirectLevels Direct.Limits.Levels.same both local
+PROOF DirectRecover Direct.Requests.lettersAF both audit
+PROOF DirectRateResult DirectTests.Finite.Rates.add_correct companion audit
+PROOF DirectCodes LanguageBase.Generation.Effective.select_total both local
+PROOF DirectAdjoin Direct.Limits.System.uniformAdjoin both audit
+PROOF DirectConclusion DirectTests.Finite.selected_semi both audit
+PROOF DirectRowCheck DirectTests.Finite.old_iff both local
+PROOF DirectStateTable DirectTests.Finite.table_semi both audit
+PROOF DirectConfigure DirectTests.Finite.cross both local
+PROOF DirectZipCode DirectTests.Finite.param_eq both local
+PROOF DirectTower Direct.Universal.point_test both audit
+PROOF DirectReport DirectTests.checkPrim both audit
+PROOF DirectEncoding DirectTests.Finite.tree.eq_def both local
+PROOF V6Quotient Direct.Limits.System.projectReal both local
+PROOF DirectRateProof DirectTests.Finite.Rates.points_eq companion audit
+PROOF DirectFrame Direct.Limits.fitsMono both local
+PROOF DirectEncoding DirectTests.Finite.size_tree both local
+PROOF DirectEnumeration DirectTests.Finite.alphabet_spec both audit
+PROOF DirectJointCode DirectTests.Finite.joint_sound both audit
+PROOF DirectChart DirectTests.Finite.entry_pr both local
+PROOF DirectVectorTest DirectTests.Finite.read_pr both local
+PROOF DirectMonochrome DirectTests.Finite.mono_spec both local
+PROOF DirectSaturation Direct.Limits.Operator.mono both local
+PROOF DirectJointCode Direct.Limits.Operator.round.eq_2 both local
+PROOF DirectMatch Direct.View.reanchor both local
+PROOF DirectZipCode DirectTests.Finite.aligned_pr both local
+PROOF DirectRules Direct.Colour.Green.self both local
+PROOF DirectProductTest DirectTests.Finite.prod_spec both local
+PROOF DirectDomains DirectTests.Finite.listed both local
+PROOF DirectDiagram Direct.Letter.assoc both local
+PROOF DirectLevels Direct.Limits.Levels.tower both local
+PROOF DirectRowCheck DirectTests.Finite.Link.src both local
+PROOF DirectUnit Direct.Neutral.list both local
+PROOF DirectRateCode DirectTests.Finite.Rates.allSlots_comp companion local
+PROOF DirectStateTable DirectTests.Finite.table_computable companion audit
+PROOF DirectTests DirectTests.Precision.stage.eq_2 both local
+PROOF DirectGenerated Direct.Limits.Task.before both audit
+PROOF DirectSelection Direct.Selection.letters both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.separated both local
+PROOF DirectPresentation DirectTests.Presentation.nested both local
+PROOF DirectSupport DirectTests.Finite.mark_unique both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Holds.visible both local
+PROOF DirectRoot Direct.Order.Real.eq_def both local
+PROOF TCS178 TCS178.subsetsComplete both local
+PROOF DirectCodes LanguageBase.Target.accepts_data both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Poly.gate both local
+PROOF DirectStage Direct.Limits.Stage.trunc both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Action.apply.eq_1 both local
+PROOF DirectRateProof DirectTests.Finite.Rates.rate.eq_1 companion local
+PROOF DirectRanges Direct.Colour.head both local
+PROOF DirectRepresentatives DirectTests.Finite.reps_full both local
+PROOF DirectAlphabet Direct.Limits.room both local
+PROOF TCS178 TCS178.ppMono both local
+PROOF DirectSystem Direct.Limits.Levels.project both audit
+PROOF DirectTower Direct.Tower.covers_trans both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.execute_halt both local
+PROOF V6Product Direct.Products.Tower.uniformCoverage both audit
+PROOF V6Guard Direct.Limits.Levels.treeInputs both audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Family.right both local
+PROOF V6Quotient Direct.Limits.System.jointRoot both audit
+PROOF DirectRateProof DirectTests.Finite.Rates.mass_eq companion audit
+PROOF DirectGuard Direct.Tower.Sized.eq_1 both local
+PROOF DirectVisits Direct.Visits.down both local
+PROOF DirectComparison DirectTests.cut both audit
+PROOF DirectRowMachine DirectTests.Finite.checkAt_pr both audit
+PROOF TCS178 TCS178.Data.liftTrue both local
+PROOF DirectFinite Direct.Pool.total both local
+PROOF DirectEncoding DirectTests.Finite.tree.eq_1 both local
+PROOF DirectCost Direct.Cost.trimmed both audit
+PROOF DirectTransitions DirectTests.Finite.prod_mask both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.execute_eval both local
+PROOF DirectRateProof DirectTests.Finite.Rates.add_eq companion audit
+PROOF DirectSlice Direct.Limits.fixDiag both local
+PROOF DirectRules Direct.Colour.Green.seat_count both audit
+PROOF V6Decorate Direct.Graded.unretag_real both local
+PROOF DirectSplitting Direct.Limits.System.Cuts.cut both local
+PROOF TCS178 TCS178.Palette.unique both local
+PROOF V6Decorate Direct.Limits.Levels.saturated_spec both local
+PROOF DirectDiagram Direct.Bag.liftMul both local
+PROOF DirectTrial DirectTests.tableIff both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.re both local
+PROOF DirectTrial DirectTests.Plan.b both local
+PROOF DirectTransitions DirectTests.Finite.point_mult both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Family.unit both local
+PROOF DirectRules Direct.Colour.Green.Walk.info both local
+PROOF TCS178 TCS178.lastIndex both local
+PROOF V6Universal Direct.Graded.Frame.refineFrom both audit
+PROOF DirectEnumeration DirectTests.Finite.slotOK.eq_1 both local
+PROOF DirectUniversal Direct.Limits.Space.exactList both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.comp both local
+PROOF DirectPremises Direct.Limits.RealData.insert both local
+PROOF DirectBounds Direct.Rose.All.eq_1 both local
+PROOF DirectRecursor DirectTests.Finite.color_pr both local
+PROOF DirectNumbers DirectTests.Finite.decode_symbol both local
+PROOF DirectZip Direct.Shape.pullTree both local
+PROOF DirectCount Direct.Limits.Exact.void both local
+PROOF DirectRateResult DirectTests.Finite.Rates.split_large companion audit
+PROOF DirectCodes LanguageBase.Generation.Effective.prim_some both local
+PROOF DirectEffective DirectTests.Finite.uniform_test both audit
+PROOF DirectSplitting Direct.Limits.System.Cuts.jointSplitAt both audit
+PROOF DirectObserve Direct.Limits.Stage.stepsRank both audit
+PROOF DirectSaturation Direct.Limits.Operator.fixed both audit
+PROOF DirectTests DirectTests.Precision.insert_step both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.basis_empty both local
+PROOF DirectUnfold Direct.View.Outer.eq_1 both local
+PROOF V6Expand Direct.Graded.Template.path.eq_2 both local
+PROOF DirectUnfold Direct.View.Outer.eq_2 both local
+PROOF TCS178 TCS178.guardDrop both local
+PROOF DirectWordCode DirectTests.Finite.splitCode both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Runs.in_support both local
+PROOF TCS178 TCS178.Blocks.partition both audit
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.basis_compl both local
+PROOF DirectRateCode DirectTests.Finite.Rates.next_comp companion audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.zero_stays both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.deterministic both local
+PROOF DirectRules Direct.Colour.Green.Segment.join both local
+PROOF DirectFirst DirectTests.Finite.no_success both local
+PROOF TCS178 TCS178.Blocks.Partition.asLayout both local
+PROOF DirectRead Direct.selectNode both local
+PROOF DirectAdmissible Direct.Limits.deeper both local
+PROOF DirectGenerated Direct.Limits.Task.coverGenerators both audit
+PROOF DirectClosure Direct.Limits.Stage.closedSound both audit
+PROOF DirectNumeric DirectTests.Finite.threshold_eq both audit
+PROOF DirectVisits Direct.Visits.splitLetters both audit
+PROOF DirectCertificate Direct.Tower.change both local
+PROOF DirectKernelCode DirectTests.Finite.equiv_pr both audit
+PROOF DirectRowCheck DirectTests.Finite.Link.dst both local
+PROOF DirectCodes LanguageBase.Target.legal.eq_1 both local
+PROOF DirectVectorTest DirectTests.Finite.nums_semi both local
+PROOF TCS178 TCS178.inc.eq_1 both local
+PROOF DirectCodes LanguageBase.Target.legal_pr both local
+PROOF DirectJobs Direct.Variant.root both audit
+PROOF DirectJobs Direct.Variant.labels.eq_1 both local
+PROOF DirectUniversal Direct.Limits.Space.canonical both audit
+PROOF DirectRateCode DirectTests.Finite.Rates.count_comp companion audit
+PROOF DirectTransitions DirectTests.Finite.sameLevel_iff both local
+PROOF DirectRecursor DirectTests.Finite.left both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.rectangle both local
+PROOF DirectPremises Direct.Limits.ready_iff both local
+PROOF DirectNumbers DirectTests.Finite.bound_eq both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.short_embed both local
+PROOF DirectShapeTests DirectTests.Finite.mapTest_pr both local
+PROOF DirectTests DirectTests.Quotients.testsAt_level both local
+PROOF DirectRateCode DirectTests.Finite.Rates.iter_comp companion audit
+PROOF DirectTrial DirectTests.Plan.height both local
+PROOF DirectSufficiency Direct.Limits.Levels.Output.zero both local
+PROOF DirectSlice Direct.Limits.Slice.fit both local
+PROOF DirectMatch Direct.View.mk.injEq both local
+PROOF DirectTarget Direct.Limits.Stage.idempotentPreimage both audit
+PROOF DirectComparison DirectTests.lower both local
+PROOF V6Universal Direct.Graded.Frame.univ.eq_def both local
+PROOF DirectTests DirectTests.Precision.poly_ops both audit
+PROOF DirectDiagram Direct.factor both audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Poly.left both local
+PROOF DirectSupplyMachine DirectTests.Finite.param_pr both local
+PROOF DirectNumeric DirectTests.Finite.book_pr both local
+PROOF V6Erase Direct.Limits.erase.eq_def both local
+PROOF TCS178 TCS178.Project.lift both local
+PROOF DirectTests DirectTests.Precision.factorial_power both local
+PROOF V6ProductInstance Direct.Limits.Task.combineProducts both audit
+PROOF DirectGenerator Direct.Limits.Task.expanded both audit
+PROOF DirectSaturation Direct.Limits.Operator.more both local
+PROOF DirectEncoding DirectTests.Finite.distinct_pr both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.rightQ_mark both local
+PROOF DirectTests DirectTests.Precision.polyUnion both audit
+PROOF DirectPremises Direct.Limits.RealData.depth both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Splits.recognizes both local
+PROOF V6Universal Direct.Graded.Frame.grade both local
+PROOF DirectRowCheck DirectTests.Finite.Link.sr both local
+PROOF DirectFixed Direct.Limits.Stage.viewEq both local
+PROOF DirectFrame Direct.Limits.admLift both local
+PROOF DirectQuotient Direct.Limits.QuotientData.onto both local
+PROOF TCS178 TCS178.absorb both local
+PROOF DirectEnumeration DirectTests.Finite.names_spec both audit
+PROOF DirectProject Direct.Limits.Stage.Projection.extend both local
+PROOF DirectRecover Direct.Requests.supply both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.short_letter_fibre both local
+PROOF DirectZipCode DirectTests.Finite.copy_pr both local
+PROOF DirectBounded Direct.Pool.entry both local
+PROOF DirectCertificate Direct.Tower.reference both audit
+PROOF DirectNumeric DirectTests.Finite.power_pr both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Names.read both local
+PROOF DirectFamilies DirectTests.pointlikeIff both audit
+PROOF DirectForest Direct.Colour.simon_linear both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.support_finite both local
+PROOF DirectForest Direct.Colour.Green.scan both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.step_mem both local
+PROOF DirectSupplyMachine DirectTests.Finite.offers_pr both local
+PROOF DirectNumbers DirectTests.Finite.word_pr both local
+PROOF DirectThreshold Direct.Limits.Task.combine both audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.mark.eq_1 both local
+PROOF DirectSelection Direct.Selection.pigeon both local
+PROOF DirectTests DirectTests.Precision.gapRect both audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.clopen_product both local
+PROOF TCS178 TCS178.rankRise both local
+PROOF DirectSlice Direct.Limits.Slice.power both audit
+PROOF DirectRecover Direct.Requests.recover both audit
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.Polynomial.induct both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.unitCut both local
+PROOF DirectRateResult DirectTests.Finite.Rates.Encodes.unit companion local
+PROOF DirectSlice Direct.Limits.admRestrict companion audit
+PROOF DirectZipCode DirectTests.Finite.stamp.eq_1 both local
+PROOF DirectCodes LanguageBase.Target.emit_data both local
+PROOF DirectTruthCode DirectTests.Finite.Frame.sameImage both local
+PROOF DirectTests DirectTests.Precision.marker_deriv both local
+PROOF V6Template Direct.Graded.Frame.Models.supports both local
+PROOF DirectTruth Direct.Limits.Slots.mono both local
+PROOF DirectCodes LanguageBase.Generation.ListDD.word_singleton both local
+PROOF DirectSlice Direct.Limits.Slice.same both local
+PROOF DirectMapTest DirectTests.Finite.maps_step both local
+PROOF DirectTruth Direct.View.times both local
+PROOF DirectPremises Direct.Limits.RealData.images both local
+PROOF V6Universal Direct.Graded.Frame.drop both local
+PROOF DirectRowCheck DirectTests.Finite.Link.space both local
+PROOF DirectCompiler LanguageBase.InputBits.toNat.eq_1 both local
+PROOF DirectTower Direct.Tower.covers_iff both audit
+PROOF DirectConclusion DirectTests.Finite.uniform_machine uniform audit
+PROOF DirectTruthCode DirectTests.Finite.Frame.inj both local
+PROOF DirectDiagram Direct.Bag.liftMono both local
+PROOF V6ProductInstance Direct.Limits.System.Cuts.bound.eq_2 both local
+PROOF DirectRuleMachine DirectTests.Finite.replace_pr both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.trace_mark both local
+PROOF DirectVectorTest DirectTests.Finite.vector_test both local
+PROOF DirectRateResult DirectTests.Finite.Rates.inputBound_comp companion audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.unitOpen both local
+PROOF DirectTruthCode DirectTests.Finite.Frame.all both local
+PROOF DirectCut Direct.Limits.Stage.splitJoint both audit
+PROOF DirectRepresentatives DirectTests.Finite.reps_length both audit
+PROOF DirectRateProof DirectTests.Finite.Rates.minimum.eq_1 companion local
+PROOF DirectCertificate Direct.Tower.bounds.eq_1 both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.eval_mem both local
+PROOF DirectBounds Direct.Limits.legal.eq_2 both local
+PROOF DirectTests DirectTests.Precision.bool_mono both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Family.left both local
+PROOF DirectCodes LanguageBase.Target.eval_data both local
+PROOF DirectLanguages LanguageBase.Generation.Test.instNonempty both local
+PROOF DirectRead Direct.trim_grade both local
+PROOF DirectPremises Direct.Limits.RealData.oldVariants both audit
+PROOF V6Splitting Direct.SplitSystem.project.eq_1 both local
+PROOF DirectUniversal Direct.Limits.Space.full both local
+PROOF DirectRateProof DirectTests.Finite.Rates.rate_eq companion audit
+PROOF DirectSupport DirectTests.Finite.diagrams_spec both local
+PROOF DirectAF Direct.Rose.Emb.eq_def both local
+PROOF DirectRecover Direct.Requests.records both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.ordinary_cuts both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Holds.keep both local
+PROOF DirectProducts Direct.Limits.System.Cuts.splitMany both audit
+PROOF DirectCover Direct.increasing both local
+PROOF DirectSufficiency Direct.Limits.Levels.rootImage both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.open_mul both local
+PROOF DirectStabilize Direct.Limits.Stage.seenLift both audit
+PROOF DirectCodes LanguageBase.Target.dotDepth_iff both local
+PROOF DirectStateTable DirectTests.Finite.united_iff both local
+PROOF DirectAdmissible Direct.Limits.downLift both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.letter_open both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.letter.inj both local
+PROOF DirectCodes LanguageBase.Generation.ListDD.pull_boolean both local
+PROOF TCS178 TCS178.Project.truth both local
+PROOF TCS178 TCS178.jointTrue both local
+PROOF DirectLanguages LanguageBase.Generation.Test.fin both local
+PROOF DirectLanguages LanguageBase.Generation.Test.clopen both local
+PROOF V6Splitting Direct.SplitSystem.trans both local
+PROOF DirectReport DirectTests.correct both audit
+PROOF DirectTests DirectTests.Precision.stage_fin both local
+PROOF DirectObserve Direct.Limits.Stage.prevSelf both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.initial_family both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.stack_push both local
+PROOF TCS178 TCS178.middleDrop both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.extend both local
+PROOF DirectLetterCodes DirectTests.Finite.spell.eq_2 both local
+PROOF DirectRows Direct.Pool.requestMem both local
+PROOF DirectRules Direct.Colour.Green.Segment.recover both local
+PROOF DirectKernelCode DirectTests.Finite.tests_pr both local
+PROOF V6SupplyTree Direct.Limits.Levels.supplyTree_spec both audit
+PROOF DirectNumeric DirectTests.Finite.schedule_pr both local
+PROOF DirectUnfold Direct.View.bigger both local
+PROOF DirectRoot Direct.Order.down both local
+PROOF DirectBridge Direct.Tower.Reading.input both local
+PROOF DirectSupport DirectTests.Finite.legal_active both local
+PROOF DirectTruthCode DirectTests.Finite.Frame.image both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.instFinite both local
+PROOF DirectCut Direct.Shape.restrictList both local
+PROOF DirectCofinal DirectTests.eventualPowers companion audit
+PROOF DirectRecover Direct.above_nodup both local
+PROOF DirectForest Direct.Colour.Green.Chain.path both audit
+PROOF V6Base Direct.Graded.Frame.trans both local
+PROOF DirectRowCheck DirectTests.Finite.new_iff both local
+PROOF DirectComparison DirectTests.pp_pow both local
+PROOF DirectForest Direct.Colour.Green.Chain.bound both local
+PROOF DirectLanguages LanguageBase.Generation.Theory.trans both local
+PROOF V6Reading Direct.Limits.Levels.supplyTree_of_real both audit
+PROOF DirectLanguages LanguageBase.Generation.BoolExpr.theory both local
+PROOF DirectTests DirectTests.Precision.H_empty both local
+PROOF V6SupplyTree Direct.Limits.Levels.supplyTree_step both audit
+PROOF DirectWordCode DirectTests.Finite.step_pr both local
+PROOF DirectTreeCodes DirectTests.Finite.node_pr both local
+PROOF V6Universal Direct.Graded.Frame.valid both audit
+PROOF V6Universal Direct.Graded.Frame.reach both local
+PROOF DirectSupport DirectTests.Finite.stable_code both local
+PROOF DirectTruthCode DirectTests.Finite.real_spec both local
+PROOF DirectCount Direct.Limits.ExactAt.transfer both local
+PROOF DirectCodes LanguageBase.Target.number_pr both local
+PROOF DirectObserve Direct.Limits.Stage.incPrev both local
+PROOF DirectAlphabet Direct.Limits.Stage.atom both local
+PROOF DirectMain Direct.Limits.System.oneGrade both audit
+PROOF DirectTarget Direct.Limits.Old.finite both local
+PROOF DirectRowCheck DirectTests.Finite.checkAt_iff both audit
+PROOF DirectTransitions DirectTests.Finite.replace_iff both local
+PROOF DirectForest Direct.Colour.Green.byClass both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.proj_continuous both local
+PROOF DirectTruncate Direct.Limits.Stage.truthLift both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.translate.eq_3 both local
+PROOF DirectBounds Direct.Shape.both both local
+PROOF DirectRows Direct.Tower.search both audit
+PROOF DirectTruncate Direct.Limits.Stage.replaceAt both audit
+PROOF DirectAF Direct.failedTests both audit
+PROOF DirectRateResult DirectTests.Finite.Rates.byHeight_comp companion audit
+PROOF DirectGenerated Direct.Limits.Task.restore both audit
+PROOF DirectQuotient Direct.Limits.System.le both local
+PROOF DirectDomains DirectTests.Finite.enough both local
+PROOF DirectFrame Direct.Limits.fixDia both local
+PROOF DirectGenerator Direct.Limits.Task.commute both local
+PROOF DirectRateResult DirectTests.Finite.Rates.parameter_comp companion audit
+PROOF DirectFinite Direct.Pool.functions_ok both local
+PROOF DirectDiagram Direct.Letter.cmp.eq_2 both local
+PROOF DirectRealize Direct.Limits.RealData.solve both local
+PROOF DirectEncoding DirectTests.Finite.Lists.words both local
+PROOF DirectRateCode DirectTests.Finite.Rates.names_comp companion local
+PROOF DirectTruthMachine DirectTests.Finite.points_pr both local
+PROOF DirectRules Direct.Colour.Green.sameR both local
+PROOF DirectMatch Direct.View.Letter.offered both local
+PROOF DirectFixed Direct.Limits.Stage.transport both local
+PROOF DirectProject Direct.Limits.Stage.Projection.cover both audit
+PROOF DirectUnfold Direct.View.classOrder both audit
+PROOF DirectConclusion DirectTests.Finite.selected_total both audit
+PROOF DirectMatch Direct.View.mark both local
+PROOF V6Universal Direct.Graded.Frame.slots both local
+PROOF DirectJointCode DirectTests.Finite.prev_limit both local
+PROOF DirectRuleMachine DirectTests.Finite.mask_pr both local
+PROOF DirectTests DirectTests.Precision.lat_theory both local
+PROOF DirectRowCheck DirectTests.Finite.fill_iff both local
+PROOF DirectBagMachine DirectTests.Finite.conv_pr both local
+PROOF DirectTruthMachine DirectTests.Finite.limit_pr both local
+PROOF DirectRowCheck DirectTests.Finite.Link.bounded both local
+PROOF DirectTower Direct.Universal.Base.size both local
+PROOF DirectThreshold Direct.Limits.System.single.eq_2 both local
+PROOF DirectProductTest DirectTests.Finite.tree_step both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.trace_initial both local
+PROOF V6Universal Direct.Graded.Frame.univ.eq_1 both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.embed_injective both local
+PROOF DirectZip Direct.Shape.forwardTree both local
+PROOF DirectRead Direct.Read.below both local
+PROOF DirectRules Direct.Colour.Factor.grow both local
+PROOF DirectRuleMachine DirectTests.Finite.domain_pr both local
+PROOF DirectSteps Direct.Jobs.product both local
+PROOF DirectAF Direct.climb both local
+PROOF DirectFrame Direct.Limits.Stage.trueGood both audit
+PROOF DirectFinite Direct.Pool.lists.eq_2 both local
+PROOF DirectRateCode DirectTests.Finite.Rates.power_comp companion audit
+PROOF DirectCodes LanguageBase.Generation.Effective.prim_all both local
+PROOF DirectBagMachine DirectTests.Finite.shapes_pr both local
+PROOF DirectCost Direct.Cost.drop both local
+PROOF V6Expand Direct.Graded.Frame.test_height both audit
+PROOF DirectSystem Direct.Limits.Levels.mask_iff both audit
+PROOF DirectInsert Direct.Insert.dropInsert both audit
+PROOF DirectCompiler LanguageBase.InputBits.trNat_toNat both local
+PROOF DirectConclusion DirectTests.Finite.Shared.positive companion local
+PROOF DirectCodes LanguageBase.Generation.ListDD.pull_polynomial both local
+PROOF DirectCodes LanguageBase.Generation.ListDD.pull_zero both local
+PROOF DirectCodes LanguageBase.Target.universal uniform local
+PROOF DirectRoot Direct.Order.realMul both local
+PROOF V6Product Direct.Products.Tower.mono both local
+PROOF DirectBagMachine DirectTests.Finite.enlarge_pr both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.unit_open both local
+PROOF DirectBagCodes DirectTests.Finite.diag_ok both local
+PROOF TCS178 TCS178.ppIdem both local
+PROOF TCS178 TCS178.rankBounds both local
+PROOF DirectRateCode DirectTests.Finite.Rates.slots_comp companion audit
+PROOF DirectGenerator Direct.Limits.Task.Success.eq_1 both local
+PROOF DirectAF Direct.Rose.node.sizeOf_spec both local
+PROOF DirectRoot Direct.Order.numbers both local
+PROOF V6Template Direct.Graded.Frame.Models.eq_1 both local
+PROOF TCS178 TCS178.Words.onto both local
+PROOF DirectTests DirectTests.Precision.finite both local
+PROOF DirectPresentation DirectTests.Presentation.observes both local
+PROOF DirectRefinement DirectTests.Finite.compose both local
+PROOF DirectRateCode DirectTests.Finite.Rates.pieces_pr companion audit
+PROOF DirectRateResult DirectTests.Finite.Rates.quotient_split companion audit
+PROOF DirectRules Direct.Colour.Green.Segment.back both local
+PROOF DirectChart DirectTests.Finite.chart_pr both local
+PROOF DirectJointCode DirectTests.Finite.joint_complete both audit
+PROOF DirectZip Direct.Shape.toGrove both local
+PROOF DirectRules Direct.Colour.Green.memR both local
+PROOF DirectJobs Direct.Variant.truncated both audit
+PROOF DirectRuleMachine DirectTests.Finite.mask_test both local
+PROOF DirectUniversal Direct.Limits.Space.nonempty both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.comparable_closed both local
+PROOF DirectTruth Direct.Limits.Slots.prod both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.read_of both local
+PROOF DirectTests DirectTests.Precision.positive_sound both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.marker_cut both local
+PROOF DirectFixed Direct.Limits.Stage.moveSupply both local
+PROOF DirectNumbers DirectTests.Finite.numeric_iff both local
+PROOF DirectCofinal DirectTests.byAtoms both audit
+PROOF DirectLevels Direct.Limits.Levels.lowerSup both local
+PROOF DirectStabilize Direct.Limits.Stage.lowerObservation both audit
+PROOF DirectRows Direct.Pool.code.eq_1 both local
+PROOF DirectTower Direct.Tower.covers_refl companion audit
+PROOF DirectCodes LanguageBase.Target.putRows_pr both local
+PROOF TCS178 TCS178.Project.diag both local
+PROOF DirectFirst DirectTests.Finite.batch_exists both local
+PROOF DirectAF Direct.Rose.All.eq_def both local
+PROOF DirectCodes LanguageBase.Target.language_iff both local
+PROOF DirectJobs Direct.sizedTrim both local
+PROOF DirectBounds Direct.Shape.keepsTree both local
+PROOF DirectCodes LanguageBase.Target.valid_pr both local
+PROOF V6Product Direct.Products.Tower.split both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.on_fill both local
+PROOF DirectBounded Direct.Pool.functions.eq_2 both local
+PROOF DirectSlice Direct.Limits.fixTruth both local
+PROOF DirectTarget Direct.Limits.Old.power both local
+PROOF DirectKernelProof DirectTests.Finite.action_iff both local
+PROOF DirectSaturation Direct.Limits.Operator.least both local
+PROOF DirectAF Direct.Rose.son_smaller both local
+PROOF DirectProductTest Direct.prodD.eq_1 both local
+PROOF DirectMonochrome DirectTests.Finite.mono_iff both audit
+PROOF DirectTower Direct.Tower.large both local
+PROOF TCS178 TCS178.Data.liftMono both local
+PROOF DirectUnfold Direct.View.finish both local
+PROOF DirectTruthCode DirectTests.Finite.Frame.precision both local
+PROOF DirectRecursor DirectTests.Finite.atSlot_eq both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.execute_stmt both local
+PROOF DirectUnit Direct.UnitInfo.left both local
+PROOF DirectLevels Direct.Limits.Levels.comm both local
+PROOF TCS178 TCS178.OrdSem.trans both local
+PROOF DirectPremises Direct.Limits.RealData.limit both local
+PROOF DirectRowCheck DirectTests.Finite.copyOld.eq_1 both local
+PROOF DirectCofinal DirectTests.sameB both local
+PROOF V6Witness Direct.commonWitnessIn both audit
+PROOF DirectSupplyProof DirectTests.Finite.offer_heights both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.reached_end both local
+PROOF DirectBounds Direct.Shape.slots.eq_def both local
+PROOF DirectVectors DirectTests.Finite.combos_pr both local
+PROOF DirectTreeCodes DirectTests.Finite.Lists.forest both local
+PROOF DirectConfigure DirectTests.Finite.canonical_peak both audit
+PROOF DirectCodes LanguageBase.Target.legal_iff both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Splits.read_one both local
+PROOF DirectCut Direct.Limits.Stage.splitSlot both audit
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.instFiniteState both local
+PROOF DirectExecute DirectTests.Finite.rows_iff both local
+PROOF DirectLevels Direct.Limits.Level.fixed both local
+PROOF DirectTruthMachine DirectTests.Finite.ht_pr both local
+PROOF V6Expand Direct.Graded.Frame.constant_round both audit
+PROOF TCS178 TCS178.jointPower both local
+PROOF DirectLanguages LanguageBase.Generation.initial_cases both local
+PROOF DirectTests DirectTests.Precision.closed_B both local
+PROOF DirectRepresentatives DirectTests.Finite.reps_total both local
+PROOF V6Annotation Direct.Graded.Frame.annotated.eq_1 both local
+PROOF DirectRowMachine DirectTests.Finite.ceiling_pr both local
+PROOF DirectRateResult DirectTests.Finite.Rates.uniform companion audit
+PROOF DirectWordCode DirectTests.Finite.catCode both local
+PROOF DirectJobs Direct.Variant.factors both audit
+PROOF DirectZip Direct.Shape.assocList both local
+PROOF DirectTests DirectTests.Precision.bool_fin both local
+PROOF DirectStateTable DirectTests.Finite.rows_pr both local
+PROOF DirectSteps Direct.Within.before both local
+PROOF DirectRefinement DirectTests.Finite.beta_iff both local
+PROOF DirectTreeCodes DirectTests.Finite.forest_pr both local
+PROOF DirectFixed Direct.Limits.Stage.order both local
+PROOF DirectRoot Direct.Order.supportedMul both local
+PROOF V6Product Direct.Products.Tower.trigger both local
+PROOF DirectRowCheck DirectTests.Finite.Link.cross both local
+PROOF DirectShort Direct.Limits.Letters.image both local
+PROOF DirectInsert Direct.Insert.capShield both local
+PROOF DirectNumbers DirectTests.Finite.rep_eq both local
+PROOF DirectConclusion DirectTests.Finite.imageRow_iff both audit
+PROOF DirectLevels Direct.Limits.Levels.big both local
+PROOF V6Product Direct.Products.Tower.two both local
+PROOF DirectRanges Direct.Colour.cat both local
+PROOF DirectSupplyMachine DirectTests.Finite.jobs_pr both audit
+PROOF DirectConcrete DirectTests.Finite.zero both audit
+PROOF DirectModel DirectTests.enumAll both local
+PROOF V6Universal Direct.Graded.Frame.choose both audit
+PROOF DirectThreshold Direct.Limits.mass.eq_1 companion local
+PROOF DirectCodes LanguageBase.Target.data_of_valid both local
+PROOF DirectRateProof DirectTests.Finite.Rates.compare_next companion audit
+PROOF DirectShapeTests DirectTests.Finite.prodStep_pr both local
+PROOF DirectVisits Direct.Visits.binaryHeight both audit
+PROOF DirectTower Direct.Tower.add both audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Family.boolean both local
+PROOF DirectEncoding DirectTests.Finite.mapUnique both local
+PROOF DirectAF Direct.least both local
+PROOF V6Annotation Direct.Limits.QuotientData.annotated_true both local
+PROOF DirectUnfold Direct.View.atReal both local
+PROOF DirectVectors DirectTests.Finite.separate both local
+PROOF DirectCodes LanguageBase.Target.many_read both local
+PROOF DirectFirst DirectTests.Finite.first_batch both audit
+PROOF DirectAlphabet Direct.Limits.atomic both local
+PROOF DirectCost Direct.Cost.mono both local
+PROOF DirectMapTest DirectTests.Finite.map_spec both local
+PROOF DirectLeaves Direct.Limits.Alphabet.first companion local
+PROOF DirectTests DirectTests.Precision.H.eq_1 both local
+PROOF DirectFrame Direct.Limits.Adm.good both local
+PROOF V6Product Direct.Products.Tower.splitAt both local
+PROOF DirectTests DirectTests.Precision.cat both local
+PROOF DirectRead Direct.trim.eq_def both local
+PROOF DirectBagCodes DirectTests.Finite.up_ok both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.indivisible both local
+PROOF DirectTarget Direct.Limits.Old.ext both local
+PROOF DirectTests DirectTests.Precision.exact_insertion both audit
+PROOF DirectAF Direct.Rose.kruskal both audit
+PROOF DirectRateResult DirectTests.Finite.Rates.generators_correct companion audit
+PROOF DirectFinite Direct.Pool.lists_ok both local
+PROOF DirectCount Direct.Limits.counts both audit
+PROOF DirectLanguages LanguageBase.Generation.BoolExpr.preimage both local
+PROOF DirectTower Direct.Universal.Base.universal both local
+PROOF TCS178 TCS178.glue both local
+PROOF V6Universal Direct.Graded.Frame.peer both local
+PROOF DirectVisits Direct.Visits.binary both audit
+PROOF DirectTests DirectTests.Precision.letter_left both local
+PROOF DirectLeaves Direct.Limits.Task.raiseN.eq_1 both local
+PROOF DirectFirst DirectTests.Finite.batch_computable both audit
+PROOF DirectDFA DirectTests.agrees.eq_1 both local
+PROOF DirectRead Direct.trim.eq_1 both local
+PROOF DirectCodes LanguageBase.Generation.Effective.prim_imp both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.instCompactSpaceSpace both local
+PROOF DirectPower Direct.Observation.fac_div both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Splits.instFinite both local
+PROOF DirectCodes LanguageBase.Target.putRow_pr both local
+PROOF DirectRecursor DirectTests.Finite.root_eq both local
+PROOF V6Splitting Direct.SplitSystem.Above.eq_1 both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.extension_clopen both local
+PROOF DirectDiagram Direct.Letter.mul.eq_2 both local
+PROOF V6Expand Direct.Graded.Template.path_append both local
+PROOF DirectRateResult DirectTests.Finite.Rates.monoidTransfer companion audit
+PROOF TCS178 TCS178.Data.diagTrue both local
+PROOF DirectStabilize Direct.Limits.Stage.obsStable both audit
+PROOF DirectVectors DirectTests.Finite.combine both local
+PROOF DirectMatch Direct.View.Valid.eq_1 both local
+PROOF DirectTower Direct.Universal.Base.true_tree both local
+PROOF DirectEncoding DirectTests.Finite.node_view both local
+PROOF DirectCut Direct.Limits.cutLetter both local
+PROOF DirectRead Direct.cmpReq both local
+PROOF DirectStabilize Direct.Limits.Stage.observationEquality both audit
+PROOF DirectConcrete DirectTests.Finite.finer both audit
+PROOF DirectRuleMachine DirectTests.Finite.height_pr both local
+PROOF DirectCount Direct.Limits.Enumerates.full both local
+PROOF TCS178 TCS178.idemOfRepeat both local
+PROOF DirectMaps Direct.single_more both local
+PROOF DirectCodes AtlasA.dotDepth.eq_1 both local
+PROOF DirectTests DirectTests.reaches both audit
+PROOF DirectMatch Direct.View.erase.eq_def both local
+PROOF TCS178 TCS178.inIdeal both local
+PROOF DirectInsert Direct.Insert.parts both local
+PROOF DirectTruthMachine DirectTests.Finite.images_pr both local
+PROOF V6Annotation Direct.Graded.Frame.read_annotated both audit
+PROOF DirectAdmissible Direct.Limits.jointDown both local
+PROOF DirectDiagonal Direct.Shape.exactList both local
+PROOF DirectSupply Direct.Limits.Stage.mul both local
+PROOF DirectSlice Direct.Limits.Slice.ext both local
+PROOF DirectConclusion DirectTests.Finite.imageRows_pr both audit
+PROOF DirectCodes LanguageBase.Target.coded fixed local
+PROOF DirectSlice Direct.Limits.Slice.cardinality both audit
+PROOF DirectCodes LanguageBase.Target.readRows_pr both local
+PROOF DirectTreeCodes DirectTests.Finite.grow_pr both local
+PROOF DirectMaps Direct.Shape.treeLift both local
+PROOF DirectKernelProof DirectTests.Finite.equiv_iff both audit
+PROOF DirectShapeTests DirectTests.Finite.mapStep_pr both local
+PROOF TCS178 TCS178.Palette.unit both local
+PROOF DirectCertificate Direct.low_mem both local
+PROOF V6Reading Direct.Limits.Levels.treeWitness both audit
+PROOF V6Guard Direct.Limits.Levels.treeMiddle both audit
+PROOF DirectKernelCode DirectTests.Finite.cuts_pr both local
+PROOF DirectRuleMachine DirectTests.Finite.sameLevel_pr both local
+PROOF DirectCodes LanguageBase.Target.parse_data both local
+PROOF DirectForest Direct.Colour.Green.Walk.prepend both local
+PROOF DirectRanges Direct.Colour.blocks both local
+PROOF DirectRateResult DirectTests.Finite.Rates.cover_correct companion audit
+PROOF DirectTruth Direct.Limits.Slots.const both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.from_words both local
+PROOF TCS178 TCS178.Data.liftMul both local
+PROOF DirectRanges Direct.Colour.colPart both local
+PROOF DirectShapeTests DirectTests.Finite.prodTest_pr both local
+PROOF DirectTests DirectTests.Precision.ClosedAt.eq_1 both local
+PROOF DirectSlice Direct.Limits.Slice.mul both audit
+PROOF DirectCriterion Direct.Limits.System.stable companion audit
+PROOF DirectRead Direct.sameGrade both local
+PROOF DirectRecursor DirectTests.Finite.req_lt both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.basis_family both local
+PROOF DirectZipCode DirectTests.Finite.aligned_map both local
+PROOF DirectTruthMachine DirectTests.Finite.image_pr both local
+PROOF DirectCount Direct.Limits.Exact.atZero both local
+PROOF DirectRoot Direct.Order.closed both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.short_clopen both local
+PROOF DirectBounded Direct.params_iff both audit
+PROOF DirectRead Direct.mulReq both local
+PROOF DirectCount Direct.Limits.agreeDiagram both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.run_mul both local
+PROOF DirectConcrete DirectTests.Finite.πmul both audit
+PROOF DirectNumbers DirectTests.Finite.inRep both local
+PROOF TCS178 TCS178.zeroCoord both audit
+PROOF DirectCodes LanguageBase.Generation.Effective.prim_filter both local
+PROOF V6Decorate Direct.Graded.retag.eq_1 both local
+PROOF DirectConcrete DirectTests.Finite.preserves both audit
+PROOF DirectBounded Direct.Limits.fitsParams both local
+PROOF DirectPower Direct.Observation.fac_pos both local
+PROOF DirectLanguages LanguageBase.Generation.Test.inside both local
+PROOF DirectSupport DirectTests.Finite.AlphabetData.count both local
+PROOF DirectRateProof DirectTests.Finite.Rates.power_eq companion audit
+PROOF DirectUniversal Direct.Aligned.maps both audit
+PROOF V6Splitting Direct.SplitSystem.prod both local
+PROOF DirectSufficiency Direct.Limits.Levels.Output.depth both local
+PROOF DirectRateProof DirectTests.Finite.Rates.single_eq companion audit
+PROOF DirectTower Direct.Tower.img both local
+PROOF DirectTower Direct.Tower.project both local
+PROOF DirectSteps Direct.Within.bound both local
+PROOF DirectDiagonal Direct.Shape.exactTree both local
+PROOF DirectComparison DirectTests.insertRel both audit
+PROOF DirectMatch Direct.View.Real.eq_1 both local
+PROOF DirectLeaves Direct.Limits.Alphabet.letters both local
+PROOF DirectNumeric DirectTests.Finite.slot_pr both local
+PROOF DirectProject Direct.Limits.Stage.Projection.sup both local
+PROOF V6Splitting Direct.SplitSystem.Steps.eq_2 both local
+PROOF V6Expand Direct.Graded.Frame.between both local
+PROOF DirectBridge Direct.BelowNode.real both local
+PROOF DirectSupplyProof DirectTests.Finite.all_entries both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.marker_left both local
+PROOF DirectDecrease Direct.Cost.reduce both local
+PROOF DirectWordCode DirectTests.Finite.letter both local
+PROOF DirectTruncate Direct.Limits.Stage.base both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.fuel_unique both local
+PROOF V6Decorate Direct.Limits.Levels.saturated.eq_1 both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Holds.pop both local
+PROOF V6Erase Direct.Limits.erase_slots both local
+PROOF DirectTrial DirectTests.trialSound both audit
+PROOF DirectCodes LanguageBase.Target.job_pr both local
+PROOF DirectCodes LanguageBase.Target.many_pr both local
+PROOF DirectRateResult DirectTests.Finite.Rates.revised root audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.read_letter both local
+PROOF DirectRows Direct.Pool.unpack both local
+PROOF DirectQuotient Direct.Limits.System.output both audit
+PROOF DirectEncoding DirectTests.Finite.amount.eq_1 both local
+PROOF DirectVisits Direct.Visits.Compatible.eq_1 both local
+PROOF DirectCount Direct.Limits.agreeAlphabet both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.same_tape both local
+PROOF DirectDFA DirectTests.classCriterion both local
+PROOF TCS178 TCS178.jointSplit both local
+PROOF DirectCodes LanguageBase.Target.field_code both local
+PROOF DirectSupplyMachine DirectTests.Finite.joint_pr both local
+PROOF DirectQuotient Direct.Limits.System.mul both local
+PROOF DirectProducts Direct.Limits.Levels.pointQ both local
+PROOF DirectSplitting Direct.Limits.System.Cuts.depth both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.left_end both local
+PROOF DirectBagCodes DirectTests.Finite.conv_ok both audit
+PROOF DirectConclusion DirectTests.Finite.ordered_reports both audit
+PROOF DirectKernelCode DirectTests.Finite.action_pr both local
+PROOF DirectRateCode DirectTests.Finite.Rates.oldMass_pr companion audit
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.and both local
+PROOF DirectJobs Direct.Variant.skeleton.eq_1 both local
+PROOF DirectVisits Direct.Visits.height both audit
+PROOF DirectRecursor DirectTests.Finite.label_pr both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.basis.eq_2 both local
+PROOF DirectChartProof DirectTests.Finite.test_iff both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.embed_one both local
+PROOF DirectAF Direct.Rose.Emb.eq_1 both local
+PROOF DirectLanguages LanguageBase.Generation.BoolExpr.inter both local
+PROOF DirectMain Direct.Limits.System.certificate both audit
+PROOF DirectMaps Direct.cmp_comp both local
+PROOF DirectMatch Direct.View.lower both local
+PROOF DirectSystem Direct.Limits.Levels.liftOneAt both audit
+PROOF DirectTruth Direct.all_imp both local
+PROOF DirectDiagonal Direct.singleMul both local
+PROOF V6Quotient Direct.Limits.System.commonAbove both audit
+PROOF DirectAF Direct.Rose.node.inj both local
+PROOF V6Base Direct.Graded.Frame.complete both local
+PROOF DirectNumeric DirectTests.Finite.group_pr both local
+PROOF DirectPool Direct.Limits.Stage.allIdem both local
+PROOF DirectTreeCodes DirectTests.Finite.unpack_pr both local
+PROOF DirectSupport DirectTests.Finite.AlphabetData.all both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.ex both local
+PROOF DirectRateProof DirectTests.Finite.Rates.minimum_eq companion audit
+PROOF DirectObserve Direct.Limits.Stage.prevInc both local
+PROOF TCS178 TCS178.Data.truthMul both local
+PROOF DirectJointCode DirectTests.Finite.joint_eq both local
+PROOF V6Annotation Direct.Graded.Frame.erase_annotated both audit
+PROOF DirectLevels Direct.Limits.Levels.img both local
+PROOF DirectFinite Direct.Pool.includes both local
+PROOF DirectRateCode DirectTests.Finite.Rates.tableAt_comp companion audit
+PROOF DirectOneTree DirectTests.Finite.compare_iff both local
+PROOF V6Base Direct.Graded.Good.eq_def both local
+PROOF DirectSupplyMachine DirectTests.Finite.req_pr both local
+PROOF TCS178 TCS178.spanJoin both local
+PROOF DirectVisits Direct.Visits.cut both local
+PROOF DirectEncoding DirectTests.Finite.Lists.sound both local
+PROOF DirectMapTest DirectTests.Finite.map_iff both audit
+PROOF DirectFamilies DirectTests.common both local
+PROOF DirectRateResult DirectTests.Finite.Rates.Encodes.rows companion local
+PROOF DirectMaps Direct.Shape.constCopy both local
+PROOF DirectRecursor DirectTests.Finite.rounds_pr both local
+PROOF DirectRules Direct.Colour.Green.Segment.advance both local
+PROOF V6Expand Direct.Graded.Template.mem_rounds both local
+PROOF V6Test Direct.Graded.Frame.singleRoot both audit
+PROOF DirectNumeric DirectTests.Finite.threshold_pr both audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Family.all both local
+PROOF V6Annotation Direct.Graded.Frame.annotated_size both audit
+PROOF DirectTruthMachine DirectTests.Finite.order_pr both local
+PROOF DirectRateCode DirectTests.Finite.Rates.tableAt_spec companion audit
+PROOF DirectRowMachine DirectTests.Finite.above_pr both local
+PROOF DirectForest Direct.Colour.Green.Chain.lower both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.boolean_family both local
+PROOF DirectRoot Direct.Order.outer both local
+PROOF DirectRateResult DirectTests.Finite.Rates.Encodes.injective companion local
+PROOF DirectKernelProof DirectTests.Finite.act_run both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.prim both local
+PROOF DirectObserve Direct.Limits.Same.times both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.bit_at both local
+PROOF DirectRecursor DirectTests.Finite.aboveSlot both local
+PROOF TCS178 TCS178.subsetsLength both local
+PROOF V6Template Direct.Graded.Template.WF.eq_1 both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Names.zero both local
+PROOF DirectTests DirectTests.Quotients.Q.fin both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.phases_finite both local
+PROOF DirectQuotient Direct.Limits.System.size both local
+PROOF DirectPremises Direct.Limits.RealData.oldList both audit
+PROOF DirectRateCode DirectTests.Finite.Rates.radius_comp companion audit
+PROOF DirectTransfer Direct.Limits.System.sound both audit
+PROOF TCS178 TCS178.jointAbsorb both audit
+PROOF DirectVisits Direct.Visits.back both local
+PROOF DirectRecursor DirectTests.Finite.roots_pr both local
+PROOF TCS178 TCS178.put.eq_1 both local
+PROOF DirectUnit Direct.Neutral.tree both local
+PROOF DirectRead Direct.trim_id both local
+PROOF DirectLanguages LanguageBase.Generation.Test.join_right both local
+PROOF DirectPremises Direct.Limits.RealData.tables both local
+PROOF DirectTruth Direct.Limits.full both audit
+PROOF DirectMaps Direct.Shape.mapsList both local
+PROOF DirectMaps Direct.prod_more both local
+PROOF DirectChartProof DirectTests.Finite.cuts_iff both local
+PROOF DirectSupplyProof DirectTests.Finite.ready_model both audit
+PROOF DirectEnumeration DirectTests.Finite.book_next both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.after_push both local
+PROOF DirectPremises Direct.Limits.RealData.call both local
+PROOF DirectCount Direct.Limits.agreeLegal both local
+PROOF DirectTreeCodes DirectTests.Finite.uniqueTree both local
+PROOF DirectEffective DirectTests.Finite.inner_done both audit
+PROOF DirectStateTable DirectTests.Finite.united_pr both local
+PROOF DirectWordCode DirectTests.Finite.output both local
+PROOF DirectBounds Direct.Shape.slotsEq both local
+PROOF DirectCriterion Direct.Limits.System.criterion both audit
+PROOF DirectProject Direct.Limits.Stage.Projection.im both local
+PROOF TCS178 TCS178.oldPower both audit
+PROOF DirectCost Direct.Cost.scan.eq_1 both local
+PROOF DirectRecover Direct.Requests.price both audit
+PROOF DirectConclusion DirectTests.Finite.stateMoves both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.lift_letter both local
+PROOF DirectTests DirectTests.Precision.shuffle both audit
+PROOF DirectNumbers DirectTests.Finite.mulCode.eq_1 both local
+PROOF DirectRateResult DirectTests.Finite.Rates.Encodes.letters companion local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.ordinary_unit both local
+PROOF DirectTails DirectTests.Finite.tail_exists both audit
+PROOF DirectGenerator Direct.Limits.Task.periodic both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.generated both local
+PROOF DirectJointCode DirectTests.Finite.fixedCode both local
+PROOF DirectLeaves Direct.Limits.Alphabet.image companion local
+PROOF TCS178 TCS178.Layout.ordered both local
+PROOF DirectPool Direct.Limits.prior both local
+PROOF DirectVectorTest DirectTests.Finite.admissible_pr both local
+PROOF DirectDFA DirectTests.clean_iff both local
+PROOF DirectUnit Direct.Limits.neutral both local
+PROOF DirectLeaves Direct.Limits.Task.atomic both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.via_finite both local
+PROOF V6Template Direct.Graded.Template.Below.wf both local
+PROOF V6Template Direct.Graded.Template.WF.eq_def both local
+PROOF DirectSupply Direct.Limits.Stage.laws both local
+PROOF DirectCount Direct.Limits.countFinite both local
+PROOF DirectTests DirectTests.Quotients.successor both local
+PROOF DirectSplitting Direct.Limits.tallies both local
+PROOF DirectSupply Direct.Limits.Stage.same both local
+PROOF DirectQuotient Direct.Limits.System.all both local
+PROOF DirectShort Direct.Limits.Stage.isolated both audit
+PROOF DirectSupplyProof DirectTests.Finite.params_limited both local
+PROOF DirectCodes LanguageBase.Target.codeNat_pr both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.enter_mem both local
+PROOF DirectPremises Direct.Limits.RealData.split both local
+PROOF DirectOneTree DirectTests.Finite.tree_pr both local
+PROOF V6Expand Direct.Graded.Frame.pointHeight both local
+PROOF DirectReplace Direct.Limits.emptyOutside both local
+PROOF DirectProject Direct.View.transport both local
+PROOF DirectAdmissible Direct.Limits.downMul both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.recognized both local
+PROOF V6Decorate Direct.Graded.unretag both audit
+PROOF V6ProductInstance Direct.Products.Tower.onGenerated both audit
+PROOF DirectDecrease Direct.Cost.middle both local
+PROOF DirectThreshold Direct.Limits.Task.step both audit
+PROOF DirectConcrete DirectTests.Finite.large both audit
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.start_mem both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Poly.family both local
+PROOF DirectRecursor DirectTests.Finite.next_round both local
+PROOF TCS178 TCS178.editCoord both local
+PROOF DirectRecover Direct.Requests.fit both local
+PROOF V6Tags Direct.Limits.liftTags both local
+PROOF DirectFinite Direct.Limits.cap.eq_1 both local
+PROOF DirectTests DirectTests.Precision.polyClosed both audit
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.basis_univ both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.trace_pol both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Code.morph.eq_1 both local
+PROOF DirectCodes LanguageBase.Generation.Effective.prim_all_lt both local
+PROOF DirectMatch Direct.View.mk.inj both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.word_induction both local
+PROOF DirectSupplyProof DirectTests.Finite.ready_next both local
+PROOF V6Template Direct.Graded.Template.Reads.eq_def both local
+PROOF DirectTests DirectTests.Precision.letter_ne_one both local
+PROOF DirectTests DirectTests.Precision.letter_right both local
+PROOF DirectLeaves Direct.Limits.Task.toGood both local
+PROOF DirectTruthCode DirectTests.Finite.real_iff both audit
+PROOF DirectTests DirectTests.Quotients.Q.states both local
+PROOF DirectBounded Direct.Limits.System.jobIff both audit
+PROOF DirectCodes LanguageBase.Generation.Effective.prim_iff both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.basis_union both local
+PROOF V6Universal Direct.Graded.Frame.kids both local
+PROOF DirectKernelCode DirectTests.Finite.grid_pr both local
+PROOF V6Splitting Direct.SplitSystem.refl both local
+PROOF DirectInsert Direct.Insert.aboveShield both local
+PROOF DirectNumeric DirectTests.Finite.names_pr both local
+PROOF DirectRateProof Direct.Tower.addBound.eq_2 companion local
+PROOF DirectConclusion DirectTests.Finite.state_transfer companion audit
+PROOF DirectSplitting Direct.Limits.System.Cuts.slot both audit
+PROOF DirectConcrete DirectTests.Finite.empty both audit
+PROOF DirectComparison DirectTests.rel both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.on_entry both local
+PROOF DirectConclusion DirectTests.Finite.trial_semi both audit
+PROOF DirectRules Direct.Colour.Green.Walk.split both local
+PROOF DirectDiagonal Direct.Limits.diagMul both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Splits.ext both local
+PROOF DirectDecrease Direct.Cost.guard both local
+PROOF DirectMaps Direct.cmp_more both local
+PROOF DirectTransitions DirectTests.Finite.grow_code both local
+PROOF V6Base Direct.Graded.Frame.Real.eq_1 both local
+PROOF DirectRealize Direct.Limits.RealData.finite both audit
+PROOF DirectRowCheck DirectTests.Finite.Link.equal both local
+PROOF DirectUniversal Direct.Limits.Top.wide both local
+PROOF TCS178 TCS178.fullMono both local
+PROOF DirectCut Direct.Shape.restrictTree both local
+PROOF DirectEffective DirectTests.Finite.fail_semi both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Runs.ends both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Code.instContinuousMulVal both local
+PROOF V6Splitting Direct.SplitSystem.same both local
+PROOF DirectRecursor DirectTests.Finite.son_lt both local
+PROOF DirectLetterCodes DirectTests.Finite.legal_iff both local
+PROOF DirectConclusion DirectTests.Finite.ClassTable.pairs both audit
+PROOF DirectWordCode DirectTests.Finite.states_pr both local
+PROOF DirectRateProof DirectTests.Finite.Rates.split_eq companion audit
+PROOF V6ProductInstance Direct.Products.Tower.scheduled both audit
+PROOF TCS178 TCS178.collide both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.machine_of_basis both local
+PROOF DirectCodes LanguageBase.Generation.Effective.mem_list both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.execute_reaches both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Poly.right both local
+PROOF DirectCodes LanguageBase.Target.bin_injective both local
+PROOF V6Expand Direct.Graded.Template.rounds.eq_2 both local
+PROOF V6Size Direct.Graded.Frame.outer_eq both local
+PROOF DirectThreshold Direct.Limits.Task.extend both audit
+PROOF V6Tags Direct.Graded.Template.reads_trim both local
+PROOF DirectLetterCodes DirectTests.Finite.slot.eq_1 both local
+PROOF DirectClosure Direct.Limits.Stage.closedComplete both audit
+PROOF DirectAF Direct.Rose.emb_iff both local
+PROOF DirectSystem Direct.Limits.Levels.sound both local
+PROOF DirectMaps Direct.Shape.zipLift both local
+PROOF DirectAdmissible Direct.allTrue both local
+PROOF DirectKernelProof DirectTests.Finite.checkRow.eq_1 both local
+PROOF V6Splitting Direct.SplitSystem.weaken both local
+PROOF DirectTruncate Direct.Limits.Stage.allChange both audit
+PROOF DirectNumbers DirectTests.Finite.symbols both local
+PROOF V6Universal Direct.Graded.Frame.read_univ both audit
+PROOF DirectFinite Direct.Pool.bags_ok both local
+PROOF DirectRateCode DirectTests.Finite.Rates.rounds_comp companion audit
+PROOF DirectTower Direct.Tower.covers_down both audit
+PROOF DirectRateResult DirectTests.Finite.Rates.parameter_eq companion audit
+PROOF V6Erase Direct.Limits.eraseSlot_mem both local
+PROOF DirectZip Direct.Shape.swapTree both local
+PROOF V6Expand Direct.Graded.Frame.recover both audit
+PROOF DirectTransitions DirectTests.Finite.raiseLevel_iff both local
+PROOF DirectObserve Direct.Limits.Same.set both local
+PROOF DirectTests DirectTests.Precision.lat_fin both local
+PROOF DirectVectorTest DirectTests.Finite.bounds_eq both local
+PROOF DirectJobs Direct.Variant.skeleton.eq_def both local
+PROOF DirectRoot Direct.Order.insert both local
+PROOF DirectRows Direct.Pool.before both local
+PROOF DirectConclusion DirectTests.Finite.ClassTable.tuple both audit
+PROOF DirectRateProof DirectTests.Finite.Rates.next.eq_1 companion local
+PROOF DirectLanguages LanguageBase.Generation.Effective.machine_iff_clopen both local
+PROOF V6Annotation Direct.Graded.Frame.annotated_eq both local
+PROOF DirectWordCode DirectTests.Finite.valid_iff both local
+PROOF DirectAdmissible Direct.Limits.cut_small both local
+PROOF DirectCost Direct.Cost.scan.eq_2 both local
+PROOF DirectMonochrome DirectTests.Finite.requests.eq_1 both local
+PROOF DirectNumbers DirectTests.Finite.symbol_inj both local
+PROOF DirectComparison DirectTests.up both local
+PROOF TCS178 TCS178.liftCuts both local
+PROOF DirectTower Direct.Tower.down both local
+PROOF DirectLevels Direct.Limits.Levels.sameReal both local
+PROOF DirectProducts Direct.Limits.System.Cuts.reaches both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.machine_of_morphism both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.nonempty both local
+PROOF DirectCount Direct.Limits.Exact.tables both audit
+PROOF DirectSearch Direct.Limits.Levels.offers both audit
+PROOF DirectTests DirectTests.Quotients.recover_cut both audit
+PROOF DirectCost Direct.Cost.weight.eq_def both local
+PROOF DirectSelection Direct.Selection.badIntervals both audit
+PROOF V6Product Direct.Products.Tower.raise both local
+PROOF DirectReplace Direct.Limits.compare both local
+PROOF DirectTower Direct.Universal.Base.trunc both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.markerCut both local
+PROOF DirectCodes LanguageBase.Target.parse_pr both local
+PROOF DirectRules Direct.Colour.Green.stableL both local
+PROOF DirectDescribe Direct.Limits.Levels.listGuard both audit
+PROOF DirectPresentation DirectTests.Presentation.correct both audit
+PROOF DirectTests DirectTests.Precision.same_pos both local
+PROOF V6Splitting Direct.SplitSystem.project.eq_def both local
+PROOF DirectShort Direct.Limits.Letters.alone both local
+PROOF DirectProducts Direct.Limits.System.Cuts.splitTwo both audit
+PROOF DirectLanguages LanguageBase.Generation.WordModel.openCuts both local
+PROOF DirectBounds Direct.Shape.sizes both local
+PROOF DirectCodes LanguageBase.Target.step_data both local
+PROOF DirectReplace Direct.Limits.coord both local
+PROOF DirectTransitions DirectTests.Finite.agree_iff both local
+PROOF DirectExecute DirectTests.Finite.room_at both local
+PROOF DirectRefinement DirectTests.Finite.finiteKernel both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.product both local
+PROOF TCS178 TCS178.Words.cat both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.traces.eq_1 both local
+PROOF DirectCompiler LanguageBase.InputBits.exists_code both local
+PROOF DirectJobs Direct.Jobs.peaks both local
+PROOF DirectThreshold Direct.Limits.Task.uniformCoverage both audit
+PROOF DirectTreeCodes DirectTests.Finite.mass both local
+PROOF DirectCodes LanguageBase.Target.readRows_putRows both local
+PROOF DirectLeaves Direct.Limits.Alphabet.diag both local
+PROOF DirectSteps Direct.Jobs.lift both local
+PROOF DirectLevels Direct.View.mapReal both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Action.apply.eq_2 both local
+PROOF DirectMatch Direct.View.trans both local
+PROOF DirectEffective DirectTests.Finite.run_pr both local
+PROOF TCS178 TCS178.Project.mul both local
+PROOF DirectQuotient Direct.Limits.System.preserves both local
+PROOF DirectTests DirectTests.Quotients.Q.onto both local
+PROOF DirectTruthMachine DirectTests.Finite.real_pr both local
+PROOF DirectRows Direct.Pool.start.eq_2 both local
+PROOF DirectRoot Direct.Order.trans both local
+PROOF DirectVisits Direct.Visits.pos both local
+PROOF V6Compat Direct.Limits.QuotientData.real_iff both local
+PROOF DirectEffective DirectTests.Finite.pass_semi both local
+PROOF DirectComparison DirectTests.contexts both local
+PROOF DirectRoot Direct.Order.refl both local
+PROOF DirectFirst DirectTests.Finite.failTail_semi both local
+PROOF DirectReport DirectTests.certifiedSound both audit
+PROOF DirectShort Direct.Limits.Letters.letters both local
+PROOF DirectGenerator Direct.Limits.repeated both local
+PROOF DirectRepresentatives DirectTests.Finite.nodup_pr both local
+PROOF V6Erase Direct.Limits.erase_grade both local
+PROOF DirectRateProof DirectTests.Finite.Rates.split_grade companion audit
+PROOF DirectLevels Direct.Limits.Levels.all both local
+PROOF V6Template Direct.Graded.Frame.Models.below both local
+PROOF DirectRateCode DirectTests.Finite.Rates.theta_comp companion audit
+PROOF DirectDomains DirectTests.Finite.inDomain both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Code.instDiscreteTopologyVal both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.marker_right both local
+PROOF DirectPool Direct.Limits.Stage.vector both local
+PROOF TCS178 TCS178.Times.eq_1 both local
+PROOF DirectRateCode DirectTests.Finite.Rates.read_restrict companion audit
+PROOF DirectMaps Direct.Shape.mapsTree both local
+PROOF DirectRateCode DirectTests.Finite.Rates.fac_pr companion audit
+PROOF DirectRecursor DirectTests.Finite.sons_eq both local
+PROOF DirectSystem Direct.Limits.Levels.liftOne both local
+PROOF V6Expand Direct.Graded.Template.read_forest both local
+PROOF DirectCodes LanguageBase.Target.transfer fixed local
+PROOF DirectConclusion DirectTests.Finite.ClassTable.cover both audit
+PROOF DirectSupport DirectTests.Finite.allSlots_pr both local
+PROOF DirectFrame Direct.Limits.admMul both local
+PROOF DirectRowMachine DirectTests.Finite.validOld_pr both local
+PROOF DirectNumbers DirectTests.Finite.numeric_semi both audit
+PROOF DirectProject Direct.Limits.Stage.Projection.order both local
+PROOF DirectMonochrome DirectTests.Finite.mono_pr both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.compile both local
+PROOF DirectLeaves Direct.Limits.Task.fromGood both local
+PROOF DirectConcrete DirectTests.Finite.πβ both audit
+PROOF TCS178 TCS178.idealUnique both local
+PROOF DirectReplace Direct.Limits.depth both local
+PROOF DirectCodes LanguageBase.Target.readRow_pr both local
+PROOF V6Expand Direct.Graded.Template.forest.eq_1 both local
+PROOF DirectTruth Direct.Limits.Slots.hom both local
+PROOF DirectZip Direct.Shape.pullList both local
+PROOF DirectVectors DirectTests.Finite.stabilize both local
+PROOF DirectRoot Direct.Order.assemble both audit
+PROOF DirectRowMachine DirectTests.Finite.extends_pr both local
+PROOF DirectRefinement DirectTests.Finite.kernel_succ both local
+PROOF DirectCut Direct.Limits.reduce both local
+PROOF DirectCount Direct.Limits.AgreeAbove.flip both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.finite_table both local
+PROOF DirectCost Direct.Cost.largest_le both local
+PROOF DirectRateProof DirectTests.Finite.Rates.oldMass.eq_1 companion local
+PROOF DirectRead Direct.Read.lift both audit
+PROOF DirectRuleMachine DirectTests.Finite.productCode_pr both local
+PROOF DirectConclusion DirectTests.Finite.Shared.transfer companion local
+PROOF DirectObserve Direct.Limits.Stage.preimage both audit
+PROOF DirectRateProof DirectTests.Finite.Rates.rounds.eq_1 companion local
+PROOF DirectWordCode DirectTests.Finite.inside both local
+PROOF DirectOneTree DirectTests.Finite.realized_pr both local
+PROOF TCS178 TCS178.Data.diagMul both local
+PROOF DirectSteps Direct.Order.product both local
+PROOF DirectInstance DirectTests.singletonPower both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.op_eq both local
+PROOF DirectRateCode DirectTests.Finite.Rates.rate_comp companion audit
+PROOF TCS178 TCS178.Target.all both local
+PROOF DirectAF Direct.families both audit
+PROOF DirectCodes LanguageBase.Generation.ListDD.pull_mark both local
+PROOF DirectRateResult DirectTests.Finite.Rates.parity companion audit
+PROOF DirectRepresentatives DirectTests.Finite.representatives both audit
+PROOF V6Size Direct.Graded.Template.outerSize.eq_def both local
+PROOF DirectStabilize Direct.Limits.Stage.stationary both audit
+PROOF DirectTests DirectTests.Quotients.regular_fibre both local
+PROOF DirectZip Direct.Shape.swapList both local
+PROOF DirectExecute DirectTests.Finite.performed_iff both local
+PROOF DirectModel DirectTests.enumLength both local
+PROOF DirectFirst DirectTests.Finite.same_attempt both local
+PROOF DirectConclusion DirectTests.Finite.ordered_transfer both audit
+PROOF DirectTests DirectTests.Precision.refining both local
+PROOF DirectGenerator Direct.Limits.Task.splitPower both audit
+PROOF DirectRateCode DirectTests.Finite.Rates.points_comp companion audit
+PROOF DirectKernelProof DirectTests.Finite.grid_iff both local
+PROOF TCS178 TCS178.pp.eq_2 both local
+PROOF V6Erase Direct.Limits.erase.eq_1 both local
+PROOF V6Witness Direct.commonWitness both audit
+PROOF TCS178 TCS178.interval both local
+PROOF DirectVectorTest DirectTests.Finite.bound.congr_simp both local
+PROOF DirectMatch Direct.View.Real.eq_def both local
+PROOF V6Decorate Direct.Graded.retag.eq_def both local
+PROOF V6Product Direct.Products.Tower.compose both local
+PROOF DirectRowMachine DirectTests.Finite.bounds_pr both local
+PROOF DirectShort Direct.Limits.flat both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.basis_sUnion both local
+PROOF DirectLeaves Direct.Limits.Task.later both audit
+PROOF DirectMonochrome DirectTests.Finite.outside both local
+PROOF DirectRateProof DirectTests.Finite.Rates.cover_eq companion audit
+PROOF DirectRateCode DirectTests.Finite.Rates.height_pr companion audit
+PROOF DirectQuotient Direct.Limits.System.view_le both local
+PROOF DirectJobs Direct.Variant.label both audit
+PROOF DirectCodes LanguageBase.Generation.ListDD.member_iff both local
+PROOF DirectCodes LanguageBase.Target.emit_pr both local
+PROOF DirectRateResult DirectTests.Finite.Rates.inputBound.eq_1 companion local
+PROOF DirectConclusion DirectTests.Finite.ordered_member both audit
+PROOF DirectConfigure DirectTests.Finite.readySetup both local
+PROOF DirectTruthCode DirectTests.Finite.Frame.base both local
+PROOF DirectPool Direct.Limits.Stage.outside both local
+PROOF TCS178 TCS178.allCuts both local
+PROOF DirectEffective DirectTests.Finite.attempt_semi both local
+PROOF DirectUnfold Direct.View.precTrans both local
+PROOF DirectLanguages LanguageBase.Generation.Test.join_left both local
+PROOF DirectNumbers DirectTests.Finite.repr_exists both local
+PROOF DirectTests DirectTests.Precision.context both local
+PROOF DirectInsert Direct.Insert.shield.eq_1 both local
+PROOF DirectRateResult DirectTests.Finite.Rates.single_correct companion audit
+PROOF V6Expand Direct.Graded.Template.forest.eq_def both local
+PROOF V6Template Direct.Graded.Template.Reads.good both local
+PROOF DirectBagMachine DirectTests.Finite.hit_pr both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Program.mk.congr_simp both local
+PROOF DirectBounds Direct.Shape.keepsBounded both local
+PROOF DirectLeaves Direct.Limits.Task.room both local
+PROOF DirectZip Direct.Shape.assocTree both local
+PROOF V6Product Direct.Products.Tower.demand_mono both local
+PROOF TCS178 TCS178.replaceN.eq_1 both local
+PROOF DirectRecursor DirectTests.Finite.sons.eq_1 both local
+PROOF DirectRateProof DirectTests.Finite.Rates.points.eq_1 companion local
+PROOF DirectPower Direct.Observation.fac.eq_2 companion local
+PROOF DirectZip Direct.Shape.unzip both local
+PROOF DirectRows Direct.Pool.startMono both local
+PROOF TCS178 TCS178.readyMul both audit
+PROOF DirectTests DirectTests.Precision.descend both local
+PROOF DirectRuleMachine DirectTests.Finite.raiseLevel_pr both local
+PROOF DirectQuotient Direct.Limits.QuotientData.agrees both local
+PROOF DirectStabilize Direct.Limits.Stage.fullStep both local
+PROOF DirectCodes LanguageBase.Generation.ListDD.DD.eq_1 both local
+PROOF DirectRateCode DirectTests.Finite.Rates.single_comp companion audit
+PROOF DirectTruthCode DirectTests.Finite.Frame.order both local
+PROOF DirectTests DirectTests.Quotients.testsAt_finite both local
+PROOF DirectCodes LanguageBase.Generation.ListDD.DD.eq_2 both local
+PROOF DirectCodes LanguageBase.Target.final_data both local
+PROOF DirectRateProof DirectTests.Finite.Rates.power.eq_1 companion local
+PROOF DirectRecursor DirectTests.Finite.atSlot_pr both local
+PROOF DirectBounds Direct.Every.eq_1 both local
+PROOF DirectSplitting Direct.Limits.System.Cuts.fiberAt both audit
+PROOF DirectCodes LanguageBase.Target.parse_emit both local
+PROOF DirectEnumeration DirectTests.Finite.computed both local
+PROOF DirectTests DirectTests.Precision.positive_closed both local
+PROOF DirectRateProof DirectTests.Finite.Rates.count_eq companion audit
+PROOF DirectConfigure DirectTests.Finite.row_iff both audit
+PROOF DirectCodes LanguageBase.Generation.ListDD.pull_product both local
+PROOF DirectProject Direct.Limits.Stage.Projection.mul both local
+PROOF V6Decorate Direct.Graded.retag_grade both local
+PROOF V6Template Direct.Graded.Template.Reads.below both local
+PROOF DirectUniversal Direct.Limits.Space.align both audit
+PROOF V6Expand Direct.Graded.Frame.readings_iff both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.translate.eq_4 both local
+PROOF DirectZip Direct.Shape.forwardList both local
+PROOF DirectEndpoint DirectTests.jobCriterion both audit
+PROOF DirectShortcut Direct.Limits.System.treeCertificate both audit
+PROOF DirectFinite Direct.Pool.trees_ok both local
+PROOF DirectSupplyMachine DirectTests.Finite.gen_pr both local
+PROOF V6Universal Direct.Graded.Frame.allGrades both audit
+PROOF DirectFixed Direct.Limits.Stage.eventually both local
+PROOF DirectRateProof DirectTests.Finite.Rates.next_eq companion audit
+PROOF DirectFrame Direct.maps_self both local
+PROOF DirectAdmissible Direct.into_more both local
+PROOF DirectMaps Direct.Shape.constMap both local
+PROOF DirectPair Direct.Insert.pair both audit
+PROOF DirectFinite Direct.Pool.letters_ok both local
+PROOF DirectShort Direct.Limits.Letters.first both local
+PROOF DirectRanges Direct.Colour.splitAt both local
+PROOF DirectRead Direct.BelowNode.trans both local
+PROOF DirectRefinement DirectTests.Finite.tracks both local
+PROOF DirectRowCheck DirectTests.Finite.copy_iff both local
+PROOF DirectRecursor DirectTests.Finite.root_lt both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.right_end both local
+PROOF DirectTests DirectTests.Precision.interleave both audit
+PROOF DirectWordCode DirectTests.Finite.exec_pr both local
+PROOF DirectPowerLift Direct.Limits.facPower both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.trace_basis both local
+PROOF DirectTests DirectTests.Precision.marker both local
+PROOF DirectRateCode DirectTests.Finite.Rates.split_comp companion audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.unit both local
+PROOF V6Template Direct.Graded.Template.Reads.eq_1 both local
+PROOF DirectCodes LanguageBase.Target.finalList_pr both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.or both local
+PROOF DirectVisits Direct.Visits.max both local
+PROOF DirectMonochrome DirectTests.Finite.actual.eq_1 both local
+PROOF DirectClosure Direct.Limits.Stage.finalStep both local
+PROOF DirectClosure Direct.Limits.Stage.saturation both audit
+PROOF DirectAdjoin Direct.Limits.Task.adjoin both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.rewind both local
+PROOF DirectMonochrome DirectTests.Finite.deeper both local
+PROOF DirectEncoding DirectTests.Finite.amount_tree both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Splits.mk.injEq both local
+PROOF DirectTests DirectTests.Quotients.extras_fin both local
+PROOF DirectKernelProof DirectTests.Finite.agrees_code both local
+PROOF DirectConfigure DirectTests.Finite.radius_eq both local
+PROOF DirectUnfold Direct.View.classes both audit
+PROOF DirectMatch Direct.Demand.kd both local
+PROOF DirectVisits Direct.Visits.positive both local
+PROOF DirectRoot Direct.Order.guardInsertion both audit
+PROOF DirectRateCode DirectTests.Finite.Rates.add_cons companion audit
+PROOF DirectDiagram Direct.Bag.ext both local
+PROOF TCS178 TCS178.rankMul both local
+PROOF DirectJobs Direct.Variant.position both audit
+PROOF TCS178 TCS178.OrdSem.refl both local
+PROOF DirectLevels Direct.Limits.Levels.unused both local
+PROOF DirectRows Direct.Pool.index_inj both local
+PROOF DirectProducts Direct.Limits.System.Cuts.large both local
+PROOF DirectDFA DirectTests.agrees_iff both local
+PROOF DirectWordCode DirectTests.Finite.product_pr both local
+PROOF DirectLeaves Direct.Limits.Task.hj both local
+PROOF DirectRefinement DirectTests.Finite.same_iff both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Code.instFiniteVal both local
+PROOF DirectFrame Direct.Limits.Stage.jointAdm both audit
+PROOF DirectRateResult DirectTests.Finite.Rates.transferStable companion audit
+PROOF DirectSupport DirectTests.Finite.AlphabetData.inj both local
+PROOF DirectUnit Direct.Limits.units both audit
+PROOF V6ProductInstance Direct.schedule.eq_2 both local
+PROOF DirectFixed Direct.Limits.Stage.legalHigher both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.seek both local
+PROOF DirectRowCheck DirectTests.Finite.Link.trees both local
+PROOF DirectRateProof DirectTests.Finite.Rates.cover.eq_1 companion local
+PROOF DirectRecursor DirectTests.Finite.color_eq both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.trace_boolean both local
+PROOF DirectStabilize Direct.Limits.Stage.obsMono both audit
+PROOF V6Template Direct.Graded.Template.node.sizeOf_spec both local
+PROOF DirectMonochrome DirectTests.Finite.fits_actual both local
+PROOF DirectRules Direct.Colour.Green.internal both local
+PROOF DirectRateResult DirectTests.Finite.Rates.action_eval companion audit
+PROOF V6Expand Direct.Graded.Frame.expansion_iff both local
+PROOF DirectFrame Direct.Limits.Stage.trueAdm both local
+PROOF DirectSupport DirectTests.Finite.AlphabetData.mul both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.cuts both local
+PROOF DirectTransitions DirectTests.Finite.idem_code both local
+PROOF DirectSupport DirectTests.Finite.AlphabetData.height both local
+PROOF DirectTreeCodes DirectTests.Finite.amount_pr both local
+PROOF DirectMaps Direct.Shape.composeTree both local
+PROOF DirectSlice Direct.Limits.fixLift both audit
+PROOF DirectRuleMachine DirectTests.Finite.start_pr both local
+PROOF DirectNumeric DirectTests.Finite.grades_pr both local
+PROOF DirectRows Direct.Tower.rows both local
+PROOF DirectRateCode DirectTests.Finite.Rates.layers_pr companion audit
+PROOF DirectEncoding DirectTests.Finite.Lists.full both local
+PROOF V6Template Direct.Graded.Good.eq_1 both local
+PROOF DirectDecrease Direct.Cost.factorWeights both audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Short.read_unit both local
+PROOF DirectVectorTest DirectTests.Finite.small_pr both local
+PROOF DirectCost Direct.Cost.node both local
+PROOF DirectTrial DirectTests.trialTotal both audit
+PROOF V6Annotation Direct.Limits.System.commonAnnotation both audit
+PROOF DirectCodes LanguageBase.Target.number_bin both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Family.clopen both local
+PROOF DirectSupply Direct.Limits.Stage.const both local
+PROOF DirectLanguages LanguageBase.Generation.Test.distinguish both local
+PROOF DirectTests DirectTests.Precision.cycle both local
+PROOF DirectReplace Direct.Limits.construct both local
+PROOF DirectSufficiency Direct.Limits.Levels.Output.images both local
+PROOF DirectAdmissible Direct.Limits.nested both local
+PROOF DirectRead Direct.Read.through both local
+PROOF DirectBounds Direct.Limits.legalShape both local
+PROOF DirectTests DirectTests.Precision.sound both audit
+PROOF DirectBagMachine DirectTests.Finite.up_pr both local
+PROOF DirectPresentation DirectTests.Presentation.reads both local
+PROOF DirectConclusion DirectTests.Finite.Shared.certified both local
+PROOF DirectUnfold Direct.View.unfoldTree both audit
+PROOF V6Single Direct.Limits.System.singleTest both audit
+PROOF V6Erase Direct.Limits.erase_kids both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.initial_holds both local
+PROOF DirectFinite Direct.Limits.Stage.periodic both local
+PROOF V6Template Direct.Graded.Template.entry_smaller both local
+PROOF DirectMapTest DirectTests.Finite.existsMap both local
+PROOF DirectQuotient Direct.Limits.System.images both local
+PROOF DirectConclusion DirectTests.Finite.concreteMoves both audit
+PROOF DirectTests DirectTests.Precision.lat_sound both local
+PROOF DirectLanguages LanguageBase.Generation.ProWords.trace_product both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.Family.none both local
+PROOF DirectCodes AtlasA.dotDepth.eq_2 both local
+PROOF DirectEffective DirectTests.Finite.fail_iff both audit
+PROOF DirectMatch Direct.View.erase.eq_1 both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.of_eq both local
+PROOF TCS178 TCS178.Sem.assoc both local
+PROOF DirectGenerated Direct.Limits.Task.generated both audit
+PROOF DirectRateResult DirectTests.Finite.Rates.Encodes.mul companion local
+PROOF DirectSupply Direct.Limits.Stage.raiseAll both local
+PROOF DirectConclusion DirectTests.Finite.Shared.images both local
+PROOF DirectRowMachine DirectTests.Finite.copyOld_pr both local
+PROOF DirectTests DirectTests.Quotients.extras_reg both local
+PROOF DirectTruth Direct.View.copy both local
+PROOF DirectTower Direct.Tower.visible_eq both audit
+PROOF DirectOneTree DirectTests.Finite.radius_pr both local
+PROOF DirectUniversal Direct.Limits.Space.size both local
+PROOF DirectSlice Direct.Limits.Slice.pool both audit
+PROOF DirectRead Direct.Read.product both audit
+PROOF DirectBounds Direct.Shape.slots.eq_1 both local
+PROOF DirectCost Direct.Cost.peak.eq_1 both local
+PROOF DirectGenerator Direct.Limits.Task.stabilize both local
+PROOF V6Decorate Direct.Graded.retag_sized both audit
+PROOF TCS178 TCS178.projectCover both local
+PROOF DirectTests DirectTests.Precision.mark_mem both local
+PROOF DirectRateProof DirectTests.Finite.Rates.radius.eq_1 companion local
+PROOF DirectSchedule Direct.Limits.oldSize both audit
+PROOF DirectCertificate Direct.Tower.descending both audit
+PROOF TCS178 TCS178.finiteVectors both local
+PROOF DirectCodes LanguageBase.Target.member_data both local
+PROOF DirectCompiler LanguageBase.AtlasMachine.Program.finite both local
+PROOF DirectConclusion TCS500.Atlas.TCS6561 fixed audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.one_of_short both local
+PROOF DirectFrame Direct.Limits.fixLetter both local
+PROOF DirectRecover Direct.mem_part both local
+PROOF DirectSupplyProof DirectTests.Finite.supply_succ both local
+PROOF DirectDiagram Direct.Letter.mk.inj both local
+PROOF DirectDescribe Direct.Limits.Levels.decoded both local
+PROOF DirectSteps Direct.Order.constant both local
+PROOF DirectBagCodes DirectTests.Finite.idem_iff both audit
+PROOF V6Template Direct.Graded.Template.Reads.grade both local
+PROOF DirectTruthCode DirectTests.Finite.Frame.mul both local
+PROOF TCS178 TCS178.Palette.complete both local
+PROOF DirectTests DirectTests.Quotients.Q.reads both local
+PROOF DirectTests DirectTests.Precision.stage.eq_1 both local
+PROOF DirectCodes LanguageBase.Generation.Effective.Semi.computable both local
+PROOF DirectMatch Direct.View.demandAF both local
+PROOF DirectStateTable DirectTests.Finite.rows_eq both audit
+PROOF V6Template Direct.Graded.Template.kid_smaller both local
+PROOF DirectLevels Direct.Limits.Levels.positive both local
+PROOF DirectRead Direct.Read.eq_def both local
+PROOF DirectProducts Direct.Limits.Levels.lowerQ both local
+PROOF DirectCount Direct.Limits.addGrade both local
+PROOF DirectRowCheck DirectTests.Finite.Link.dr both local
+PROOF DirectMatch Direct.View.pull both local
+PROOF DirectTails DirectTests.Finite.tails_pr both local
+PROOF DirectTests DirectTests.Precision.increasing both local
+PROOF DirectMaps Direct.Shape.composeList both local
+PROOF DirectRanges Direct.Colour.whole both local
+PROOF DirectCost Direct.Cost.atMost both local
+PROOF TCS178 TCS178.OrdSem.anti both local
+PROOF DirectRateProof DirectTests.Finite.Rates.iter_eq companion audit
+PROOF DirectRuleMachine DirectTests.Finite.bits_pr both local
+PROOF DirectLevels Direct.Limits.Level.section_eq both local
+PROOF TCS178 TCS178.strictIdeal both local
+PROOF TCS178 TCS178.G.eq_1 both local
+PROOF DirectLanguages LanguageBase.Generation.Effective.Program.eval_one both local
+PROOF DirectTests DirectTests.Precision.sameH both local
+PROOF DirectSearch Direct.Limits.Levels.existsCertificate both audit
+PROOF DirectCompiler LanguageBase.AtlasMachine.moved both local
+PROOF DirectRows Direct.Pool.index_lt both local
+PROOF DirectLanguages LanguageBase.Generation.Test.recognize both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.basis_inter both local
+PROOF V6SupplyTree Direct.Read.slot both local
+PROOF DirectStabilize Direct.Limits.Stage.firstOccurrence both audit
+PROOF DirectCertificate Direct.Tower.certificate both audit
+PROOF DirectBounds Direct.Limits.lift_product both audit
+PROOF DirectConclusion DirectTests.Finite.fullRows both audit
+PROOF DirectChartProof DirectTests.Finite.chart_iff both audit
+PROOF DirectTests DirectTests.Precision.mark both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.leftQ_mark both local
+PROOF DirectMatch Direct.View.decorate both local
+PROOF DirectSearch Direct.Limits.Levels.wide both local
+PROOF DirectConclusion DirectTests.Finite.smallMoves both audit
+PROOF DirectObserve Direct.Limits.restrictedIdem both local
+PROOF DirectJobs Direct.Variant.labels.eq_def both local
+PROOF DirectRecover Direct.mem_above both local
+PROOF DirectCodes LanguageBase.Target.field_pr both local
+PROOF DirectCandidate Direct.readList.eq_1 both local
+PROOF DirectJobs Direct.sizedPair both local
+PROOF TCS178 TCS178.powerCover both local
+PROOF DirectSelection Direct.Selection.thin both local
+PROOF DirectNumbers DirectTests.Finite.mulCode_pr both local
+PROOF DirectSplitting Direct.Limits.System.Cuts.word_proj both local
+PROOF V6Test Direct.Graded.Frame.fixedRoot both audit
+PROOF DirectOneTree DirectTests.Finite.one_iff both audit
+PROOF DirectFrame Direct.Limits.widen both local
+PROOF DirectTower Direct.Tower.addAt both audit
+PROOF DirectQuotient Direct.Limits.QuotientData.complete both local
+PROOF DirectRowCheck DirectTests.Finite.validOld.eq_1 both local
+PROOF DirectNumbers DirectTests.Finite.mulCode_iff both local
+PROOF DirectEnumeration DirectTests.Finite.Lists.clean both local
+PROOF DirectAF Direct.minimal both audit
+PROOF DirectRateProof DirectTests.Finite.Rates.slots_eq companion audit
+PROOF DirectSupplyProof DirectTests.Finite.height_eq both local
+PROOF DirectRuleMachine DirectTests.Finite.mulMask_pr both local
+PROOF DirectKernelProof DirectTests.Finite.testsCode_iff both local
+PROOF DirectPool Direct.Limits.Stage.row both audit
+PROOF DirectUnfold Direct.View.sorted both local
+PROOF DirectRoot Direct.Order.compat both local
+PROOF DirectRateResult DirectTests.Finite.Rates.action_pr companion audit
+PROOF DirectSplitting Direct.Limits.System.Cuts.fiber both local
+PROOF DirectMatch Direct.View.refl both local
+PROOF DirectTests DirectTests.Precision.closed_pos both local
+PROOF DirectCount Direct.Limits.AgreeAbove.letters both local
+PROOF DirectRateResult DirectTests.Finite.Rates.split_correct companion audit
+PROOF DirectLanguages LanguageBase.Generation.ProWords.Splits.mk.inj both local
+PROOF TCS178 TCS178.reset both audit
+PROOF DirectInsert Direct.Insert.weightAt both local
+PROOF V6Reading Direct.Limits.Levels.supplyTree_project both audit
+PROOF DirectCount Direct.Limits.Exact.grow both audit
+PROOF DirectRefinement DirectTests.Finite.respect both local
+PROOF DirectConfigure DirectTests.Finite.frameSetup both local
+PROOF DirectCodes LanguageBase.Target.bin_pr both local
+PROOF DirectZip Direct.Shape.collect both local
+PROOF DirectSupplyProof DirectTests.Finite.offers_iff both local
+PROOF DirectDescribe Direct.Limits.Levels.listing both local
+PROOF DirectJobs Direct.Variant.family both audit
+PROOF DirectConcrete DirectTests.Finite.nested both audit
+PROOF DirectUniversal Direct.Limits.Space.bound both local
+PROOF DirectCompiler LanguageBase.InputBits.toNat.eq_2 both local
+PROOF DirectRules Direct.Colour.Green.Segment.ideal both local
+PROOF DirectTests DirectTests.Precision.insertion both local
+PROOF DirectNumeric DirectTests.Finite.alphabet_pr both local
+PROOF DirectLanguages LanguageBase.Generation.initial.eq_1 both local
+PROOF V6ProductInstance Direct.Products.Tower.threshold.eq_2 both local
+PROOF V6Witness Direct.witnessProduct both audit
+PROOF DirectPowerLift Direct.Limits.raiseIdem both audit
+PROOF DirectMatch Direct.View.Valid.eq_def both local
+PROOF DirectUniversal Direct.Limits.Space.unbounded both audit
+PROOF DirectRateProof DirectTests.Finite.Rates.theta_eq companion audit
+PROOF DirectTests DirectTests.Quotients.repr_eq both local
+PROOF DirectRefinement DirectTests.Finite.refinement both audit
+PROOF DirectThreshold Direct.Limits.System.single.eq_1 both local
+PROOF DirectLanguages LanguageBase.Generation.Theory.refl both local
+PROOF DirectLanguages LanguageBase.Generation.Ordinary.atom_basis both local
+PROOF V6Universal Direct.Graded.Frame.next both local
+PROOF DirectRateProof DirectTests.Finite.Rates.radius_eq companion audit
+PROOF DirectCodes LanguageBase.Generation.ListDD.pull_basis both local
+PROOF DirectQuotient Direct.Limits.System.reversal both local
+PROOF DirectVectorTest DirectTests.Finite.nums_exist both local
+PROOF DirectCodes LanguageBase.Generation.ListDD.word_append both local
+PROOF V6Template Direct.Graded.Template.Below.trans both local
+PROOF DirectSupplyMachine DirectTests.Finite.supply_pr both local
+PROOF DirectPresentation DirectTests.Presentation.depth both local
+PROOF DirectRepresentatives DirectTests.Finite.reps_pr both local
+PROOF DirectLevels Direct.Limits.Levels.growing both local
+PROOF V6Base Direct.Graded.Frame.atRoot both local
+PROOF DirectQuotient Direct.Limits.System.comm both local
+PROOF V6Guard Direct.Limits.Levels.treeRealization both audit
+PROOF DirectRoot Direct.Order.lower both local
+PROOF DirectTests DirectTests.Precision.split_letter both local
+PROOF DirectCriterion Direct.Limits.System.pure_iff both audit
+PROOF DirectProject Direct.Limits.Stage.projectModel both audit
+PROOF DirectFixed Direct.Limits.Stage.advance both local
+PROOF TCS178 TCS178.finiteIdem both local
+PROOF V6Template Direct.Graded.Frame.Models.down both local
+PROOF DirectLanguages LanguageBase.Generation.WordModel.mem_mark both local
+Direct.Graded.Frame.universal {M X Y : Type} (F : Direct.Graded.Frame X M) (G : Direct.Graded.Frame Y M) {h i : ℕ}
+  (hi : i ∈ Direct.low h) (x : X) (y : Y) : F.Covers G h i x y ↔ G.Models y (F.univ h i x)
+'Direct.Graded.Frame.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Frame.singleRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.commonAnnotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.allTemplates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.SplitSystem.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.simultaneousTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct.Limits.System.jointRoot {M W : Type} [TCS178.Sem M] {B : Direct.Limits} (S : Direct.Limits.System M W)
+  (b : B.Exact M) (pos : 1 ≤ B.h) (depth : ∀ (k : ℕ), 1 ≤ k → B.h ≤ (S.seq k).ord.depth) (ref : S.Nested B.h)
+  {p : Direct.Params} (c : (S.levels b).assemble.Certificate p) (k : ℕ) (hk : 1 ≤ k) (x : (S.seq (p B.h)).U) :
+  ∃ y, S.Common B.h (p B.h) k x y
+'Direct.Limits.System.jointRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+Direct.Colour.simon_linear (C : Type) [Monoid C] [Finite C] : Direct.Colour.ForestBound C (3 * Nat.card C)
+'Direct.Colour.simon_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTests.Finite.Rates.revised : DirectTests.Finite.Rates.Verified
+'DirectTests.Finite.Rates.revised' depends on axioms: [propext, Classical.choice, Quot.sound]
+DirectTests.Finite.ordered_reports : ∃ f, Computable f ∧ ∀ (x : DirectTests.Input), DirectTests.Checked x (f x)
+DirectTests.trialTotal (P : DirectTests.Plans) (x : DirectTests.Input) : ∃ r l, DirectTests.Trial P x l r
+DirectTests.trialSound {P : DirectTests.Plans} {x : DirectTests.Input} {l : List ℕ} {r : DirectTests.Report}
+  (t : DirectTests.Trial P x l r) : DirectTests.Checked x r
+DirectTests.Finite.uniform_test : DirectTests.FiniteTest DirectTests.Finite.plan
+DirectTests.Finite.first_batch : ∃ f, Computable f ∧ ∀ (x : DirectTests.Input), DirectTests.Finite.First x (f x)
+DirectTests.Finite.uniform_machine : AtlasA.Recursive DirectTests.Finite.fullLanguage
+TCS500.Atlas.TCS6561 : AtlasA.TCS6561
+'TCS500.Atlas.TCS6561ByChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.uniformByChain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.chainSufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TCS500.Atlas.TCS6561' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.uniform_machine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Linear height, 21 direct proof edges: [TCS500.Atlas.TCS6561,
+ DirectTests.Finite.ordered_member,
+ DirectTests.Finite.ordered_reports,
+ DirectTests.Finite.sharedTable,
+ DirectTests.Finite.ordered_transfer,
+ DirectTests.Finite.first_batch,
+ DirectTests.Finite.batch_exists,
+ DirectTests.Finite.successful_tail,
+ DirectTests.trialTotal,
+ Direct.Limits.System.certificate,
+ Direct.Limits.System.oneGrade,
+ Direct.Limits.System.singleGrade,
+ Direct.Limits.Task.adjoin,
+ Direct.Limits.System.uniformAdjoin,
+ Direct.Limits.Task.extend,
+ Direct.Limits.Task.step,
+ Direct.Limits.Task.uniformCoverage,
+ Direct.Limits.Task.combine,
+ Direct.Limits.Task.combineProducts,
+ Direct.Products.Tower.onGenerated,
+ Direct.Products.Tower.uniformCoverage,
+ Direct.Colour.simon_linear]
+Linear height, 22 direct proof edges: [DirectTests.Finite.uniform_machine,
+ DirectTests.Finite.full_computable,
+ DirectTests.Finite.ordered_member,
+ DirectTests.Finite.ordered_reports,
+ DirectTests.Finite.sharedTable,
+ DirectTests.Finite.ordered_transfer,
+ DirectTests.Finite.first_batch,
+ DirectTests.Finite.batch_exists,
+ DirectTests.Finite.successful_tail,
+ DirectTests.trialTotal,
+ Direct.Limits.System.certificate,
+ Direct.Limits.System.oneGrade,
+ Direct.Limits.System.singleGrade,
+ Direct.Limits.Task.adjoin,
+ Direct.Limits.System.uniformAdjoin,
+ Direct.Limits.Task.extend,
+ Direct.Limits.Task.step,
+ Direct.Limits.Task.uniformCoverage,
+ Direct.Limits.Task.combine,
+ Direct.Limits.Task.combineProducts,
+ Direct.Products.Tower.onGenerated,
+ Direct.Products.Tower.uniformCoverage,
+ Direct.Colour.simon_linear]
+VERIFIED 177 modules plus Route.lean in 1775.0s
+
+3537ec959d17d1bbb33e50a8e08b446dbd4efffd84395466f269a422ccbd04f6 StableAF.lean
+StableAF exit=0 'Direct.Graded.Stability.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Stability.eq_AF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Stability.stabilize' depends on axioms: [propext, Classical.choice, Quot.sound]
+fa28dd9ee7e800b323f9ee3ba240b2031c4f1b826523322cefe380fdab0a8abc TreeLayer.lean
+TreeLayer exit=0 'Direct.Graded.Stability.layer_sound' depends on axioms: [propext, Quot.sound]
+f2af2c8b77669a8962a59c18cbc4b0615576e9fe55151e4c615b3d8ee4cf4c6f TreeJoin.lean
+TreeJoin exit=0 'Direct.Graded.Stability.joinRoot' depends on axioms: [propext, Classical.choice, Quot.sound]
+4b4d179cade50b0e395143fff626d2a504de1421480de8a0b5f632f0cce33746 TreeStability.lean
+TreeStability exit=0 'Direct.Graded.Stability.matchAF' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Graded.Stability.abstractTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.System.byStability' depends on axioms: [propext, Classical.choice, Quot.sound]
+8602167e751363febf6076012666a63e0abb1144326f8e122f745efe4775fb52 ParityStage.lean
+ParityStage exit=0 'Direct.Limits.ParityStage.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.ParityStage.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Direct.Limits.ParityStage.noRepair' depends on axioms: [propext, Classical.choice, Quot.sound]
+cc3ca249ed3932f548ba319f074b612e6a3b578cda35555049c7f5a4ee98acb2 ParityDFA.lean
+ParityDFA exit=0 'DirectTests.Finite.ParityDFA.colors' depends on axioms: [propext]
+'DirectTests.Finite.ParityDFA.col_mul' depends on axioms: [propext, Quot.sound]
+'DirectTests.Finite.ParityDFA.refine' depends on axioms: [propext, Classical.choice, Quot.sound]
+ff64b91c116b6cfa8316291f2dae04ea04943f017f8d9edbd66c7e2e52be7c5f ParityPowers.lean
+ParityPowers exit=0 'DirectTests.Finite.ParityPowers.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+02adf522465cb60bc71727bc540831deec336841dc876e20c69f629157c09088 ParityExample.lean
+ParityExample exit=0 'DirectTests.Finite.ParityDFA.parityGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DirectTests.Finite.ParityDFA.strictAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+3eed3647ea3e93b4f5dd1214efd951b2d63f193adec2f5c1a23c1364d075971c SupplementAudit.lean
+SupplementAudit exit=0 Verified 35 supplementary results and both proof paths.
+SupplementAudit kernel replay exit=0 replaying SupplementAudit with --fresh
+VERIFIED 9 supplementary modules.

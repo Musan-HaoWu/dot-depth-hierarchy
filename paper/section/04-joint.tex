@@ -1,0 +1,738 @@
+% !TeX root = ../paper.tex
+\section{Multiplication and joint realization of templates}\label{sec:diagrams}
+
+We now need to build witnesses by multiplying words. The positions
+in a tree tell us which colors to multiply. We also keep track of
+which higher-grade requests can be met by a single derivation at
+a point. The output is a finite test for covering all requests at
+a given grade, even when their observation bound is allowed to grow
+(Lemma~\ref{lem:one-tree}).
+
+\subsection{Two branches at one point}\label{sec:why-trees}
+
+Return to the quotients \(U_k\) and take \(h=2\). Suppose a path of
+grade two must continue
+from \(y\) to \(w\), so \(y\pr{2}w\). To insert \(y\) as a middle factor,
+we need a point \(v\) that meets the requirements already imposed on
+the old factor and satisfies \(y\pr{1}v\). Lemma~\ref{lem:insert} then gives
+\(v^\omega\pr{2}v^\omega yv^\omega\).
+Solving the two comparisons separately might give two different points
+with the prescribed \(\alpha\)-image of \(y\). Both comparisons must
+start at the \emph{same point}.
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,
+ point/.style={circle,draw=teal,minimum size=19pt,inner sep=2pt},
+ note/.style={font=\small\sffamily,text=ink}]
+ \node[point] (y) at (0,0) {\(y\)};
+ \node[point] (v) at (-2.7,-1.05) {\(v\)};
+ \node[point] (w) at (2.7,-1.05) {\(w\)};
+ \draw[->,teal,thick] (y)--node[above,sloped,note]{grade 1} (v);
+ \draw[->,teal,thick] (y)--node[above,sloped,note]{grade 2} (w);
+ \node[note,left=5pt of v] {old requirements};
+ \node[note,right=5pt of w] {continuation};
+\end{tikzpicture}
+\end{center}
+We call the branch to \(v\) a \emph{guard}. Repeated insertions give a rooted tree.
+A realization assigns each node one point of \(U_k\) with the prescribed image in \(M\).
+
+Place's \(\Sigma\)-trees for \(\Sigma_3\)-separation already require
+a common word for the comparisons leaving a node~\cite[Section~IV.B]{placetrees}.
+A tuple fixes the comparison at each depth in that construction.
+Here each edge has its own grade, so the two edges above can have different
+grades. We compress repetitions within an equivalence class into slots and
+use the resulting trees to compare different precisions.
+
+\subsection{What multiplication needs to remember}\label{sec:slots}
+Returning to Example~\ref{ex:parity} with \(h=2\), fix a precision \(k\), set
+\(m=|U_k|!\), and define
+\[
+        v=\beta_k(a^m),\qquad y=\beta_k(a^{m+1}).
+\]
+Since \(\beta_k\) refines the three-element parity monoid, \(m\) is even.
+Thus \(\alpha v=e\), \(\alpha y=o\), and \(v\equiv_2 y\) by
+Corollary~\ref{cor:powers}. In the tree above we can take \(w=v\).
+Indeed,
+\[
+    y\pr{1}v,\qquad v^\omega=v,\qquad v\pr{2}vyv=y .
+\]
+The two slots \(e\mid o\) at one grade-two node can thus be read as
+any alternating chain. At grade one the slot for \(y\) can also request
+a grade-two successor of color \(e\). Write \(D_e\) for the corresponding
+one-slot grade-two template. We add an \emph{observation bound} \(n\)
+to the request list and call the data at the slot a \emph{letter},
+\[
+  \ell_n=\bigl(\underbrace{o}_{\text{image}},
+         (\underbrace{n}_{\text{bound}},\,
+           \underbrace{[D_e]}_{\text{requests}})\bigr).
+\]
+Although the comparison \(y\pr{2}v\) already satisfies this request at \(y\),
+we shall see below why the observation bound \(n\) still matters once we ask for
+a \emph{joint label} covering the requests.
+
+\Needspace{10\baselineskip}
+We now return to arbitrary \(h\ge1\).
+
+\begin{definition}[Bounded templates]\label{def:diagram}
+A \emph{diagram} is a template of Definition~\ref{def:template} with
+a numerical annotation \(n_j\) on each higher-grade list, including
+empty lists. At an outer slot of grade \(i\) the tag for reading is
+the vector \((n_j)_{j>i}\). The entries in a list are called requests.
+
+For every observation bound \(n\ge0\), define letter alphabets
+\(\Letters_i(n)\) and diagram sets \(\Diags_i(n)\) by descending induction from
+\(i=h\) down to \(i=1\). A letter in \(\Letters_i(n)\) is a tuple
+\[
+ \ell=(s,(n_j,L_j)_{j>i}), \qquad s\in M,\qquad
+ 0\le n_j\le n,\quad L_j\in\Diags_j(n_j)^{\le|\Diags_j(n_j)|},
+\]
+where \(j\) ranges over \(i+1,\ldots,h\) and each request list \(L_j\) may be
+empty and may contain repetitions. In particular, \(\Letters_h(n)=M\). A diagram
+in \(\Diags_i(n)\) has outer letters in \(\Letters_i(n)\) and at most
+\begin{equation}\label{eq:slots}
+                   \slots_i(n)=(n+1)|\Letters_i(n)|
+\end{equation}
+outer slots. Nested diagrams keep their own bounds \(n_j\).
+\end{definition}
+
+Each node uses at least one slot. Thus \(\Letters_i(n)\) and \(\Diags_i(n)\)
+are finite and effectively enumerable. Both grow monotonically with \(n\)
+because the outer bound is not recorded in a diagram. Increasing it leaves
+each \(n_j\) and its list length bound unchanged. A list \(L_j\) can name
+any subset of \(\Diags_j(n_j)\) without repetition. The slot bound allows
+all letters of \(\Letters_i(n)\) to appear at each of \(n+1\) nodes.
+
+Erasing all \(M\)-labels (including nested ones) while retaining every tree
+structure, list position, order, and numerical annotation yields the
+\emph{shape} of a diagram. Two diagrams of the same shape multiply pointwise on
+their \(M\)-labels. For sets \(F,G\) of diagrams, their product \(FG\) consists
+of all products of same-shape pairs with one factor from \(F\) and one from
+\(G\). Because a triple product in either parenthesization requires a single
+common shape, this multiplication is associative and distributes over unions on
+both sides.
+
+Multiplication aligns positions. A reading can reuse them. For instance, the chain \(eoeoe\) in
+the parity example maps into the two-slot node \(e\mid o\) by identifying
+all occurrences of each color. We formalize this distinction as follows.
+
+\begin{definition}[Structural preorder]\label{def:structure}
+To define this comparison, allow arbitrary finite outer trees and lists while
+keeping grades strictly increasing under nesting. Proceed from higher grades
+downwards.
+\begin{enumerate}[(i)]
+\item A letter lies below another if their \(M\)-labels and all numerical bounds
+agree and every entry of each request list \(L_j\) lies below some entry of the
+corresponding target list.
+\item We write \(D\mapsinto E\) if there exists an order-preserving map from the
+outer slots of \(D\) to those of \(E\) sending each letter to one above it.
+\end{enumerate}
+Such a map need not be injective and need not preserve sibling order or list
+order, though slots at the same node must map to the same node. Identity and
+composition make \(\mapsinto\) a preorder. Let \(\cut_d D\) denote the diagram
+obtained from \(D\) by replacing every numerical annotation \(t\) at every depth
+with \(\min(t,d)\). This operation preserves structural comparisons as well as
+all positions. The result \(\cut_d D\) may exceed the slot bound of
+\(\Diags_i(d)\).
+\end{definition}
+
+The comparison \(D\mapsinto E\) transports readings from \(D\) to \(E\).
+Compose the choices of outer slots with its order-preserving map.
+Whenever a reading enters a request, continue with the corresponding
+comparison of entries. This preserves every color and every tag.
+There is no requirement that different entries of a list have different
+images under a comparison.
+
+\Needspace{6\baselineskip}
+\subparagraph*{Multiplying and truncating a diagram.}
+Take \(h=2\) and the monoid of Example~\ref{ex:parity}. Write
+\(\langle s;n;w\rangle\) for the one-slot grade-one diagram with image \(s\),
+bound \(n\), and a single request---the grade-two chain whose successive images
+spell \(w\), one slot per node. For example, the product of
+\[
+ E_1=\langle o;0;eoo\rangle,\qquad E_2=\langle o;0;oeo\rangle
+\]
+is \(E_1E_2=\langle e;0;ooe\rangle\). The outer images multiply to \(o^2=e\),
+and inside the request we multiply column by column,
+\[
+ \begin{array}{c@{\qquad}ccc}
+        E_1 & e&o&o\\
+        E_2 & o&e&o\\ \cline{2-4}
+        E_1 E_2 & o&o&e.
+ \end{array}
+\]
+
+Now consider \(D=\langle e;1;oooe\rangle\). Truncating at zero lowers the
+parameter to \(0\) while keeping all four positions. Since \(\slots_2(0)=3\) and
+\(\slots_2(1)=6\), the diagram \(D\) belongs to \(\Diags_1(1)\), whereas
+\(\cut_0 D\) violates the nested slot bound at zero. Nevertheless,
+\(\cut_0 D\mapsinto E_1E_2\) by mapping the two middle positions to the same
+target slot. Pulling back the columns of \(E_1E_2\) along this map gives
+\[
+ \begin{array}{c@{\qquad}cccc}
+ \text{target position}&1&2&2&3\\ \hline
+ \text{copied from }E_1&e&o&o&o\\
+ \text{copied from }E_2&o&e&e&o\\ \hline
+ \text{product}&o&o&o&e.
+ \end{array}
+\]
+Restoring the parameter \(1\) in each factor yields
+\[
+ D=\underbrace{\langle o;1;eooo\rangle}_{D_1}\,
+   \underbrace{\langle o;1;oeeo\rangle}_{D_2},
+ \qquad \cut_0 D_1\mapsinto E_1,\quad \cut_0 D_2\mapsinto E_2 .
+\]
+The exact same pullback construction works at every nesting depth, giving the
+lemma below.
+
+\begin{lemma}[Pulling back a factorization]\label{lem:pull}
+If \(E_1\) and \(E_2\) have the same shape and \(\cut_d D\mapsinto E_1E_2\),
+then \(D=D_1D_2\) for two diagrams \(D_1,D_2\) having the shape of \(D\) such
+that \(\cut_d D_1\mapsinto E_1\) and \(\cut_d D_2\mapsinto E_2\).
+\end{lemma}
+\begin{proof}
+Fix a witnessing slot map and, recursively, choose a target entry and a
+witnessing slot map for each request position. Every \(M\)-label of \(D\) now
+corresponds to a product at a specified position of \(E_1E_2\). Copying the two
+factors from that position to its preimages in two copies of the shape of \(D\)
+produces \(D_1\) and \(D_2\) with \(D=D_1D_2\). The very same maps witness both
+structural comparisons, even when multiple positions collapse onto a single
+target slot.
+\end{proof}
+
+\subsection{Restricting and lifting a label}
+A \emph{label} \(F\) collects diagrams that can be witnessed together. Whenever
+\(E\in F\), every diagram of the allowed size mapping structurally into \(E\)
+should also be available. Hence we work with downsets for \(\mapsinto\).
+
+There are two natural ways to change the observation bound of a downset. To
+lower it from \(n\) to \(d\le n\), we simply restrict to the diagrams that fit,
+setting \(F|_d=F\cap\Diags_i(d)\). To raise it by one, we collect all new
+diagrams whose truncations fall below an existing witness. For \(n\ge1\)
+and a downset \(F\subseteq\Diags_i(n-1)\), define
+\[
+ \Lift_n F=\{D\in\Diags_i(n):\exists E\in F,\ \cut_{n-1}D\mapsinto E\}.
+\]
+This is again a downset, and because truncation fixes diagrams of bound
+\(n-1\), we have \((\Lift_n F)|_{n-1}=F\). Both restriction and lifting preserve
+inclusion. A downset \(F\subseteq\Diags_i(n)\) is called \emph{admissible} if
+\begin{equation}\label{eq:admissible}
+           \Lift_d(F|_{d-1})\subseteq F|_d
+                    \qquad(1\le d\le n).
+\end{equation}
+Set \(\Values_i(n)=\mathcal P(\Diags_i(n))\), and let \(C_i^n(s)\) denote the
+set of all diagrams in \(\Diags_i(n)\) whose \(M\)-labels at every depth equal
+\(s\in M\).
+
+\begin{proposition}\label{prop:values}
+The power set \(\Values_i(n)\) forms a finite ordered monoid under setwise
+diagram multiplication and inclusion, with unit \(C_i^n(1_M)\) and
+\(C_i^n(s)C_i^n(t)=C_i^n(st)\). Restriction preserves products, and
+admissibility is preserved by restriction, lifting, and products. Moreover, for
+any \(d\ge1\) and downsets \(F,G\subseteq\Diags_i(d-1)\),
+\begin{equation}\label{eq:liftproduct}
+           \Lift_d(FG)\subseteq(\Lift_d F)(\Lift_d G).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Restriction preserves all admissibility inequalities up to the smaller bound,
+and lifting retains those while satisfying the new inequality with equality.
+Both operations commute with unions. Lemma~\ref{lem:pull} directly
+implies~\eqref{eq:liftproduct} and, upon choosing the truncation bound large
+enough to leave the source unchanged, also shows that the product of two
+downsets is again a downset. Because membership at a smaller bound depends only
+on shape, we have \((FG)|_d=(F|_d)(G|_d)\). Therefore, for admissible factors
+\(F\) and \(G\),
+\[
+ \Lift_d((FG)|_{d-1})\subseteq
+       \Lift_d(F|_{d-1})\,\Lift_d(G|_{d-1})\subseteq(FG)|_d .
+\]
+Any diagram whose truncation lies below a constant diagram must carry that same
+constant label at every depth, so every \(C_i^n(s)\) is admissible. Finally,
+each shape admits a unique decoration by any given constant element, which
+gives the unit and multiplication laws. Monotonicity is immediate from the
+definition.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{example}[Why the lift inclusion is one-sided]\label{ex:strict}
+In Example~\ref{ex:parity}, we have \(\slots_h(0)=3\) and \(\slots_h(1)=6\).
+Writing strings for chains with one slot per node, let
+\(F=\downarrow(eoe)\subseteq\Diags_h(0)\). By reusing a slot, both \(eoeee\)
+and \(eeeoe\) lie in \(\Lift_1 F\), and their product is \(eoeoe\). However,
+in every diagram of \(F\) all labels at a single node agree (since they must
+map into one slot of \(eoe\)), and the same property passes to \(F^2\). A
+structural map from \(eoeoe\) into an element of \(F^2\) would therefore have
+to step to a proper descendant at every transition, requiring five nodes,
+whereas every diagram in \(F^2\) has at most three slots. Thus
+\(eoeoe\notin\Lift_1(F^2)\).
+\end{example}
+
+\subsection{The joint relation}
+
+
+We must distinguish two meanings of realization. In \(x\Vdash_i D\)
+the point at each slot has to support the listed branches, and all
+annotations are ignored. The following stronger relation also constrains
+how the requests can be met by products.
+For a point \(x\in U_k\), we write \(x\models_i D\) if the diagram \(D\) (of
+arbitrary finite size) can be realized \emph{above} \(x\) at grade \(i\), as
+made precise by the slot conditions in the next subsection. Setting
+\(\Diags_i=\bigcup_{n\ge0}\Diags_i(n)\), we define the \emph{theory} of \(x\)
+at grade \(i\) and its bounded \emph{truth sets} by
+\[
+ \Theory_i(x)=\{D\in\Diags_i:x\models_i D\},\qquad
+ \ThAt{i}{x}{n}=\Theory_i(x)\cap\Diags_i(n).
+\]
+The algorithm uses only the finite truth sets \(\ThAt{i}{x}{n}\).
+Varying \(n\) changes which diagrams we test. Projecting \(x\) changes
+the quotient in which we seek witnesses.
+
+We define joint labels, supply, and truth sets by descending induction
+on \(i=h,h-1,\ldots,1\). For example, when \(h=2\), grade-two letters
+are elements of \(M\). Once we have proved Proposition~\ref{prop:truth}
+at \(i=2\), we can form joint labels with only the grade-two parameter
+active. These labels let us test the lists of grade-one letters such as
+\(\ell_n\). After defining grade-one supply and truth, we can use both
+coordinates.
+
+In general, before defining truth at grade \(i\), we use
+Definition~\ref{def:joint} and Proposition~\ref{prop:joint} only for
+vectors with \(n_1=\cdots=n_i=0\). Only a full expansion queries a truth
+set, and expansion at grade \(j\) requires \(n_j>0\). Hence \(j>i\), and
+the required truth sets and their properties are already available.
+
+\begin{definition}[Joint relation]\label{def:joint}
+For a parameter vector \(\nn\in\mathbb N^h\), define
+\[
+   \Joint_k(\nn)\ \subseteq\ U_k\times\prod_{j=1}^h \Values_j(n_j)
+\]
+by induction on \(\sum_j n_j\). Multiply pairs coordinatewise and compare
+label vectors by componentwise inclusion. Let \(\Joint_k(\nn)\) be the
+submonoid generated by the following elements.
+\begin{enumerate}[(i)]
+\item \textbf{Diagonal.} For every \(x\in U_k\), include
+\((x,(C_j^{n_j}(\alpha x))_j)\).
+\item \textbf{Lift.} Whenever \(n_j>0\) and
+\((x,\FF^0)\in\Joint_k(\nn-\mathbf e_j)\) (where \(\mathbf e_j\) is the
+\(j\)th unit vector), include the element obtained by replacing \(F_j^0\) with
+\(L=\Lift_{n_j}F_j^0\) and leaving all other coordinates unchanged.
+\item \textbf{Full expansion.} If, in addition, the entire premise
+\((x,\FF^0)\) of the lift is idempotent, we may instead replace \(F_j^0\) by
+\begin{equation}\label{eq:expansion}
+ G=\underbrace{L}_{\text{left context}}\,
+   \underbrace{Q}_{\text{middle factor}}\,
+   \underbrace{L}_{\text{right context}},
+ \qquad Q=\ThAt{j}{x}{n_j}.
+\end{equation}
+\end{enumerate}
+\end{definition}
+Just as an insertion \(e\pr{j}eye\) sandwiches \(y\) between two copies of the
+same idempotent, equation~\eqref{eq:expansion} sandwiches the entire truth set
+\(Q=\ThAt{j}{x}{n_j}\) between two copies of \(L\) (retaining common shapes in
+each product). The following algebraic lemma ensures that the resulting element
+remains idempotent and can thus feed further expansions.
+
+\Needspace{6\baselineskip}
+\begin{lemma}[Absorption]\label{lem:absorb}
+If \(L\subseteq L^2\), \(L\subseteq Q\), and \(Q^2\subseteq Q\), then
+\[
+   L\subseteq G=LQL\subseteq Q,\qquad LG=GL=G,\qquad G^2=G .
+\]
+\end{lemma}
+\begin{proof}
+We have \(L\subseteq L^3\subseteq LQL=G\subseteq Q^3\subseteq Q\). Moreover,
+\(G\subseteq LG=L^2QL\subseteq LQ^2L\subseteq G\), and symmetrically \(GL=G\).
+Consequently, \(G=LG\subseteq G^2\subseteq LQ^4L\subseteq G\).
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{proposition}[Joint labels]\label{prop:joint}
+Let \((x,\FF)\in\Joint_p(\nn)\).
+\begin{enumerate}[(i)]
+\item Every \(F_j\) is admissible, and \(F_j\subseteq \ThAt{j}{x}{n_j}\) for
+every grade \(j\) already treated in the descending induction. Every full
+expansion yields an idempotent element.
+\item For every \(1\le k\le p\), there exists \((\pi_k x,\Gvec)\in\Joint_k(\nn)\)
+with \(\FF\subseteq\Gvec\).
+\item If \(n_j=0\), then \(F_j=C_j^0(\alpha x)\). Moreover, we may reset any
+subset of coordinates to parameter zero while keeping the remaining coordinates
+unchanged. Conversely, any coordinates currently at parameter zero may be
+raised to arbitrary available bounds \(m_j\) by placing \(C_j^{m_j}(\alpha x)\)
+in those entries.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+We invoke Proposition~\ref{prop:truth} only at grades already treated, and
+induct on the generation of \((x,\FF)\) in Definition~\ref{def:joint}.
+
+For (i), admissibility follows throughout from Proposition~\ref{prop:values}.
+Diagonals and products preserve truth by the constant and product properties
+of truth sets. At a lift in coordinate \(j\),
+\[
+ L\subseteq\Lift_{n_j}(\ThAt{j}{x}{n_j-1})\subseteq\ThAt{j}{x}{n_j}=Q .
+\]
+At a full expansion, \(x^2=x\) implies \(Q^2\subseteq Q\), and
+\((F_j^0)^2=F_j^0\) implies \(L\subseteq L^2\) by~\eqref{eq:liftproduct}.
+Lemma~\ref{lem:absorb} then establishes both \(G\subseteq Q\) and
+idempotence.
+
+For (ii), diagonals project identically, and both products and lifts preserve
+inclusion. At an expansion, take an element \((\pi_k x,\Gvec^0)\) covering the
+projected premise and raise it to an idempotent power \(m>0\). Since
+\((\Gvec^0)^m\supseteq(\FF^0)^m=\FF^0\) and the word coordinate remains
+\(\pi_k x\), we may perform the expansion there. Because projection preserves
+truth sets, the new middle factor contains the original one, so the resulting
+label covers the original label.
+
+For (iii), no rule alters a zero coordinate except multiplication, which
+respects constant labels. Thus omitting all lifts and expansions at a chosen
+subset of coordinates (and filling them with constants) resets those
+coordinates to zero. Conversely, replacing a collection of zero coordinates by
+\(C_j^{m_j}(\alpha x)\) throughout a derivation extends them to bounds \(m_j\).
+Since constants are multiplicative functions of the word coordinate, both
+transformations preserve idempotence whenever required.
+\end{proof}
+
+\subparagraph*{Coordinate convention.}
+For a subset \(I\subseteq\{1,\ldots,h\}\), we write \(\FF_I=(F_i)_{i\in I}\)
+and \(\nn_I=(n_i)_{i\in I}\). In the notation \((x,\FF_I)\in\Joint_k(\nn_I)\),
+all omitted coordinates are understood to have parameter zero and to carry
+their corresponding constant labels. Any displayed coordinate with parameter
+zero, however, must still satisfy every request imposed on it.
+
+\subsection{Supply and truth sets}\label{sec:supply}
+
+For the letter \(\ell_n\) introduced above, we must first decide whether
+\(D_e\) is realizable above \(y\). If \(n\le k\), we must also place \(D_e\)
+in a joint label at \(y\). With several lists, a single witness must
+cover all eligible lists simultaneously.
+
+For a grade-\(i\) letter \(\ell=(s,(n_j,L_j)_{j>i})\), put
+\(J^+=\{i+1,\ldots,h\}\) and \(\nn=(n_j)_{j\in J^+}\). We say that
+\(x\in U_k\) \emph{supplies} \(\ell\), written \(\ell\in\LetAt_i(x)\), if
+\(\alpha x=s\) and
+\begin{equation}\label{eq:supply}
+\begin{aligned}
+ &\forall j\in J^+\quad L_j\subseteq\Theory_j(x),\\
+ &\exists\FF\ \bigl[(x,\FF)\in\Joint_k(\nn)\ \land\
+       \forall j\in J^+\ (n_j\le k\ \Rightarrow\ L_j\subseteq F_j)\bigr].
+\end{aligned}
+\end{equation}
+Inclusion of a list means membership of every entry. Since each entry
+of \(L_j\) lies in \(\Diags_j(n_j)\), the first line says
+\(L_j\subseteq\ThAt{j}{x}{n_j}\) for every \(j>i\).
+The second requires \emph{one} joint element covering all lists with
+\(n_j\le k\). Proposition~\ref{prop:joint}(iii) lets us fill the remaining
+coordinates with constants. At grade \(h\), supply reduces to \(\alpha x=s\).
+
+\subparagraph*{The same request at two bounds.}
+Keep \(v,y\in U_k\) from Section~\ref{sec:slots} and write \(D_s\) for the
+one-slot grade-two diagram labeled \(s\). Because \(y\pr{2}v\), we have
+\(D_e\in\ThAt{2}{y}{n}\) for every \(n\ge0\). At \(n=0\), however,
+Proposition~\ref{prop:joint}(iii) forces the only grade-two label at \(y\) to
+be \(C_2^0(o)\), which excludes \(D_e\). Hence \(\ell_0\notin\LetAt_1(y)\).
+
+At \(n=1\), start instead with the zero-parameter diagonal at \(v\), which is
+idempotent because \(v^2=v\), and perform a full expansion at grade two. The
+lift of \(C_2^0(e)\) contains \(D_e\), and \(v\pr{2}y\) gives
+\(D_o\in\ThAt{2}{v}{1}\). Thus the expanded grade-two label at \(v\)
+contains \(D_e D_o D_e=D_o\). Multiplying by the diagonal of \(\beta_k(a)\) at
+the same bounds moves the word coordinate to \(v\beta_k(a)=y\), and the
+grade-two label now contains
+\[
+   \underbrace{(D_e\,D_o\,D_e)}_{\text{expansion at }v}
+   \ \underbrace{D_o}_{\text{last letter}}=D_e .
+\]
+We thus obtain \((y,C_1^0(o),F_2)\in\Joint_k(0,1)\) with \(D_e\in F_2\). In
+summary,
+\[
+ y\models_2 D_e,\qquad \ell_0\notin\LetAt_1(y),\qquad
+ \ell_1\in\LetAt_1(y).
+\]
+Raising the bound preserves the comparison and makes
+a new joint label available.
+
+\subparagraph*{Realizing a diagram.}
+To \emph{realize} a grade-\(i\) tree (of arbitrary outer size) above an
+\emph{anchor} \(u\in U_k\), we assign to each slot \(v\) a point \(x_v\in U_k\)
+supplying the letter at \(v\) such that
+\[
+       u\pr{i}x_v,\qquad v\le w\ \Longrightarrow\ x_v\pr{i}x_w .
+\]
+In particular, slots sharing a node receive \(\equiv_i\)-equivalent points
+(though possibly with distinct joint witnesses). For \(D\in\Diags_i\), the
+relation \(u\models_i D\) holds precisely when such an assignment exists. By
+transitivity of \(\pr{i}\), \(u\pr{i}v\) implies
+\(\Theory_i(v)\subseteq\Theory_i(u)\).
+
+
+\begin{lemma}[Forgetting the joint witnesses]\label{lem:forget}
+If \(u\models_i D\), then \(u\Vdash_i D\). In particular \(u\)
+supports every reading of \(D\) after erasure of the tags.
+\end{lemma}
+\begin{proof}
+Keep the outer assignment. At a slot assigned \(x\), every listed
+grade-\(j\) request \(E\) satisfies \(x\models_j E\) by the first
+line of~\eqref{eq:supply}. Descending induction on \(i\) gives
+\(x\Vdash_j E\) for each such entry, with nothing to check at grade
+\(h\). This is exactly Definition~\ref{def:template}. Apply
+Lemma~\ref{lem:expand}.
+\end{proof}
+The converse fails even for the one-slot diagram with letter
+\(\ell_0\) above. The point \(y\) witnesses its ordinary realization.
+Every possible supplier would have color \(o\), and its zero coordinate
+would have to contain \(D_e\) in \(C_2^0(o)\), which is impossible.
+
+\begin{proposition}[Truth sets]\label{prop:truth}
+For all \(u,v\in U_k\), \(1\le i\le h\), and \(n\ge0\), we have the following properties.
+\begin{enumerate}[(i)]
+\item \(\ThAt{i}{u}{n}\) is admissible, and
+\((\ThAt{i}{u}{n})|_m=\ThAt{i}{u}{m}\) for all \(0\le m\le n\).
+\item For any \(p\ge k\) and \(x\in U_p\), projection preserves supply and
+realizations, so \(\LetAt_i(x)\subseteq\LetAt_i(\pi_k x)\) and
+\(\Theory_i(x)\subseteq\Theory_i(\pi_k x)\).
+\item \(C_i^n(\alpha u)\subseteq \ThAt{i}{u}{n}\), with equality whenever
+\(u=\beta_k w\) for a word \(w\) with \(|w|\le1\).
+\item At fixed precision,
+\begin{equation}\label{eq:qproduct}
+        (\ThAt{i}{u}{n})(\ThAt{i}{v}{n})\subseteq\ThAt{i}{uv}{n}.
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Because the outer bound plays no role in a realization, restriction holds
+immediately. For downward closure, copy witnessing points along a structural
+comparison. Corresponding slots share identical bounds, so the same coordinates
+undergo joint testing, and downward closure of higher truth sets and joint
+labels preserves both lines of~\eqref{eq:supply}.
+
+For admissibility, take \(1\le m\le n\), \(D\in\Diags_i(m)\), and
+\(\cut_{m-1}D\mapsinto E\in\ThAt{i}{u}{m-1}\). Copy the witnessing points
+of \(E\) along this map. At a slot of \(D\), let \(x\) be the point at its
+target slot. For \(j>i\) with \(n_j<m\), truncation fixes the list \(L_j\),
+so downward closure suffices. If \(n_j=m\), each \(D'\in L_j\) has a
+corresponding entry \(E'\) in the target list with
+\(\cut_{m-1}D'\mapsinto E'\). The first clause of~\eqref{eq:supply} and
+admissibility at grade \(j\) give
+\[
+ D'\in\Lift_m(\ThAt{j}{x}{m-1})\subseteq\ThAt{j}{x}{m}.
+\]
+For the second clause, start with a single joint witness at the target
+slot and lift the changed coordinates in turn. If \(m\le k\), its original
+coordinate \(F_j\) contains every such \(E'\), so
+\(D'\in\Lift_m F_j\) by definition. If \(m>k\), the new coordinate has no
+joint coverage requirement. All unchanged coordinates retain their labels.
+Thus the copied points realize \(D\) above \(u\).
+
+For (ii), projection preserves the first clause of~\eqref{eq:supply} by
+induction at higher grades. For the second, take a covering projection of
+the joint witness by Proposition~\ref{prop:joint}(ii). Lowering the precision
+from \(p\) to \(k\) can only shrink the set of coordinates requiring
+coverage. Comparisons project by Proposition~\ref{prop:order}.
+
+For (iii), assign the constant point \(u\) to every slot, using the diagonal
+element and the constant inclusions at higher grades. When \(u=\beta_k w\) with
+\(|w|\le1\), Proposition~\ref{prop:order} implies that \(u\) is the unique
+point above \(u\), so every slot must receive \(u\), and the individual truth
+conditions at higher grades force all nested labels to equal \(\alpha u\).
+
+Finally, for (iv), multiply realizations of same-shape diagrams slot by slot.
+At corresponding slots the parameter vectors agree, so their joint witnesses
+multiply inside the same joint relation. The first clause of~\eqref{eq:supply}
+follows from~\eqref{eq:qproduct} at higher grades (with grade \(h\) providing
+the vacuous base case of the descending induction), and
+Proposition~\ref{prop:order} preserves all slot comparisons above \(uv\).
+Passing to a common bound for any two factors likewise yields
+\(\Theory_i(u)\Theory_i(v)\subseteq\Theory_i(uv)\).
+\end{proof}
+
+\subparagraph*{Effectivity.}
+At each grade, enumerate the bounded diagrams and test structural
+comparisons by finite search. Compute \(\Joint_k(\nn)\) by finite closure
+using smaller parameter sums and higher-grade truth sets. Enumerating
+slot assignments then yields \(\ThAt{i}{x}{n}\) for any specified \(n\).
+This descending induction never enumerates the infinite theory \(\Theory_i(x)\).
+
+
+\subsection{One universal tree for all larger bounds}\label{sec:two-tests}
+
+The construction of Section~\ref{sec:universal} now has two uses. We
+first keep complete letters, so that comparison of the resulting trees
+tests supply. We then show how to annotate the ordinary universal tree
+when only colors will be read in the target.
+
+Fix \(x\in U_k\), a grade \(i\) and a bound \(n\). Apply
+Lemma~\ref{lem:unfold} with alphabet \(\Letters_i(n)\) and the supply
+sets \(\LetAt_i(y)\cap\Letters_i(n)\) for \(y\in U_k\). These sets
+are nonempty since a point supplies its own image with zero bounds and
+empty lists. Denote the result by \(\Univ_i^n(x)\). The class at a node
+contributes one slot for each distinct letter supplied in that class.
+The children, one for each strictly larger class, are ordered independently
+of \(n\). Set \(\treebound(k)=2^{|U_k|}\).
+
+\begin{corollary}[Fixed observation bound]\label{cor:unfold}
+Every finite grade-\(i\) outer tree over \(\Letters_i(n)\) realized above
+\(x\), regardless of size, maps to \(\Univ_i^n(x)\) preserving the slot preorder and
+matching each letter identically. Whenever \(n+1\ge \treebound(k)\), we have
+\[
+     \ThAt{i}{x}{n}=\{D\in\Diags_i(n):D\mapsinto \Univ_i^n(x)\}.
+\]
+\end{corollary}
+\begin{proof}
+The map is given by Lemma~\ref{lem:unfold}. The tree has at most
+\(\treebound(k)\) nodes with at most \(|\Letters_i(n)|\) slots each.
+For \(n+1\ge\treebound(k)\), the bound~\eqref{eq:slots} therefore puts
+the tree itself in \(\ThAt{i}{x}{n}\). Downward closure under
+\(\mapsinto\) gives the converse inclusion.
+\end{proof}
+
+To see why \(\treebound(p)>p+1\), choose \(a\in A\). Repeated concatenation
+with \(\{a\}\) in~\eqref{eq:tests} puts the singletons
+\(\{\eps\},\{a\},\ldots,\{a^p\}\) in \(\HH_{1,p}\). Hence \(\beta_p\)
+distinguishes these \(p+1\) words, giving
+\(\treebound(p)=2^{|U_p|}\ge 2^{p+1}>p+1\).
+
+Fix \(u\in U_p\) and put \(r=\treebound(p)\). In the construction of
+\(\Univ_i^n(u)\), only the lists depend on \(n\). The rule for children
+depends solely on the order of the classes. To compare two bounds we
+therefore need only compare the letters available in each class.
+
+\begin{lemma}[Truncating the universal tree]\label{lem:truth-lift}
+For every \(u\in U_p\), \(1\le i\le h\), and \(n>\treebound(p)\),
+\[
+ \cut_{n-1}\Univ_i^n(u)\mapsinto\Univ_i^{n-1}(u),
+ \qquad \ThAt{i}{u}{n}=\Lift_n(\ThAt{i}{u}{n-1}).
+\]
+\end{lemma}
+\begin{proof}
+We prove the first assertion by descending induction on \(i\), keeping
+each node in place. At grade \(h\) the available letters are just the
+images of points in the class, so we match equal letters.
+
+For a letter supplied by \(y\) at grade \(i<h\), keep its image and
+all coordinates with \(n_j<n\). At each remaining coordinate replace
+\[
+             (n,L_j)\quad\text{by}\quad
+             \bigl(n-1,\,[\Univ_j^{n-1}(y)]\bigr).
+\]
+One request suffices. For each \(D\in L_j\), supply at \(y\) gives
+\(D\in\ThAt{j}{y}{n}\). Corollary~\ref{cor:unfold} and induction at grade
+\(j>i\) give
+\[
+ \cut_{n-1}D\mapsinto \cut_{n-1}\Univ_j^n(y)\mapsinto \Univ_j^{n-1}(y).
+\]
+The new request is legal and true at \(y\) since \(n-1\ge r\).
+As \(r>p\), it requires no joint coverage in~\eqref{eq:supply}.
+By Proposition~\ref{prop:joint}(iii) we can reset the changed coordinates
+and refill them with constant labels, keeping the others. Thus \(y\)
+supplies the new letter. It occurs at the same node in the smaller
+tree and dominates the truncated letter, proving the comparison.
+
+For \(D\in\ThAt{i}{u}{n}\) the same argument gives
+\[
+ \cut_{n-1}D\mapsinto\cut_{n-1}\Univ_i^n(u)
+ \mapsinto \Univ_i^{n-1}(u)\in \ThAt{i}{u}{n-1}.
+\]
+The last tree witnesses membership in the lift even if \(\cut_{n-1}D\)
+itself exceeds the smaller slot bound. Admissibility gives the reverse
+inclusion by Proposition~\ref{prop:truth}(i).
+\end{proof}
+
+For \(u\in U_p\), abbreviate the universal tree at this threshold bound by
+\[
+              \Univ_i(u):=\Univ_i^{\treebound(p)}(u).
+\]
+For a point \(x\in U_m\) and a set \(J\) of grades, we say that \(x\)
+\emph{covers} \(u\) on \(J\), written \(u\sqsubseteq_J x\), if \(x\) realizes
+every demand of \(u\) at all grades in \(J\), that is,
+\[
+ u\sqsubseteq_J x
+ \quad\Longleftrightarrow\quad
+ \Theory_i(u)\subseteq\Theory_i(x)\quad(i\in J).
+\]
+This defines a preorder across arbitrary precisions. We write \(\sqsubseteq_i\)
+for \(\sqsubseteq_{\{i\}}\). At a common precision, \(u\pr{i}x\) implies
+\(x\sqsubseteq_i u\) since every realization above \(x\) also works above \(u\).
+
+\Needspace{6\baselineskip}
+\begin{lemma}[One tree for two tests]\label{lem:one-tree}
+Let \(u\in U_p\), \(1\le i\le h\), and \(r=\treebound(p)\). For every
+admissible label \(F\subseteq\Diags_i(n)\) with \(n\ge r\) and every point
+\(x\in U_m\), we have
+\begin{equation}\label{eq:cov}
+ \boxed{\begin{aligned}
+  \ThAt{i}{u}{n}\subseteq F
+    &\quad\Longleftrightarrow\quad \Univ_i(u)\in F,\\
+  u\sqsubseteq_i x
+    &\quad\Longleftrightarrow\quad x\models_i\Univ_i(u).
+ \end{aligned}}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Because \(\Univ_i(u)\in\ThAt{i}{u}{r}\), both forward implications are
+immediate. Conversely, suppose \(\Univ_i(u)\in F\). By Corollary~\ref{cor:unfold},
+every diagram in \(\ThAt{i}{u}{r}\) maps structurally into \(\Univ_i(u)\), so
+downward closure yields \(\ThAt{i}{u}{r}\subseteq F|_r\). For each integer
+\(d\) with \(r<d\le n\), Lemma~\ref{lem:truth-lift}, monotonicity of lifting,
+and admissibility of \(F\) give inductively
+\[
+ \ThAt{i}{u}{d}
+ =\Lift_d(\ThAt{i}{u}{d-1})
+ \subseteq\Lift_d(F|_{d-1})
+ \subseteq F|_d ,
+\]
+establishing the first equivalence.
+
+For the second equivalence, if \(x\models_i\Univ_i(u)\), apply the first
+equivalence to the admissible label \(F=\ThAt{i}{x}{n}\)
+(Proposition~\ref{prop:truth}(i)) for every \(n\ge r\). Taking the union over
+all \(n\ge r\) yields \(\Theory_i(u)\subseteq\Theory_i(x)\).
+\end{proof}
+
+The bound \(\treebound(p)\) depends only on \(p\). For fixed \(u\) and
+\(i\), the tree \(\Univ_i(u)\) works for every \(n\ge\treebound(p)\) and
+every \(x\in U_m\), in either order of \(p\) and \(m\). Projection preserves
+realizations, so \(u\sqsubseteq_J x\) implies \(u\sqsubseteq_J\pi_q x\)
+for \(1\le q\le m\). Even if \(m\ge p\), we may have \(\pi_p x\ne u\).
+
+
+\subsection{How to supply the ordinary universal tree}\label{sec:decorate}
+
+For the stronger transfer in Section~\ref{sec:joint-root} we use a
+second property of the bound. At a point of precision \(p\),
+a request made at bound \(\treebound(p)\) need only be true there.
+This lets us embed the entire ordinary comparison problem into the
+bounded one.
+
+\begin{lemma}[A common annotation]\label{lem:decorate}
+Fix \(p\ge1\) and put \(r=\treebound(p)\). For \(u\in U_p\), form
+\(A_i(u)\) from \(\mathcal U_i^{U_p}(u)\) by giving \emph{every}
+higher-grade list, at every depth, the same annotation \(r\).
+Then
+\[
+             A_i(u)\in\ThAt{i}{u}{r}
+                   \quad\text{and}\quad A_i(u)\mapsinto\Univ_i(u).
+\]
+After erasing tags, its readings are precisely \(\mathcal T_i^{U_p}(u)\).
+\end{lemma}
+\begin{proof}
+Proceed by descending induction on \(i\), simultaneously for all \(u\).
+At the slot for \(a\), the list of grade \(j>i\) is
+\([A_j(a)]\), with its single entry in \(\ThAt{j}{a}{r}\) by induction.
+The list is legal since that entry belongs to \(\Diags_j(r)\).
+The slot therefore carries a letter in \(\Letters_i(r)\).
+There are at most \(r-1\) outer slots by Lemma~\ref{lem:pure-size},
+so~\eqref{eq:slots} holds as well.
+
+Use \(a\) itself as supplier. The first line of~\eqref{eq:supply}
+holds by induction. Since \(r>p\), none of the lists triggers a coverage
+condition in the second line, and the diagonal at \(a\) witnesses
+existence. At grade \(h\) there are no lists and only the color matters.
+The outer assignment respects all comparisons by construction, proving
+the membership. Corollary~\ref{cor:unfold} gives the structural map.
+The assertion about readings follows from Theorem~\ref{thm:universal},
+since we only added tags.
+\end{proof}
+
+This lemma chooses the annotations at the source. It gives no way to
+change a prescribed bound on an existing request. In particular it leaves
+the obstruction at \(\ell_0\) intact.
