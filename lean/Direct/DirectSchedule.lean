@@ -1,5 +1,6 @@
 import DirectGenerated
 import DirectSimon
+import V7Compression
 
 /-! Explicit numerical choices in Sections 6 and 7.
 The mass of the old coordinates bounds every old slot parameter.
@@ -9,9 +10,8 @@ open TCS178 Shape
 set_option autoImplicit false
 
 def mass (B : Limits) (n : Params) := ((low B.h).map n).sum
-def pieces (b : Nat) := b * (2 * 2^b + 1) + 2^b
 def layers (points h theta b : Nat) :=
-  Colour.height (points * (theta+1)^(h+1)) * max 1 (pieces b - 1)
+  Ranked.Rules.heightBound (points * (theta+1)^(h+1) * b) b * 2
 
 variable {M W A : Type} [Sem M] [Sem W] {B : Limits} {S : System M W}
     {b : B.Exact M}
@@ -25,9 +25,9 @@ def coverBound (j r k v q : Nat) :=
   schedule (Cuts.next S B j r) q (S.rounds B j r k v)
 
 def single (j r k : Nat) : Nat → Nat
-  | 0 => S.coverBound B j r k 0 k
+  | 0 => S.coverBound B j r k 0 (Cuts.start S B j r k)
   | v+1 => S.coverBound B j r k (v+1)
-      (Cuts.bound S B j r (single j r k v) (Observation.fac (2^B.diagrams j r)-1))
+      (Cuts.bound S B j r (single j r k v) (B.diagrams j r + 1))
 
 def omitGrade (B : Limits) (j : Nat) (n : Params) :=
   replaceN (fun i => decide (i = j ∨ i ∉ low B.h)) (fun _ => 0) n
@@ -77,10 +77,4 @@ theorem oldSize (p : B.Exact M) (E : UnitInfo M) (n : Params) (j v : Nat)
       exact Slice.ext (Bag.ext (fun t => iff_of_false (empty _ t) (empty _ t)))
   simpa only [Nat.card_fun,Nat.card_fin] using Nat.card_le_card_of_injective code inj
 
-theorem stride_le {U Y D : Type} [Sem U] [OrdSem Y] [OrdSem D] (T : Target U Y D)
-    {b : Nat} (h : T.pool.length ≤ b) : stride T ≤ max 1 (pieces b - 1) := by
-  have a := Nat.pow_le_pow_right (by decide : 0 < 2) h
-  have e : limit T.pool ≤ pieces b :=
-    Nat.add_le_add (Nat.mul_le_mul h (Nat.add_le_add_right (Nat.mul_le_mul_left _ a) _)) a
-  exact max_le_max (Nat.le_refl _) (Nat.sub_le_sub_right e _)
 end Direct.Limits

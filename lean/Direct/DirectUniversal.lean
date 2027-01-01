@@ -70,20 +70,20 @@ theorem Space.unbounded (C : Space B V k r) (i) (hi : i ∈ low B.h)
 
 theorem Top.wide {i n x u} (h : Top B V k i n x u) {t : Dia M}
     (g : t.All (Every (B.legal B.h i n))) (w : (V i).Real k x t) :
-    into B.h id t u := by
+    into B.h t u := by
   apply mapsTree (mapsList (P := B.legal B.h i n) ?_) _ _ g (h.2.2 t g w)
   intro a b e l
   subst b
-  exact fixLetter _ _ (fun _ _ => rfl) e
+  exact fixLetter _ e
 
 open Classical in
 theorem Space.align (C : Space B V k r) {i n} (hi : i ∈ low B.h)
     (rep : ∀ z a, B.legal B.h i (n+1) a → (V i).sup k z a →
-      ∃ b, B.legal B.h i n b ∧ (V i).sup k z b ∧ Letter.cmp (min · n) B.h a b)
+      ∃ b, B.legal B.h i n b ∧ (V i).sup k z b ∧ Letter.cmp B.h a b)
     {xs x u v}
     (big : (V i).Outer k (C.alphabet i (n+1)) xs x u)
     (small : (V i).Outer k (C.alphabet i n) xs x v) :
-    Aligned (Letter.cmp (min · n) B.h) u v := by
+    Aligned (Letter.cmp B.h) u v := by
   induction xs generalizing x u v with
   | nil =>
     rw [View.Outer] at big small

@@ -23,30 +23,45 @@ theorem Levels.pointQ (i r k) (w) : D.Q i r k w =
 
 namespace System.Cuts
 variable {S : System M W} (b : B.Exact M) (C : Cuts S B.h A)
-/-- The two-factor threshold depends on the quotient at ρ = max k r + 1.
-The numerical schedule retains two extra units above the tree threshold. -/
+/-- For either marker the threshold is ρ + 2|Uρ| − 1 at ρ = max k r + 1. -/
 def next (S : System M W) (_B : Limits) (_i r k : Nat) :=
-  max k r + 1 + 2*(S.seq (max k r+1)).points.length + 1
+  max k r + 2*(S.seq (max k r+1)).points.length
 
 omit [TCS178.Sem W] in
 theorem reaches (i r k) : k ≤ next S B i r k := by unfold next; omega
 
-include C in
-theorem splitTwo (i) (hi : i ∈ low B.h) (r k m) (hk : 1 ≤ k) (km : next S B i r k ≤ m)
-    (x y) : (S.levels b).Q i r m (x*y) ≤ (S.levels b).Q i r k x * (S.levels b).Q i r k y := by
+/-- Project once at each slot, independently of the size of the tree.
+The central diagram is exactly constant, also for the empty marker. -/
+theorem splitCut (i) (hi : i ∈ low B.h) (r k m) (hk : 1 ≤ k)
+    (km : next S B i r k ≤ m) (o : Option A) (u v) :
+    let Q := (S.levels b).Q i r
+    Q m (u*C.mark o*v) ≤ Q k u * B.diag i r (S.image (C.mark o)) * Q k v := by
+  intro Q t h
   let q := max k r
-  let V := C.passes b i hi r q (by unfold q; omega) (by unfold q; omega)
-  rintro d ⟨hd,rd⟩
-  have enough : V.threshold ≤ m := by
+  let V := C.passes b o i hi r q (by unfold q; omega) (by unfold q; omega)
+  have room : V.threshold ≤ m := by
     change max k r + 1 + 2*(S.seq (max k r+1)).points.length - 1 ≤ m
     unfold next at km
     omega
-  obtain ⟨a,z,e,u,v⟩ := V.binary m x y d enough (all_imp _ hd.2 (fun _ h => h.2)) rd
-  obtain ⟨l,g⟩ := B.shape _ _ e
-  have lk := Nat.le_max_left k r
-  exact ⟨a,z,e,(S.levels b).lowerQ i r hk lk x a ⟨l.mpr hd,u⟩,
-    (S.levels b).lowerQ i r hk lk y z ⟨g.mpr hd,v⟩⟩
+  obtain ⟨x,y,prod,l,s⟩ := V.binary _ u v t room (all_imp _ h.1.2 (fun _ z => z.2)) h.2
+  obtain ⟨a,w,c,g,e⟩ := middleSlots prod
+  have fw := (B.shape _ _ e).1.mpr h.1
+  have fx := (B.shape _ _ g).1.mpr fw
+  have fa := (B.shape _ _ g).2.mpr fw
+  have fy := (B.shape _ _ e).2.mpr h.1
+  exact ⟨w,y,e,⟨x,a,g,(S.levels b).lowerQ i r hk (Nat.le_max_left k r) u x ⟨fx,l⟩,fa,c⟩,
+    (S.levels b).lowerQ i r hk (Nat.le_max_left k r) v y ⟨fy,s⟩⟩
 
+include C in
+theorem splitTwo (i) (hi : i ∈ low B.h) (r k m) (hk : 1 ≤ k) (km : next S B i r k ≤ m)
+    (x y) : (S.levels b).Q i r m (x*y) ≤ (S.levels b).Q i r k x * (S.levels b).Q i r k y := by
+  have step := C.splitCut b i hi r k m hk km none x y
+  have u := B.units C.e i r ((S.levels b).Q i r k x) (fun _ h => h.1)
+  dsimp only at step
+  rw [C.empty,C.ε.right,C.image,u.1] at step
+  exact step
+
+#print axioms splitCut
 def bound (S : System M W) (B : Limits) (i r k : Nat) : Nat → Nat
   | 0 => k
   | n+1 => next S B i r (bound S B i r k n)

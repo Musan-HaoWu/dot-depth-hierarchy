@@ -12,11 +12,11 @@ set_option maxHeartbeats 1200000
 noncomputable section
 variable {x : Input} (z : ¬ Small x) {i : ℕ}
 
-theorem points_eq (k : ℕ) : points x k = ((plan x z).R.S.seq k).points.length := by
+theorem points_eq (k : ℕ) : points x k = ((plan x z).S.seq k).points.length := by
   rw [points,reps_length (tableAt_spec x k)]
   exact (enumLength (T := (quotient x k).M)).symm
 
-theorem radius_eq (p : ℕ) : radius x p = (plan x z).R.S.r p := by
+theorem radius_eq (p : ℕ) : radius x p = (plan x z).S.r p := by
   rw [radius,points_eq z]; rfl
 
 theorem count_eq (m : i ∈ low (plan x z).B.h) (n : ℕ) :
@@ -61,7 +61,7 @@ theorem minimum_eq (m : i ∈ low (plan x z).B.h) (r : ℕ) :
   rw [minimum,count_eq z m]
 
 theorem next_eq (_m : i ∈ low (plan x z).B.h) (n k : ℕ) :
-    next x i n k = System.Cuts.next (plan x z).R.S (plan x z).B i n k := by
+    next x i n k = System.Cuts.next (plan x z).S (plan x z).B i n k := by
   rw [next,points_eq z]; rfl
 
 /-- Iteration does not reintroduce a grade parameter. -/
@@ -73,11 +73,12 @@ The comparison is meaningful whenever at least one slot is allowed. -/
 theorem compare_next (m : i ∈ low (plan x z).B.h) (n k : ℕ)
     (pos : 1 ≤ (plan x z).B.cap i n) :
     next x i n k ≤ max k n + 1 + (2 * points x (max k n + 1) + 1) * slots x i n := by
-  rw [next,slots_eq z m, Nat.add_assoc (max k n + 1)]
-  exact Nat.add_le_add_left (Nat.le_mul_of_pos_right _ pos) _
+  rw [next,slots_eq z m]
+  have h := Nat.le_mul_of_pos_right (2 * points x (max k n + 1) + 1) pos
+  omega
 
 theorem iter_eq (m : i ∈ low (plan x z).B.h) (n k l : ℕ) :
-    iter x i n k l = System.Cuts.bound (plan x z).R.S (plan x z).B i n k l := by
+    iter x i n k l = System.Cuts.bound (plan x z).S (plan x z).B i n k l := by
   induction l with
   | zero => rfl
   | succ l ih =>
@@ -85,22 +86,22 @@ theorem iter_eq (m : i ∈ low (plan x z).B.h) (n k l : ℕ) :
     rw [next_eq z m,ih,System.Cuts.bound]
 
 theorem split_eq (m : i ∈ low (plan x z).B.h) (n k l : ℕ) :
-    split x i n k l = System.Cuts.bound (plan x z).R.S (plan x z).B i n k (l-1) :=
+    split x i n k l = System.Cuts.bound (plan x z).S (plan x z).B i n k (l-1) :=
   iter_eq z m n k (l-1)
 
 theorem power_eq (m : i ∈ low (plan x z).B.h) (r q : ℕ) :
-    power x i r q = System.Cuts.bound (plan x z).R.S (plan x z).B i r q
-      (Observation.fac (2 ^ (plan x z).B.diagrams i r)-1) := by
-  rw [power,split_eq z m,count_eq z m]
+    power x i r q = System.Cuts.bound (plan x z).S (plan x z).B i r q
+      ((plan x z).B.diagrams i r + 1) := by
+  rw [power,iter_eq z m,count_eq z m]
 
 theorem rounds_eq (m : i ∈ low (plan x z).B.h) (r k v : ℕ) :
-    rounds x i r k v = (plan x z).R.S.rounds (plan x z).B i r k v := by
+    rounds x i r k v = (plan x z).S.rounds (plan x z).B i r k v := by
   rw [rounds,points_eq z,theta_eq z,count_eq z m,System.rounds,(plan x z).height]
 
 theorem cover_eq (m : i ∈ low (plan x z).B.h) (r k v q : ℕ) :
-    cover x i r k v q = (plan x z).R.S.coverBound (plan x z).B i r k v q := by
+    cover x i r k v q = (plan x z).S.coverBound (plan x z).B i r k v q := by
   rw [cover,rounds_eq z m,System.coverBound]
-  generalize (plan x z).R.S.rounds (plan x z).B i r k v = a
+  generalize (plan x z).S.rounds (plan x z).B i r k v = a
   induction a with
   | zero => rfl
   | succ a ih =>
@@ -108,11 +109,11 @@ theorem cover_eq (m : i ∈ low (plan x z).B.h) (r k v q : ℕ) :
     rw [next_eq z m,ih,Direct.schedule]
 
 theorem single_eq (m : i ∈ low (plan x z).B.h) (r k v : ℕ) :
-    single x i r k v = (plan x z).R.S.single (plan x z).B i r k v := by
+    single x i r k v = (plan x z).S.single (plan x z).B i r k v := by
   induction v with
   | zero =>
-    change cover x i r k 0 k = _
-    rw [cover_eq z m,System.single]
+    change cover x i r k 0 (next x i r k) = _
+    rw [cover_eq z m,next_eq z m,System.single,System.Cuts.start]
   | succ v ih =>
     change cover x i r k (v+1) (power x i r (single x i r k v)) = _
     rw [cover_eq z m,power_eq z m,ih,System.single]
@@ -127,12 +128,12 @@ theorem mass_eq (u : List ℕ) (j : ℕ) :
   simp [System.omitGrade,TCS178.replaceN,m]
 
 theorem rate_eq (m : i ∈ low (plan x z).B.h) (u : List ℕ) (p k : ℕ) :
-    rate x u i p k = (plan x z).R.S.rate (plan x z).B (readList u) i p k := by
+    rate x u i p k = (plan x z).S.rate (plan x z).B (readList u) i p k := by
   rw [rate,single_eq z m,radius_eq z,mass_eq z]; rfl
 
 theorem add_eq (u : List ℕ) (p k : ℕ) (I J : Grades)
     (ok : ∀ i ∈ J, i ∈ low (plan x z).B.h) :
-    add x u p k I J = Tower.addBound ((plan x z).R.S.rate (plan x z).B) (readList u) p k I J := by
+    add x u p k I J = Tower.addBound ((plan x z).S.rate (plan x z).B) (readList u) p k I J := by
   induction J generalizing I with
   | nil => rfl
   | cons i J ih =>

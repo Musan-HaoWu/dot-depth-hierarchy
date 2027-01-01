@@ -1,7 +1,7 @@
 import DirectRules
 import TCS178
 
-/-! Section 7.3. Factor a nonempty word by first entering its J-class,
+/-! Factor a nonempty word by first entering its J-class,
 then apply the cut bound. The empty product is handled separately. -/
 namespace Direct.Colour
 open Set

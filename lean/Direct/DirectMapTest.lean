@@ -28,22 +28,22 @@ theorem maps_step {r : M → M → Prop} {a b : M} {s t} :
     · exact .dive m g
     · exact .root p q
 
-theorem map_spec (h : Function.Injective f) (B : Limits) (k m n : ℕ) :
-    let T := doubles B.h k m n
+theorem map_spec (h : Function.Injective f) (B : Limits) (m n : ℕ) :
+    let T := doubles B.h m n
     (∀ d a b, active B d a → active B d b →
       stamp B f d a + stamp B f d b ≤ m →
       stamp B f d a + stamp B f d b < n →
-      (double T true (stamp B f d a) (stamp B f d b) ↔ Letter.cmp (min · k) d a b)) ∧
+      (double T true (stamp B f d a) (stamp B f d b) ↔ Letter.cmp d a b)) ∧
     ∀ d a b, actual B d a → actual B d b →
       markTree B f d a + markTree B f d b ≤ m →
       markTree B f d a + markTree B f d b < n →
-      (double T false (markTree B f d a) (markTree B f d b) ↔ into d (min · k) a b) := by
+      (double T false (markTree B f d a) (markTree B f d b) ↔ into d a b) := by
   induction n with
   | zero => exact ⟨fun _ _ _ _ _ _ w => by omega,fun _ _ _ _ _ _ w => by omega⟩
   | succ n ih =>
     have step (r : Bool) (a b) (z : a+b ≤ m) :
-        double (doubles B.h k m (n+1)) r a b ↔ mapStep B.h k (doubles B.h k m n) r a b :=
-      next_round (F := fun l (t : Double) => mapStep B.h k l t.1 t.2.1 t.2.2)
+        double (doubles B.h m (n+1)) r a b ↔ mapStep B.h (doubles B.h m n) r a b :=
+      next_round (F := fun l (t : Double) => mapStep B.h l t.1 t.2.1 t.2.2)
         (n := n) (a := (r,a,b))
         (D := [true,false].product ((List.range (m+1)).product (List.range (m+1))))
         (List.mem_product.mpr ⟨by cases r <;> simp,
@@ -60,9 +60,9 @@ theorem map_spec (h : Function.Injective f) (B : Limits) (k m n : ℕ) :
         apply and_congr_right
         intro _
         have sub (j) :
-            Copy (double (doubles B.h k m n) false) (requests (stamp B f (d+1) a) j)
+            Copy (double (doubles B.h m n) false) (requests (stamp B f (d+1) a) j)
               (requests (stamp B f (d+1) b) j) ↔
-            Copy (into d (min · k)) (a.req j) (b.req j) := by
+            Copy (into d) (a.req j) (b.req j) := by
           rw [req_eq p,req_eq q]
           apply copy_map
           intro s l t v
@@ -72,8 +72,8 @@ theorem map_spec (h : Function.Injective f) (B : Limits) (k m n : ℕ) :
         simp only [param_eq p,param_eq q,sub]
         constructor
         · intro e
-          have all (j : ℕ) : min (a.params j) k = b.params j ∧
-              Copy (into d (min · k)) (a.req j) (b.req j) := by
+          have all (j : ℕ) : b.params j ≤ a.params j ∧
+              Copy (into d) (a.req j) (b.req j) := by
             by_cases z : j ≤ B.h
             · exact e j (by omega)
             simp [(outside p z).1,(outside q z).1,(outside p z).2,Copy]
@@ -105,9 +105,9 @@ theorem map_spec (h : Function.Injective f) (B : Limits) (k m n : ℕ) :
         have ax : markTree B f d x < markTree B f d (.node a s) := son_lt l
         exact ih.2 d _ _ (ps _ l) q (by omega) (by omega)
 
-theorem map_iff (h : Function.Injective f) {a b} (p : actual B B.h a) (q : actual B B.h b) (k : ℕ) :
-    mapTest B.h k (markTree B f B.h a) (markTree B f B.h b) ↔ into B.h (min · k) a b :=
-  (map_spec h B k _ _).2 _ _ _ p q le_rfl (Nat.lt_succ_self _)
+theorem map_iff (h : Function.Injective f) {a b} (p : actual B B.h a) (q : actual B B.h b) :
+    mapTest B.h (markTree B f B.h a) (markTree B f B.h b) ↔ into B.h a b :=
+  (map_spec h B _ _).2 _ _ _ p q le_rfl (Nat.lt_succ_self _)
 #print axioms prod_iff
 #print axioms map_iff
 end DirectTests.Finite

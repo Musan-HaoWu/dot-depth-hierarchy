@@ -1,10 +1,9 @@
 % !TeX program = pdflatex
-% Public version v2, TCS500 problem 178. Build with latexmk -pdf paper.tex.
+% Public version v3, TCS500 problem 178. Build with latexmk -pdf paper.tex.
 \documentclass[a4paper,USenglish,numberwithinsect,cleveref,autoref]{lipics-v2021}
 \pdfoutput=1
 \hideLIPIcs
-% Uncomment for a reading copy without review line numbers.
-% \nolinenumbers
+\nolinenumbers
 \bibliographystyle{plainurl}
 
 \usepackage{amssymb,mathtools,tikz,needspace,xurl}
@@ -16,50 +15,41 @@
 \definecolor{teal}{HTML}{00665E}
 \definecolor{muted}{HTML}{415C6A}
 \definecolor{hair}{HTML}{98B5B6}
-\newcommand{\HH}{H}
+\newcommand{\HH}{\mathcal P}
 \newcommand{\BB}{\mathcal B}
-% Finite objects and the structural preorder on diagrams
-\newcommand{\Letters}{\mathcal A}
+\newcommand{\ZZ}{\mathcal Z}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\UU}{\mathcal U}
 \newcommand{\Diags}{\mathcal D}
-\newcommand{\Values}{\mathcal V}
-\newcommand{\slots}{\mathsf{Slots}}
-\newcommand{\mapsinto}{\trianglelefteq}
-\newcommand{\treebound}{\tau}
-\newcommand{\Joint}{\mathsf{Joint}}
+\newcommand{\Joint}{\mathsf J}
 \newcommand{\FF}{\mathbf F}
 \newcommand{\Gvec}{\mathbf G}
 \newcommand{\nn}{\mathbf n}
 \newcommand{\eps}{\varepsilon}
-% Precision belongs to the point. The final argument of \ThAt is a diagram bound.
 \newcommand{\pr}[1]{\preceq_{#1}}
-\newcommand{\Img}{\mathsf{Img}}
-\newcommand{\LetAt}{\mathsf{Let}}
-\newcommand{\Theory}{\mathsf{Th}}
-\newcommand{\ThAt}[3]{\Theory_{#1}(#2)\vert_{#3}}
-\newcommand{\Univ}{\mathsf{Univ}}
-\newcommand{\CertA}[1]{\Letters_{#1}^{\mathrm{cert}}}
+\newcommand{\eqv}[1]{\equiv_{#1}}
 \newcommand{\Pol}{\operatorname{Pol}}
 \newcommand{\Bool}{\operatorname{Bool}}
-\newcommand{\Lat}{\operatorname{Lat}}
-\newcommand{\Lift}{\mathsf{Lift}}
-\newcommand{\cut}{\operatorname{cut}}
-% Reading a diagram and attaching the resulting trees
-\newcommand{\Read}{\mathsf{Read}}
-\newcommand{\Child}{\mathsf{Child}}
-\newcommand{\Rooted}{\mathsf{Rooted}}
-\newcommand{\Obs}{\mathsf{Obs}}
-\newcommand{\LetMatch}{\leadsto^{\mathrm L}}
-\newcommand{\DemMatch}{\leadsto^{\mathrm D}}
+\newcommand{\Read}{\operatorname{Read}}
 \newcommand{\rk}{\operatorname{rk}}
-\newcommand{\Split}{\mathsf{Split}}
-\newcommand{\Add}{\mathsf{Add}}
-\newcommand{\kIn}{k_{\mathrm{in}}}
-\newcommand{\kOut}{k_{\mathrm{out}}}
+\newcommand{\Split}{\operatorname{Split}}
+\newcommand{\Add}{\operatorname{Add}}
+\newcommand{\mapsinto}{\trianglelefteq}
+\newcommand{\List}{\mathsf L}
+\newcommand{\supp}{\Vdash}
+\newcommand{\dt}[2]{\mathcal D_{#1}(#2)}
+\newcommand{\powset}{\mathcal P\!ow}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\desc}{\mathord\downarrow}
+\newcommand{\restr}{\mathord\upharpoonright}
+\newcommand{\word}[1]{\mathtt{#1}}
+\newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
 \newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \newcommand{\tcslist}{\href{https://vaclavrozhon.github.io/TCS500/index.html\#TCS-6561}{TCS500}}
 
-\title{Every Level of the Dot-Depth Hierarchy Is~Decidable}
+\title{Every Level of the Dot-Depth~Hierarchy~Is~Decidable}
 \titlerunning{Every Level of the Dot-Depth Hierarchy Is Decidable}
 
 \author{Hao Wu}{Institute of Science and Technology Austria, Klosterneuburg, Austria}{musan.haowu@gmail.com}{https://orcid.org/0000-0001-9368-4744}{}
@@ -68,51 +58,47 @@
 \Copyright{Hao Wu and Liangran Zhao}
 
 \ccsdesc[500]{Theory of computation~Regular languages}
-\keywords{dot-depth, regular languages, concatenation hierarchies, universal trees, pointlike sets}
-\supplementdetails[linktext={Lean 4 proofs and verification guide (v2)}]{Software}{https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v2/lean}
+\keywords{dot-depth, regular languages, concatenation hierarchies, covering, universal trees, factorization forests}
 
-% No publication or licence is implied by the template in this draft.
-\AtBeginDocument{\hypersetup{pdfsubject={TCS500 problem 178. Universal trees for several preorders. Version v2}}}
-
+\supplementdetails[linktext={Lean 4 proofs and verification guide (v3)}]{Software}{https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v3/lean}
+\AtBeginDocument{\hypersetup{pdfsubject={TCS500 problem 178. Finite tests for concatenation hierarchies. Version v3}}}
 \begin{document}
 \maketitle
 \begin{abstract}
-The dot-depth of a star-free language measures how often concatenation
-and Boolean operations must alternate to define it. Given a deterministic
-finite automaton and an integer \(h\ge 0\), we decide whether its
-language belongs to level \(h\) of the dot-depth hierarchy.
+Given a finite automaton and a level of the dot-depth hierarchy, we decide
+whether the language of the automaton belongs to that level. The same
+algorithm handles integer and half levels and works over any finite
+quotient-closed Boolean base.
 
-More generally, let \(\alpha:A^*\to M\) be a morphism into a finite
-monoid. We compute a finite partition \(\mathcal P\) of \(A^*\) into
-level-\(h\) languages with the following property. For every other
-such partition \(\mathcal Q\) and every \(P\in\mathcal P\), there is
-a \(Q\in\mathcal Q\) with \(\alpha(P)\subseteq\alpha(Q)\).
-Thus a language recognized by \(\alpha\) belongs to level \(h\) if
-and only if it is a union of parts of \(\mathcal P\).
+We compute a finite model for a more general question. Color words by
+a morphism into a finite monoid. On a finite rooted tree, prescribe a
+color at each vertex and ask that, along each edge, positive tests at a
+specified level be preserved in one direction or in both. The words
+assigned to the vertices may depend on the finite families of tests
+chosen. We compute one family per level that decides whether such an
+assignment exists for every choice of finite families. The computation
+precedes the choice of the tree. Stars already give covering, separation
+and membership.
 
-Only finitely many families of images in \(M\) can occur, so a common
-refinement of one partition for each family proves existence.
-To determine when to stop refining, we construct a finite certificate
-using universal trees. These trees record which comparisons between
-words can hold simultaneously at different levels. We show how to
-split an entire tree along a factorization of a word, with a loss of
-precision independent of the size of the tree.
-
-The same construction decides pointlikeness, separation, and covering
-at level \(h\). A reduction of Place and Zeitoun then yields
-decidability of membership at the half levels.
+The proof uses two properties of finite preorders. Repeating a list of
+demands forces all of them into one equivalence class. When a comparison
+can be lifted through a product, a whole tree of comparisons can be lifted
+at a cost bounded by the heights of the two factor orders. Together these
+properties let us certify, by a finite calculation, when further tests can
+no longer change the answer to any tree query.
 \end{abstract}
 
-\input{section/01-transfer}
-\input{section/02-quotients}
-\input{section/03-universal}
-\input{section/04-joint}
-\input{section/05-certificate}
-\input{section/05-realization}
-\input{section/06-splitting}
-\input{section/07-coverage}
-\input{section/08-parameters}
-\input{section/09-decision}
-\input{section/provenance}
+\input{section/01-model}
+\input{section/02-cuts}
+\input{section/03-trees}
+\input{section/04-rows}
+\input{section/05-joint}
+\input{section/06-certificate}
+\input{section/07-lifting}
+\input{section/08-products}
+\input{section/09-selection}
+\input{section/10-algorithm}
+\input{section/formalization}
 \input{section/references}
+\input{section/sharpness}
 \end{document}

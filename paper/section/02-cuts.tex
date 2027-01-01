@@ -1,0 +1,177 @@
+% !TeX root = ../paper.tex
+\section{Finite tests from cuts}\label{sec:cuts}
+
+We may replace \(M\) by the image of \((\alpha,\eta)\). Any realization
+of a query in this refined model assigns a particular refined color
+to each vertex. Transfer that very query, with those colors, and
+then forget the second component. This gives transfer for the
+original query. The same argument works if a vertex is allowed any
+color from a specified subset. Henceforth \(\alpha\) is onto and
+determines \(\eta\). Assume \(A\ne\varnothing\), since otherwise
+there is just one word.
+
+We refine a word's description by looking at each of its letter
+positions. The same operation will give us two kinds of information.
+Matching positions in one direction gives a preorder. Recording the
+exact pairs of side values gives a finite monoid.
+
+\subsection{Comparison by depth}
+
+Write \(\eqv{i,n}\) for the symmetric part of \(\pr{i,n}\).
+At grade zero, \(x\pr{0,n}y\) means \(\eta x=\eta y\). For \(i\ge1\)
+require \(x\eqv{i-1,n}y\). This is the only condition at depth zero.
+At depth \(n+1\), in addition to \(x\eqv{i-1,n+1}y\), require
+\begin{equation}\label{eq:cuts}
+ \forall\,x=uav\quad\exists\,y=u'av'
+ \quad u\pr{i,n}u',\qquad v\pr{i,n}v' \qquad(a\in A).
+\end{equation}
+Comparisons decrease with depth. Induct first on the grade. The
+lower-grade test weakens on decreasing the depth, and each matching position still works by
+induction on the depth of the two side comparisons. Thus
+\(\pr{i,n+1}\) already implies \(\pr{i,n}\), even for the empty word.
+
+These are preorders compatible with multiplication. Induct on \(i\)
+and then on \(n\). Matching a position with itself proves reflexivity
+and composing matches proves transitivity. For a position in a product,
+match it in the factor containing it. Append or prepend the other
+factor using the comparison just proved at the preceding depth and
+compatibility there. We also have
+\begin{equation}\label{eq:nested}
+ \pr{j,n}\ \subseteq\ \eqv{i,n}\qquad(0\le i<j).
+\end{equation}
+
+For an exact description use the same positions, now recording
+\[
+ S_0(x)=\alpha x,\qquad
+ S_{n+1}(x)=\{(S_n(u),a,S_n(v)):x=uav,\ a\in A\}.
+\]
+Each signature has finite range and determines the preceding signature.
+Inductively assume that the values of \(S_n\) multiply. From any
+triple \((s,a,t)\) recover \(S_n(x)=sS_n(a)t\). The empty set occurs
+only for \(\eps\). To compute \(S_{n+1}(xy)\), take the triples for \(x\)
+and multiply their right entries by \(S_n(y)\), then add the triples
+for \(y\) with left entries multiplied on the left by \(S_n(x)\).
+This proves the induction and gives a congruence at every depth.
+Equality of \(S_n\) implies \(\eqv{i,n}\) for all \(i\) by induction
+on grade and depth using~\eqref{eq:cuts}.
+
+\paragraph*{Cuts between letters come for free.}
+Both constructions also match every unmarked cut \(x=uv\).
+If \(v=at\), match the displayed \(a\) and put it back on the
+right by compatibility. If \(v=\eps\), take the terminal cut of
+\(y\) and use the comparison or equality at depth \(n\).
+This also handles \(x=\eps\). From now on a cut has the form
+\(ucv\), where \(c\in A\cup\{\eps\}\). We use the same notation
+for \(c\) and its image in a word quotient.
+
+\begin{lemma}[Tests]\label{lem:pol}
+A language belongs to \(\BB_i\) if and only if it is a union of
+\(\eqv{i,n}\)-classes for some \(n\). For \(i\ge1\), it belongs to
+\(\HH_i\) if and only if it is upward closed for some \(\pr{i,n}\).
+In particular \(\HH_i\) is closed under finite intersections.
+\end{lemma}
+\begin{proof}
+The Boolean assertion at zero is the definition. Assume it for \(i-1\).
+Each gap of a marked product is saturated at some depth, so all gaps
+can be treated at one depth \(d\). Use~\eqref{eq:cuts} successively
+at its markers from left to right. At depth \(d+s\) a comparison thus
+preserves the product with \(s\) markers, by~\eqref{eq:nested}.
+Taking a common depth works for finite unions.
+
+For the converse we need closure under intersection. Given two
+marked products, choose a common finite congruence saturating all
+their gaps with classes in \(\BB_{i-1}\), using the induction hypothesis.
+Interleave the two lists of markers in every order preserving both
+lists, allowing coincident positions only for equal letters. Assign a
+congruence class to each new gap. The assignments and letters determine
+the classes of all original gaps by multiplication. Keep the product
+precisely when each original gap test passes. Every pair of witnessing
+factorizations occurs this way, and every retained product witnesses
+both. Distribute over finite unions to get intersection closure.
+Closure under marked multiplication follows by distributing over unions.
+
+Write \(\uparrow_{i,n}x\) for the principal upward set. At depth zero
+it is the lower-grade class of \(x\). At positive depth it is
+\begin{equation}\label{eq:principal}
+ [x]_{i-1,n}\ \cap\
+ \bigcap_{x=uav,\ a\in A}
+   (\uparrow_{i,n-1}u)\,a\,(\uparrow_{i,n-1}v).
+\end{equation}
+This lies in \(\HH_i\) by induction on depth and the closure facts.
+There are finitely many distinct principal sets by the signatures,
+so every upward set is a finite union of them. The Boolean combinations
+of these principal sets distinguish exactly the \(\eqv{i,n}\)-classes.
+Taking common depths for finite combinations proves the Boolean assertion
+at \(i\) as well.
+\end{proof}
+
+\subsection{The quotients and their local laws}
+
+At \emph{precision} \(k\ge0\), let \(U_k\) be the image of \(S_{k+2}\)
+with quotient map \(\beta_k\). Use the preorders \(\pr{i,k+2}\) on
+this quotient, written \(\pr{i}\) when points determine precision.
+These are exactly the comparisons for the finite families of principal
+tests at this depth. Every finite choice of tests is preserved by these
+comparisons at sufficiently high precision, simultaneously at all
+grades. Thus in Theorem~\ref{thm:model} we need only transfer queries
+from one computed \(U_p\) to every \(U_k\).
+
+Compute \(U_k\) by closing the signature of the empty word under right
+multiplication by letters, keeping representatives. The tables,
+comparisons and colors are computable on the representatives. The
+projections \(\pi_q:U_k\to U_q\), \(q\le k\), forget the last
+\(k-q\) steps. They are onto, compose, and preserve products, colors
+and comparisons. We write \(\pi\) when the target precision is clear.
+
+\begin{lemma}[Local laws]\label{lem:local}
+The quotients have the following properties.
+\begin{enumerate}
+\item If \(ucv\pr{i}z\) in \(U_{k+1}\), \(i\ge1\), there is a cut
+\(\pi_k z=u'cv'\) with \(\pi_k u\pr{i}u'\) and
+\(\pi_k v\pr{i}v'\). If \(ucv=z\) and a representative of \(z\)
+is fixed, it has a cut projecting to these two \emph{prescribed}
+sides \(\pi_k u,\pi_k v\).
+\item For every \(k\), \(|U_k|\ge k+1\).
+\item If \(y\pr{j-1}v\) in \(U_k\), \(j\ge1\), then for every \(m\ge1\)
+such that \(v^m\) is idempotent,
+\begin{equation}\label{eq:insert}
+                     v^{m+1}\pr{j}v^m y v^m .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The first assertions follow from~\eqref{eq:cuts} and the cut component
+of the signature, respectively. At grade one and depth \(n\), having
+length at least \(n\) is preserved by comparison. Cut off the first
+letter and induct. Hence the words \(\eps,a,\ldots,a^k\) are
+distinguished, for any fixed \(a\in A\).
+
+For insertion first take an idempotent \(e\in U_k\). We claim
+\begin{equation}\label{eq:idinsert}
+             e\eqv{j-1}eze\quad\Longrightarrow\quad e\pr{j}eze .
+\end{equation}
+Choose words \(E,Z\) for \(e,z\). Prove the comparison of \(E\) with
+\(EZE\) by induction on depth up to \(k+2\). The lower-grade condition
+holds throughout. At a positive depth match any cut of \(E\) in \(EE\)
+using signature equality. One copy is intact. In the corresponding
+side of the cut replace that copy by \(EZE\), using the induction
+hypothesis and compatibility at the preceding depth. This gives
+a match in \(E(EZE)\) or \((EZE)E\). Either has the signature of
+\(EZE\), so its cut transfers there with both side signatures
+unchanged at the preceding depth. This proves~\eqref{eq:idinsert}.
+
+If \(z\pr{j-1}e\), then \(eze\pr{j-1}e\). The reverse comparison
+holds by symmetry at grade zero, and for \(j>1\) by induction on
+\(j\) applied to \(z\pr{j-2}e\). Thus~\eqref{eq:idinsert} gives
+\(e\pr{j}eze\). Finally let \(e=v^m\) be any idempotent power. Such a power
+exists by eventual periodicity. Apply the result to
+\(z=v^{2m-1}y\pr{j-1}v^{2m}=e\) and multiply \(e\pr{j}eze\)
+on the left by \(v\). This gives~\eqref{eq:insert} since
+\(vez=v^{3m}y=ey\).
+\end{proof}
+
+Equation~\eqref{eq:insert} is the finite-quotient form of the insertion
+law of Peng and Wu~\cite[Eq.~(1)]{pw}. The extra \(1\) in the exponent
+matters when the base sees group information. For instance, if \(\eta\)
+counts length modulo two and \(v=y\) has odd length, \(v^m\) and
+\(v^m y v^m\) have different base images for every even \(m\).

@@ -65,66 +65,94 @@ theorem mul (i : Nat) (a b c : Letter M) (m : Letter.mul B.h a b c) (x y)
     obtain ⟨u,hu,v,hv,r⟩ := unzip (t j) _ hd
     exact ⟨u,v,r,hf j (by rw [ac]; exact le) u hu,hg j (by rw [bc]; exact le) v hv⟩
 
+/-- Reusing an old family at any larger allowance preserves the
+entire family, including requests at all other grades. -/
+theorem raiseOne {n : Params} {x f} (jf : Joint S.laws n x f) (j w : Nat)
+    (le : n j ≤ w) :
+    ∃ g, Joint S.laws (TCS178.put n j w) x g ∧ TCS178.Below f g := by
+  induction le with
+  | refl =>
+    have e : TCS178.put n j (n j) = n := by
+      funext i
+      by_cases h : i = j <;> simp [TCS178.put,h]
+    rw [e]
+    exact ⟨_,jf,fun _ => TCS178.OrdSem.refl _⟩
+  | @step a _ ih =>
+    obtain ⟨g,jg,keep⟩ := ih
+    have e : TCS178.inc (TCS178.put n j a) j = TCS178.put n j (a+1) := by
+      funext i
+      by_cases h : i = j <;> simp [TCS178.inc,TCS178.put,h]
+    have up := TCS178.Joint.lift j jg
+    rw [e] at up
+    refine ⟨_,up,fun i => ?_⟩
+    by_cases ij : i = j
+    · subst i
+      rw [TCS178.put,if_pos rfl]
+      intro t ht
+      have got := keep j t ht
+      have fit := (true_label _ jg j _ got).1
+      exact ⟨fitsMono B.alphabetMono _ _ _ _ (Nat.le_succ _) fit,t,got,fixDia fit⟩
+    · simpa only [TCS178.put,if_neg ij] using keep i
+
 theorem raiseAll {n n' : Params} (js : Grades) {x f} (jf : Joint S.laws n x f)
-    (change : ∀ i, n' i = n i ∨ (i ∈ js ∧ n' i = n i + 1)) :
-    ∃ g, Joint S.laws n' x g ∧ ∀ i,
-      (n' i = n i → g i = f i) ∧
-      (n' i = n i + 1 → g i = (data S.laws).lift i (n i) (f i)) := by
+    (le : ∀ i, n i ≤ n' i) (change : ∀ i, n' i ≠ n i → i ∈ js) :
+    ∃ g, Joint S.laws n' x g ∧ TCS178.Below f g := by
   induction js generalizing n f with
   | nil =>
-    have e : n' = n := funext (fun i => (change i).resolve_right (by simp))
+    have e : n' = n := funext (fun i => Classical.byContradiction
+      (fun p => List.not_mem_nil (change i p)))
     subst n'
-    exact ⟨f,jf,fun i => ⟨fun _ => rfl,by omega⟩⟩
+    exact ⟨_,jf,fun _ => TCS178.OrdSem.refl _⟩
   | cons j js ih =>
-    rcases change j with q|⟨_,q⟩
-    · apply ih jf
-      intro i
-      by_cases eq : i = j
-      · subst i; exact .inl q
-      · rcases change i with h|⟨mem,h⟩
-        · exact .inl h
-        · exact .inr ⟨(List.mem_cons.mp mem).resolve_left eq,h⟩
-    · obtain ⟨g,jg,eq⟩ := ih (.lift j jf) (by
-        intro i
-        by_cases e : i = j
-        · subst i; left; simp [TCS178.inc,TCS178.put,q]
-        · simp only [TCS178.inc,TCS178.put,if_neg e]
-          rcases change i with h|⟨mem,h⟩
-          · exact .inl h
-          · exact .inr ⟨(List.mem_cons.mp mem).resolve_left e,h⟩)
-      refine ⟨g,jg,?_⟩
+    obtain ⟨g,jg,fg⟩ := S.raiseOne jf j _ (le j)
+    obtain ⟨v,jv,gv⟩ := ih jg (by
       intro i
       by_cases e : i = j
-      · subst i
-        have a := (eq j).1 (by simp [q,TCS178.inc,TCS178.put])
-        exact ⟨by omega,fun _ => by simpa only [TCS178.put,if_true,TCS178.L] using a⟩
-      · simpa only [TCS178.inc,TCS178.put,if_neg e] using eq i
+      · simp [TCS178.put,e]
+      · simpa only [TCS178.put,if_neg e] using le i) (by
+        intro i diff
+        by_cases e : i = j
+        · simp [TCS178.put,e] at diff
+        · rw [TCS178.put,if_neg e] at diff
+          exact (List.mem_cons.mp (change i diff)).resolve_left e)
+    exact ⟨_,jv,fun i => TCS178.OrdSem.trans (fg i) (gv i)⟩
 
 theorem same {i n m : Nat} {a b : Letter M} (h : B.legal B.h i n a)
-    (u : B.legal B.h i m b) (e : Letter.cmp id B.h a b)
+    (u : B.legal B.h i m b) (e : Letter.cmp B.h a b)
     (x : X) (p : S.Supply i x b) : S.Offered i x a := by
   obtain ⟨im,old,f,jf,c⟩ := p m u
-  have facts : a.image = b.image ∧ a.params = b.params ∧
-      ∀ j, Copy (into B.h id) (a.req j) (b.req j) := by
+  have facts : a.image = b.image ∧ (∀ j, b.params j ≤ a.params j) ∧
+      ∀ j, Copy (into B.h) (a.req j) (b.req j) := by
     generalize B.h = d at e ⊢
     cases d with
     | zero => exact False.elim e
     | succ d =>
       rw [Letter.cmp] at e
-      refine ⟨e.1,funext (fun i => e.2.1 i),?_⟩
+      refine ⟨e.1,e.2.1,?_⟩
       intro j t ht
       obtain ⟨v,hv,k⟩ := e.2.2 j t ht
-      exact ⟨v,hv,into_more _ d k⟩
+      exact ⟨v,hv,into_more d k⟩
   obtain ⟨ab,en,cp⟩ := facts
-  rw [← en] at jf c
-  refine ⟨ab.trans im,?_,f,jf,?_⟩
+  obtain ⟨g,jg,keep⟩ := S.raiseAll (above B.h i) jf en (by
+    intro j ne
+    apply mem_above.mpr
+    have lt := Nat.lt_of_le_of_ne (en j) (Ne.symm ne)
+    generalize eq : B.h = d at h ⊢
+    cases d with
+    | zero => exact False.elim h
+    | succ d =>
+      rw [legal] at h
+      have f := (h j).1
+      split at f <;> omega)
+  refine ⟨ab.trans im,?_,g,jg,?_⟩
   · intro j t ht
     obtain ⟨v,hv,r⟩ := cp j t ht
-    exact (S.down j (a.params j) x t v ((B.nested _ _ h _).2 _ ht) r
-      ⟨by rw [en]; exact (B.nested _ _ u _).2 _ hv,old j v hv⟩).2
+    have fit := fitsMono B.alphabetMono _ _ _ _ (en j) ((B.nested _ _ u _).2 _ hv)
+    exact (S.down j (a.params j) x t v ((B.nested _ _ h _).2 _ ht) r ⟨fit,old j v hv⟩).2
   · intro j le t ht
     obtain ⟨v,hv,r⟩ := cp j t ht
-    exact jointDown _ S.down jf j t v ((B.nested _ _ h _).2 _ ht) r (c j le v hv)
+    exact jointDown _ S.down jg j t v ((B.nested _ _ h _).2 _ ht) r
+      (keep j _ (c j (Nat.le_trans (en j) le) v hv))
 
 end Stage
 end Direct.Limits

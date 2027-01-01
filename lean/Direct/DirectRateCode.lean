@@ -26,17 +26,17 @@ def theta (x : Input) (n : ℕ) := threshold x.2.1 (values x) n
 def minimum (x : Input) (j r : ℕ) := r + 2 ^ count x j r
 /-- The precision of a binary cut is independent of the slot budget. -/
 def next (x : Input) (_i n k : ℕ) :=
-  max k n + 1 + 2 * points x (max k n + 1) + 1
+  max k n + 2 * points x (max k n + 1)
 def iter (x : Input) (i n k a : ℕ) : ℕ :=
   Nat.rec k (fun _ d => next x i n d) a
 def split (x : Input) (i n k l : ℕ) := iter x i n k (l-1)
 def power (x : Input) (j r q : ℕ) :=
-  split x j r q (Observation.fac (2 ^ count x j r))
+  iter x j r q (count x j r + 1)
 def rounds (x : Input) (j r k v : ℕ) :=
   layers (points x k) x.2.1 (theta x v) (2 ^ count x j r)
 def cover (x : Input) (j r k v q : ℕ) := iter x j r q (rounds x j r k v)
 def single (x : Input) (j r k v : ℕ) : ℕ :=
-  Nat.rec (cover x j r k 0 k)
+  Nat.rec (cover x j r k 0 (next x j r k))
     (fun t d => cover x j r k (t+1) (power x j r d)) v
 
 def oldMass (h : ℕ) (u : List ℕ) (i : ℕ) :=
@@ -89,30 +89,14 @@ theorem height_pr {a : X → ℕ} (ha : Primrec a) :
     Primrec fun x => Colour.height (a x) :=
   Primrec.nat_mul.comp (Primrec.const 3) ha
 
-theorem fac_pr : Primrec Observation.fac := by
-  have h : Primrec₂ (fun (_ : ℕ) (z : ℕ × ℕ) => (z.1+1)*z.2) :=
-    (Primrec.nat_mul.comp (Primrec.nat_add.comp (Primrec.fst.comp Primrec.snd)
-      (Primrec.const 1)) (Primrec.snd.comp Primrec.snd)).to₂
-  refine (Primrec.nat_rec' Primrec.id (Primrec.const 1) h).of_eq ?_
-  intro n
-  change Nat.rec (motive := fun _ => ℕ) 1 (fun i (d : ℕ) => (i+1)*d) n = _
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [Observation.fac, ← ih]
-
-theorem pieces_pr : Primrec pieces := by
-  have b := power_pr.comp (Primrec.const 2) (Primrec.id (α := ℕ))
-  exact Primrec.nat_add.comp (Primrec.nat_mul.comp Primrec.id
-    (Primrec.nat_add.comp (Primrec.nat_mul.comp (Primrec.const 2) b) (Primrec.const 1))) b
-
 theorem layers_pr {m h t b : X → ℕ}
     (a : Primrec m) (c : Primrec h) (d : Primrec t) (e : Primrec b) :
-    Primrec fun z => layers (m z) (h z) (t z) (b z) :=
-  Primrec.nat_mul.comp (height_pr (Primrec.nat_mul.comp a
+    Primrec fun z => layers (m z) (h z) (t z) (b z) := by
+  have H := height_pr (Primrec.nat_mul.comp (Primrec.nat_mul.comp a
     (power_pr.comp (Primrec.nat_add.comp d (Primrec.const 1))
-      (Primrec.nat_add.comp c (Primrec.const 1)))))
-    (Primrec.nat_max.comp (Primrec.const 1)
-      (Primrec.nat_sub.comp (pieces_pr.comp e) (Primrec.const 1)))
+      (Primrec.nat_add.comp c (Primrec.const 1)))) e)
+  exact Primrec.nat_mul.comp (Primrec.nat_add.comp H (Primrec.nat_mul.comp e
+    (Primrec.nat_add.comp H (Primrec.const 2)))) (Primrec.const 2)
 
 theorem oldMass_pr {h i : X → ℕ} {u : X → List ℕ}
     (a : Primrec h) (b : Primrec u) (c : Primrec i) :
@@ -183,9 +167,8 @@ theorem minimum_comp (a : Computable x) (b : Computable i) (c : Computable n) :
 theorem next_comp (a : Computable x) (i : X → ℕ) (c : Computable n) (d : Computable k) :
     Computable fun z => next (x z) (i z) (n z) (k z) := by
   have r := Primrec.nat_add.to_comp.comp (Primrec.nat_max.to_comp.comp d c) (const 1)
-  exact Primrec.nat_add.to_comp.comp
-    (Primrec.nat_add.to_comp.comp r (Primrec.nat_mul.to_comp.comp (const 2) (points_comp a r)))
-    (const 1)
+  exact Primrec.nat_add.to_comp.comp (Primrec.nat_max.to_comp.comp d c)
+    (Primrec.nat_mul.to_comp.comp (const 2) (points_comp a r))
 
 theorem iter_comp (a : Computable x) (_b : Computable i) (c : Computable n)
     (d : Computable k) (e : Computable l) :
@@ -200,16 +183,24 @@ theorem split_comp (a : Computable x) (b : Computable i) (c : Computable n)
 
 theorem power_comp (a : Computable x) (b : Computable i) (c : Computable n) (d : Computable k) :
     Computable fun z => power (x z) (i z) (n z) (k z) :=
-  split_comp a b c d (fac_pr.to_comp.comp (power_pr.to_comp.comp (const 2) (count_comp a b c)))
+  iter_comp a b c d (Primrec.nat_add.to_comp.comp (count_comp a b c) (const 1))
+
+private theorem natFour (f : ℕ → ℕ → ℕ → ℕ → ℕ)
+    (p : Primrec (fun w : ℕ × ℕ × ℕ × ℕ => f w.1 w.2.1 w.2.2.1 w.2.2.2))
+    {m h t u : X → ℕ}
+    (a : Computable m) (b : Computable h) (c : Computable t) (d : Computable u) :
+    Computable fun z => f (m z) (h z) (t z) (u z) :=
+  p.to_comp.comp (a.pair (b.pair (c.pair d)))
+
+private theorem layersC : Primrec (fun w : ℕ × ℕ × ℕ × ℕ => layers w.1 w.2.1 w.2.2.1 w.2.2.2) :=
+  layers_pr Primrec.fst (Primrec.fst.comp Primrec.snd) (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
+      (Primrec.snd.comp (Primrec.snd.comp Primrec.snd))
 
 theorem rounds_comp (a : Computable x) (b : Computable i) (c : Computable n)
     (d : Computable k) (e : Computable v) :
-    Computable fun z => rounds (x z) (i z) (n z) (k z) (v z) := by
-  have h : Primrec (fun w : ℕ × ℕ × ℕ × ℕ => layers w.1 w.2.1 w.2.2.1 w.2.2.2) :=
-    layers_pr Primrec.fst (Primrec.fst.comp Primrec.snd) (Primrec.fst.comp (Primrec.snd.comp Primrec.snd))
-      (Primrec.snd.comp (Primrec.snd.comp Primrec.snd))
-  exact h.to_comp.comp ((points_comp a d).pair ((fst.comp (snd.comp a)).pair
-    ((theta_comp a e).pair (power_pr.to_comp.comp (const 2) (count_comp a b c)))))
+    Computable fun z => rounds (x z) (i z) (n z) (k z) (v z) :=
+  natFour layers layersC (points_comp a d) (fst.comp (snd.comp a)) (theta_comp a e)
+    (power_pr.to_comp.comp (const 2) (count_comp a b c))
 
 theorem cover_comp (a : Computable x) (b : Computable i) (c : Computable n)
     (d : Computable k) (e : Computable v) (f : Computable q) :
@@ -220,7 +211,8 @@ theorem single_comp (a : Computable x) (b : Computable i) (c : Computable n)
     (d : Computable k) (e : Computable v) :
     Computable fun z => single (x z) (i z) (n z) (k z) (v z) :=
   Computable.nat_rec (h := fun z p => cover (x z) (i z) (n z) (k z) (p.1+1)
-    (power (x z) (i z) (n z) p.2)) e (cover_comp a b c d (const 0) d)
+    (power (x z) (i z) (n z) p.2)) e (cover_comp a b c d (const 0)
+      (next_comp a i c d))
     (cover_comp (a.comp fst) (b.comp fst) (c.comp fst) (d.comp fst)
       (Primrec.nat_add.to_comp.comp (fst.comp snd) (const 1))
       (power_comp (a.comp fst) (b.comp fst) (c.comp fst) (snd.comp snd))).to₂

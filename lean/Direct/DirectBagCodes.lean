@@ -15,7 +15,7 @@ def hit (l : LabelCode) (i t : ℕ) := (i,t) ∈ l
 def conv (c : Config) (i n : ℕ) (p q : ℕ → Prop) (t : ℕ) :=
   ∃ a ∈ shapes c i n, ∃ b ∈ shapes c i n, prodTest c.1 a b t ∧ p a ∧ q b
 def upCode (c : Config) (l : LabelCode) (i n t : ℕ) :=
-  ∃ a ∈ shapes c i n, hit l i a ∧ mapTest (Finite.ht c) n t a
+  ∃ a ∈ shapes c i n, hit l i a ∧ mapTest (Finite.ht c) t a
 def enlarge (c : Config) (T : SupplyTable) (l : LabelCode) (x i n : ℕ) :=
   let p := upCode c l i n
   conv c i (n+1) (conv c i (n+1) p (realCode c T i x)) p
@@ -53,13 +53,13 @@ theorem conv_ok (m : i ∈ low B.h)
 include H in
 theorem up_ok (m : i ∈ low B.h) (u : describes B f i n (hit l i) a)
     (bd : ∀ t, a.mem t → B.fits i n t) :
-    describes B f i (n+1) (upCode c l i n) (Bag.lift (B.fits i (n+1)) n a) := by
+    describes B f i (n+1) (upCode c l i n) (Bag.lift (B.fits i (n+1)) a) := by
   intro t ht
   have D := diagrams_spec H.base m n
   have j {w} (hw : B.fits i n w) :
-      mapTest (Finite.ht c) n (markTree B f B.h t) (markTree B f B.h w) ↔ into B.h (min · n) t w := by
+      mapTest (Finite.ht c) (markTree B f B.h t) (markTree B f B.h w) ↔ into B.h t w := by
     rw [show Finite.ht c = B.h from H.base.height.symm]
-    exact map_iff H.base.inj (fits_actual m ht) (fits_actual m hw) _
+    exact map_iff H.base.inj (fits_actual m ht) (fits_actual m hw)
   constructor
   · rintro ⟨_,y,g,h⟩
     obtain ⟨s,e,rfl⟩ := D.sound _ y

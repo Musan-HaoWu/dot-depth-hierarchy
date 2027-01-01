@@ -99,14 +99,14 @@ structure Slots (B : Limits) (V : Nat → View X (Letter M)) (k : Nat)
   prod : ∀ i a b c, Letter.mul B.h a b c → ∀ x y,
       (V i).sup k x a → (V i).sup k y b → (V i).sup k (x*y) c
   trunc : ∀ i d a b, B.legal B.h i (d+1) a → B.legal B.h i d b →
-    Letter.cmp (min · d) B.h a b → ∀ x, (V i).sup k x b → (V i).sup k x a
+    Letter.cmp B.h a b → ∀ x, (V i).sup k x b → (V i).sup k x a
 
 variable {V : Nat → View X (Letter M)} {k : Nat} {α : X → M}
 
 def data (s : B.Slots V k α) : TCS178.Data X Nat (Bag M B.h) where
   diag x i n := B.diag i n (α x)
   truth := B.truth V k
-  lift i d := Bag.lift (B.fits i (d+1)) d
+  lift i d := Bag.lift (B.fits i (d+1))
   diagMul x y i n := by rw [s.hom,B.diagMul]
   diagTrue x i n := by
     rintro t ⟨ft,st⟩
@@ -119,7 +119,7 @@ def data (s : B.Slots V k α) : TCS178.Data X Nat (Bag M B.h) where
     rintro t ⟨ft,u,⟨fu,hu⟩,m⟩
     exact ⟨ft,(V i).copy k (s.trunc i d) m
       (all_imp _ ft.2 (fun _ h => h.2)) (all_imp _ fu.2 (fun _ h => h.2)) x hu⟩
-  liftMono i d := Bag.liftMono _ _
+  liftMono i d := Bag.liftMono _
   liftMul i d := B.lift_product i d
 
 /-- Only the deterministic full expansion rule appears in this relation. -/
@@ -131,7 +131,7 @@ theorem true_label (s : B.Slots V k α) {n x f} (h : Joint s n x f) (i : Nat)
 
 theorem full (s : B.Slots V k α) {n x f} (h : Joint s n x f)
     (ix : TCS178.Idem x) (fi : ∀ i, TCS178.Idem (f i)) (j : Nat) :
-    let l := Bag.lift (B.fits j (n j+1)) (n j) (f j)
+    let l := Bag.lift (B.fits j (n j+1)) (f j)
     let q := B.truth V k x j (n j+1)
     Joint s (TCS178.inc n j) x (TCS178.put f j (l*q*l)) ∧
       l ≤ l*q*l ∧ TCS178.Idem (l*q*l) :=

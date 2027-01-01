@@ -38,7 +38,7 @@ theorem Maps.top {a b : Rose D} {r : D → D → Prop} (p : Shape.Maps r a b) :
   | root c _ => exact ⟨_,.self,c,.root c (by assumption)⟩
 
 def Represents (v : Node M) (l : Letter M) :=
-  v.image = l.image ∧ v.n = l.params
+  v.image = l.image ∧ ∀ j, l.params j ≤ v.n j
 
 /-- Match one skeleton node to a slot. Same-grade children can start at the
 same node; higher children independently choose an entry, allowing reuse. -/
@@ -54,28 +54,9 @@ theorem Read.below {x : Concrete M} {a b} (h : Read x a) (e : BelowNode a b) :
   obtain ⟨d,g,w⟩ := h
   exact ⟨d,g.trans e,w⟩
 
-def trim (c : Nat → Nat) : Concrete M → Concrete M
-  | .node v l => .node {v with n := fun j => c (v.n j)} (l.map (trim c))
-
-theorem trim_grade (c : Nat → Nat) (t : Concrete M) :
-    (trim c t).root.grade = t.root.grade := by cases t; rw [trim]; rfl
-
-theorem trim_id (t : Concrete M) : trim id t = t := by
-  cases t with
-  | node v cs =>
-    rw [trim]
-    have h : cs.map (trim id) = cs := List.map_congr_left (g := id)
-      (fun x m => trim_id x) |>.trans (List.map_id _)
-    rw [h]; rfl
-termination_by sizeOf t
-decreasing_by
-  have lt := List.sizeOf_lt_of_mem m
-  simp_wf; subst_vars; try simp only [Rose.node.sizeOf_spec]
-  omega
-
-theorem cmpReq {c : Nat → Nat} {d} {a b : Letter M} (h : Letter.cmp c d a b) :
-    a.image = b.image ∧ (∀ j, c (a.params j) = b.params j) ∧
-      ∀ j, Copy (into d c) (a.req j) (b.req j) := by
+theorem cmpReq {d} {a b : Letter M} (h : Letter.cmp d a b) :
+    a.image = b.image ∧ (∀ j, b.params j ≤ a.params j) ∧
+      ∀ j, Copy (into d) (a.req j) (b.req j) := by
   cases d with
   | zero => exact False.elim h
   | succ d =>
@@ -83,10 +64,10 @@ theorem cmpReq {c : Nat → Nat} {d} {a b : Letter M} (h : Letter.cmp c d a b) :
     refine ⟨h.1,h.2.1,?_⟩
     intro j x m
     obtain ⟨y,n,e⟩ := h.2.2 j x m
-    exact ⟨y,n,into_more c _ e⟩
+    exact ⟨y,n,into_more _ e⟩
 
-theorem Read.through {t : Concrete M} {a b : Dia M} {d} {c : Nat → Nat}
-    (h : Read t a) (e : into d c a b) : Read (trim c t) b := by
+theorem Read.through {t : Concrete M} {a b : Dia M} {d}
+    (h : Read t a) (e : into d a b) : Read t b := by
   cases t with
   | node v cs =>
     rw [Read] at h
@@ -94,11 +75,9 @@ theorem Read.through {t : Concrete M} {a b : Dia M} {d} {c : Nat → Nat}
     obtain ⟨r,g,co,mp⟩ := Maps.top (f.map e)
     obtain ⟨j,m,jl⟩ := co l lm
     obtain ⟨im',par',req⟩ := cmpReq jl
-    rw [trim,Read]
-    refine ⟨r,g,j,m,⟨im.trans im',funext (fun i => by simp only [par]; exact par' i)⟩,?_⟩
-    intro w mw
-    obtain ⟨x,mx,rfl⟩ := List.mem_map.mp mw
-    rw [trim_grade]
+    rw [Read]
+    refine ⟨r,g,j,m,⟨im.trans im',fun i => Nat.le_trans (par' i) (par i)⟩,?_⟩
+    intro x mx
     rcases sub _ mx with ⟨same,rd⟩|⟨lt,y,hy,rd⟩
     · exact .inl ⟨same,through rd mp⟩
     · obtain ⟨y',hy',p⟩ := req _ y hy
@@ -111,8 +90,8 @@ decreasing_by
     omega
 
 theorem Read.lift {t : Concrete M} {B : Limits} {i n} {f : Bag M B.h}
-    (h : ∃ d, (Bag.lift (B.fits i (n+1)) n f).mem d ∧ Read t d) :
-    ∃ d, f.mem d ∧ Read (trim (min · n) t) d := by
+    (h : ∃ d, (Bag.lift (B.fits i (n+1)) f).mem d ∧ Read t d) :
+    ∃ d, f.mem d ∧ Read t d := by
   obtain ⟨d,⟨_,u,m,e⟩,r⟩ := h
   exact ⟨u,m,r.through e⟩
 
@@ -176,8 +155,8 @@ theorem Read.product {t : Concrete M} {d x y : Dia M} {h} (r : Read t d) (e : pr
     obtain ⟨ls,rs,f,g1,g2⟩ := collect _ _ cs child
     have root : nodeMul left right v := ⟨rfl,rfl,rfl,rfl,u.trans im.symm⟩
     refine ⟨_,_,.node root (toGrove f),?_,?_⟩
-    · rw [Read]; exact ⟨a,ma,p,hp,⟨rfl,par.trans pn.symm⟩,g1⟩
-    · rw [Read]; exact ⟨b,mb,q,hq,⟨rfl,par.trans qn.symm⟩,g2⟩
+    · rw [Read]; exact ⟨a,ma,p,hp,⟨rfl,fun i => by rw [pn]; exact par i⟩,g1⟩
+    · rw [Read]; exact ⟨b,mb,q,hq,⟨rfl,fun i => by rw [qn]; exact par i⟩,g2⟩
 termination_by sizeOf t
 decreasing_by
   all_goals

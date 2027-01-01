@@ -1,34 +1,41 @@
 # Every Level of the Dot-Depth Hierarchy Is Decidable
 
-**v2** · [Paper (48 pages)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean 4 proofs](lean/) · [Verification log](lean/verification.log) · [v1 archive](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v1)
+**v3** · [Paper (32 pages)](paper/paper.pdf) · [LaTeX](paper/paper.tex) · [Lean 4 proofs](lean/) · [Verification log](lean/verification.log) · [v2 archive](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v2) · [v1 archive](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v1)
 
 **Authors**
 
 - [Hao Wu](https://musan-haowu.github.io/) ([ORCID](https://orcid.org/0000-0001-9368-4744)) — Institute of Science and Technology Austria (ISTA)
 - Liangran Zhao ([ORCID](https://orcid.org/0009-0006-4316-5528)) — School of Computer Science, Peking University (PKU)
 
-**Theorem.** Given a deterministic finite automaton over a finite nonempty alphabet and a nonnegative integer $h$, one can decide whether its language belongs to level $h$ of the dot-depth hierarchy.
+**Theorem.** Given a deterministic finite automaton and an integer or half-integer level of the dot-depth hierarchy, one can decide whether the language of the automaton belongs to that level. The algorithm also decides covering and separation. It works for concatenation hierarchies over any finite quotient-closed Boolean base given by finite tables.
 
-[TCS500 #178](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) asks for decidability at each fixed level. The [formal statement](lean/Definitions/hex_ec/hex_7f/Def_TCS500_A_Automata.lean#L66) is `AtlasA.TCS6561`. We also prove that a single machine decides membership when the level is part of the input.
+[TCS500 #178](https://vaclavrozhon.github.io/TCS500/index.html#TCS-6561) asks for decidability at each fixed integer level. The [formal statement](lean/Definitions/hex_ec/hex_7f/Def_TCS500_A_Automata.lean#L66) is `AtlasA.TCS6561`. We also prove that a single machine decides membership when the integer level is part of the input.
 
 > **AI disclosure**
->>
-> We used OpenAI Codex agents for much of the research, formalization and writing. We take responsibility for the paper. **We are still revising the manuscript to make the proofs easier to follow.**
+>
+> We used OpenAI Codex agents for much of the research, formalization and writing. We take responsibility for the paper and continue to review and revise it.
 
-## What changed in v2
+## What changed in v3
 
-The [earlier proof](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v1) uses tree certificates. This version constructs a finite quotient that works for every choice of accepting states. A certificate tells the algorithm when it can stop refining the quotient.
+[Version 2](https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v2) computed a finite quotient for all choices of accepting states at an integer level. In v3 we compute one finite model **before the tree query is given**. Each edge can require either preservation of positive tests in one direction or agreement in both directions. The level may change from edge to edge. Star-shaped trees already suffice for covering, separation and membership.
 
-[Section 3](paper/section/03-universal.tex) treats finite colored sets with several preorders. The universal tree theorem reduces inclusion of two families of finite trees to a single finite test. [Section 5](paper/section/05-realization.tex) gives two proofs of transfer. Repeating a chain of colors at the highest grade suffices for the decision procedure. Expanding a branching tree gives one common witness for every grade.
+We obtained our [original integer-level result](https://arxiv.org/abs/2612.46894v1) independently of Peng and Wu. This version gives a new proof of [their finite model theorem](https://hexagonmath.org/2612.12009v2) and adopts their separation of the row rules from the construction of the rows. [Section 1](paper/section/01-model.tex) details the relationship.
 
-| Proof | Fixed level | Level supplied as input |
-| --- | --- | --- |
-| [§5.7 Repeated chain](lean/Direct/V6ChainMachine.lean) | `TCS500.Atlas.TCS6561ByChain` | `DirectTests.Finite.uniformByChain` |
-| [§5.8 Common root](lean/Direct/DirectConclusion.lean) | `TCS500.Atlas.TCS6561` | `DirectTests.Finite.uniform_machine` |
+- [Section 3](paper/section/03-trees.tex) uses universal trees to handle both kinds of edges in a single query.
+- [Section 7](paper/section/07-lifting.tex) bounds the cost of splitting an entire tree by the heights of the two factor orders. [Appendix A](paper/section/sharpness.tex) shows that the bound is sharp under the abstract hypotheses.
+- [Section 8](paper/section/08-products.tex) uses binary cuts and idempotent powers to extend coverage from generators to products of arbitrary length.
+
+| Result | Lean theorem |
+| --- | --- |
+| Finite model over an arbitrary finite quotient-closed Boolean base | [`DirectTests.Finite.Query.arbitrary_base`](lean/Direct/V7Application.lean#L59) |
+| Membership at integer and half levels | [`DirectTests.Finite.membership`](lean/Direct/DirectConclusion.lean#L24) |
+| Covering at integer and half levels | [`DirectTests.Finite.covering`](lean/Direct/DirectConclusion.lean#L50) |
+| Integer level supplied as input | [`DirectTests.Finite.uniform_machine`](lean/Direct/DirectConclusion.lean#L103) |
+| TCS500 fixed-level statement | [`TCS500.Atlas.TCS6561`](lean/Direct/DirectConclusion.lean#L109) |
 
 ## The hierarchy
 
-Level zero distinguishes only the empty word ε from nonempty words. Each step applies polynomial closure followed by Boolean closure.
+Level zero distinguishes only the empty word ε from nonempty words. Polynomial closure gives the next half level. Boolean closure then gives the next integer level.
 
 <p align="center">
   DD<sub>0</sub>(<i>A</i>) = {∅, {ε}, <i>A</i><sup>+</sup>, <i>A</i><sup>∗</sup>}<br>
@@ -41,7 +48,7 @@ For example, over {<i>a</i>, <i>b</i>}, the language of words ending in <i>a</i>
 
 ## Reproduce the results
 
-From the repository root, compare the sources with the saved verification log and the paper.
+From the repository root, run the offline consistency check. It compares the Lean sources with the archived log and checks the paper, PDF and project files against their SHA-256 manifests.
 
 ```sh
 python3 -B lean/check.py --paper

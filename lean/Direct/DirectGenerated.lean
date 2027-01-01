@@ -29,8 +29,8 @@ def CoveredGenerators (n : Params) (q : Nat) :=
       (Idem ((S.seq m).eval w) → (∀ t, Idem (f t)) →
        L.Success n q w (put f i (G (data (L.actual m).laws) n' ((S.seq m).eval w) f i)))
 
-/-- Section 7.4. Use the induction hypothesis only to cover the generators. -/
-theorem coverGenerators {n : Params} {q : Nat} (kq : L.k ≤ q)
+/-- Use the induction hypothesis only to cover the generators. -/
+theorem coverGenerators {n : Params} {q : Nat} (kq : L.start ≤ q)
     (prior : L.Prior n q) : L.CoveredGenerators n q := by
   refine ⟨L.atomic n q kq,?_⟩
   intro m qm a i eq ij _ w f h

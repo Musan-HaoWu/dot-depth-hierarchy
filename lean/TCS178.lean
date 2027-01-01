@@ -7,6 +7,30 @@ The hypotheses of a lemma are part of its interface. No imported dot-depth
 decision theorem is used. See the accompanying check report for scope.
 -/
 set_option autoImplicit false
+namespace Direct.Words
+variable {A : Type}
+def join (a : Option A) (u v : List A) := u ++ (a.toList ++ v)
+
+/-- A cut of a product lies in one factor. An empty marker at the
+boundary may be assigned to either one. -/
+theorem locate {a : Option A} {x y u v : List A} (h : x++y = join a u v) :
+    (∃ t, x = join a u t ∧ v = t++y) ∨ ∃ t, y = join a t v ∧ u = x++t := by
+  rcases List.append_eq_append_iff.mp h with ⟨t,rfl,e⟩|⟨t,rfl,e⟩
+  · exact .inr ⟨t,e,rfl⟩
+  cases a with
+  | none => exact .inl ⟨t,rfl,e⟩
+  | some a =>
+    cases t with
+    | nil =>
+      simp only [List.append_nil,List.nil_append] at e ⊢
+      exact .inr ⟨[],e.symm,(List.append_nil _).symm⟩
+    | cons b t =>
+      change a :: v = b :: (t++y) at e
+      obtain ⟨rfl,rfl⟩ := List.cons.inj e
+      exact .inl ⟨t,rfl,rfl⟩
+
+end Direct.Words
+
 namespace TCS178
 
 universe u
@@ -214,48 +238,100 @@ structure Project (D : Data U I B) (E : Data V I B) where
 def Periodic (E : Data V I B) : Prop :=
   ∀ {n x b}, Joint E n x b → ∃ m : Nat, ∀ i, Idem (pp (b i) m)
 
+/-- A proof may ask for just a subfamily. In the insertion rule it
+suffices that each requested test can supply two consecutive copies.
+The generated tables above are a finite implementation of these rules. -/
+inductive Demand (D : Data U I B) : (I → Nat) → U → (I → B) → Prop where
+  | diag (n : I → Nat) (x : U) : Demand D n x (fun i => D.diag x i (n i))
+  | weaken {n : I → Nat} {x : U} {b c : I → B} : Demand D n x c → Below b c → Demand D n x b
+  | prod {n : I → Nat} {x y : U} {b c : I → B} : Demand D n x b → Demand D n y c →
+      Demand D n (x*y) (Times b c)
+  | reuse {n : I → Nat} {x : U} {b : I → B} (i : I) : Demand D n x b →
+      Demand D (inc n i) x (put b i (L D n b i))
+  | insert {n : I → Nat} {x : U} {b : I → B} (i : I) : Demand D n x b → Idem x →
+      Below b (Times b b) → Demand D (inc n i) x (put b i (G D n x b i))
+
+theorem Joint.demand (h : Joint D n x b) : Demand D n x b := by
+  induction h with
+  | diag => exact .diag _ _
+  | prod _ _ ih jh => exact .prod ih jh
+  | lift i _ ih => exact .reuse i ih
+  | @expand n x b i _ ix id ih =>
+    refine .insert i ih ix (fun j => ?_)
+    rw [Times,show b j*b j=b j from id j]
+    exact refl _
+
+/-- Self-splitting is preserved under taking any positive number of copies. -/
+theorem repeatBelow {a c : B} (a2 : a ≤ a*a) (h : a ≤ c) (m : Nat) :
+    a ≤ pp c m := by
+  induction m with
+  | zero => exact h
+  | succ m ih => exact trans a2 (mono ih h)
+
+/-- The finite table can always replace self-splitting by equality.
+This is the only conversion that needs a common power. -/
+theorem Demand.represent (fin : Periodic D) (h : Demand D n x b) :
+    ∃ c, Joint D n x c ∧ Below b c := by
+  induction h with
+  | diag n x => exact ⟨_,.diag _ _,fun _ => refl _⟩
+  | weaken _ le ih =>
+    obtain ⟨c,jc,bc⟩ := ih
+    exact ⟨c,jc,fun i => trans (le i) (bc i)⟩
+  | prod _ _ ih jh =>
+    obtain ⟨u,h,s⟩ := ih
+    obtain ⟨v,p,t⟩ := jh
+    exact ⟨_,.prod h p,fun i => mono (s i) (t i)⟩
+  | @reuse n x b i _ ih =>
+    obtain ⟨c,h,bc⟩ := ih
+    refine ⟨_,.lift i h,fun j => ?_⟩
+    by_cases e : j = i
+    · subst j
+      simp only [put,if_true,L]
+      exact D.liftMono i _ (bc i)
+    · simpa only [put,if_neg e] using bc j
+  | @insert n x b i _ ix id ih =>
+    obtain ⟨c,h,bc⟩ := ih
+    obtain ⟨m,hm⟩ := fin h
+    have p := jointPower h m
+    rw [ppIdem ix] at p
+    have sub (j) := repeatBelow (a := b j) (id j) (bc j) m
+    refine ⟨_,.expand i p ix hm,fun j => ?_⟩
+    by_cases e : j = i
+    · subst j
+      simp only [put,if_true,G,L]
+      exact fullMono (D.liftMono i _ (sub i)) (refl _)
+    · simpa only [put,if_neg e] using sub j
+
+theorem Demand.iff_table (fin : Periodic D) :
+    Demand D n x b ↔ ∃ c, Joint D n x c ∧ Below b c :=
+  ⟨Demand.represent fin,fun ⟨_,h,p⟩ => h.demand.weaken p⟩
+
+/-- Projection now keeps the exact requests, without an idempotent-power
+argument or a change to any unprojected coordinate. -/
+theorem Demand.project {E : Data V I B} (p : Project D E) (h : Demand D n x b) :
+    Demand E n (p.map x) b := by
+  induction h with
+  | diag n x => simpa only [p.diag] using (Demand.diag (D := E) n (p.map x))
+  | weaken _ le ih => exact ih.weaken le
+  | prod _ _ ih jh => rw [p.mul]; exact .prod ih jh
+  | @reuse n x b i _ ih =>
+    simpa only [L,p.lift] using (Demand.reuse i ih)
+  | @insert n x b i _ ix id ih =>
+    have ie : Idem (p.map x) := by
+      unfold Idem
+      rw [← p.mul,show x*x=x from ix]
+    refine (Demand.insert i ih ie id).weaken (fun j => ?_)
+    by_cases e : j = i
+    · subst j
+      simp only [put,if_true,G,L,p.lift]
+      exact fullMono (refl _) (p.truth x i _)
+    · simp only [put,if_neg e]
+      exact refl _
+
 theorem projectCover {E : Data V I B} (p : Project D E) (fin : Periodic E)
     (h : Joint D n x b) :
-    ∃ c, Joint E n (p.map x) c ∧ Below b c := by
-  induction h with
-  | diag n x =>
-    refine ⟨_, Joint.diag _ _, ?_⟩
-    intro i
-    simp only [p.diag]
-    exact refl _
-  | @prod n x y b c _ _ ih jh =>
-    obtain ⟨d,hd,bd⟩ := ih
-    obtain ⟨f,hf,cf⟩ := jh
-    rw [p.mul]
-    exact ⟨_, Joint.prod hd hf, fun i => mono (bd i) (cf i)⟩
-  | @lift n x b i _ ih =>
-    obtain ⟨c,hc,bc⟩ := ih
-    refine ⟨_, Joint.lift i hc, ?_⟩
-    intro j
-    by_cases e : j = i
-    · subst j
-      simp only [put, if_true, L, p.lift]
-      exact E.liftMono _ _ (bc i)
-    · simp only [put, if_neg e]; exact bc j
-  | @expand n x b i _ hx hb ih =>
-    obtain ⟨c,hc,bc⟩ := ih
-    obtain ⟨m,hm⟩ := fin hc
-    have he : Idem (p.map x) := by
-      unfold Idem
-      rw [← p.mul, show x*x=x from hx]
-    have hp := jointPower hc m
-    rw [ppIdem he] at hp
-    have bc' : Below b (fun j => pp (c j) m) :=
-      fun j => powerCover (hb j) (bc j) m
-    refine ⟨_, Joint.expand i hp he hm, ?_⟩
-    intro j
-    by_cases e : j = i
-    · subst j
-      simp only [put, if_true]
-      unfold G L
-      rw [p.lift]
-      exact fullMono (E.liftMono _ _ (bc' i)) (p.truth _ _ _)
-    · simp only [put, if_neg e]; exact bc' j
+    ∃ c, Joint E n (p.map x) c ∧ Below b c :=
+  (Demand.iff_table fin).mp (h.demand.project p)
 
 end Joint
 
@@ -363,188 +439,7 @@ theorem subsetsComplete (pool : List X) (p : X → Prop)
       exact ih p (fun y hy => (List.mem_cons.mp (hp y hy)).resolve_left
         (by intro e; subst y; exact hx hy))
 
--- Nonempty consecutive intervals [i,j) of a sequence.
-inductive Span [Sem B] (a : Nat → B) : Nat → Nat → B → Prop where
-  | one (i) : Span a i (i+1) (a i)
-  | more {i j x} : Span a i j x → Span a i (j+1) (x * a j)
-
-theorem spanJoin [Sem B] {a : Nat → B} {i j k : Nat} {x y : B}
-    (l : Span a i j x) (r : Span a j k y) : Span a i k (x*y) := by
-  induction r with
-  | one => exact .more l
-  | more _ ih => rw [← assoc]; exact .more ih
-
-def Suffix [Sem B] (a : Nat → B) (j : Nat) (x : B) :=
-  ∃ i, i < j ∧ Span a i j x
-
-theorem interval [Sem B] (pool : List B) (all : ∀ x, x ∈ pool) (a : Nat → B) :
-    ∃ i j x, i < j ∧ j ≤ 2^pool.length ∧ Span a i j x ∧ Idem x := by
-  obtain ⟨i,j,ij,hj,h⟩ := collide (subsets pool) (Suffix a)
-    (fun _ _ => subsetsComplete pool _ (fun x _ => all x))
-  rw [subsetsLength] at hj
-  have segment : ∀ n, i < n → ∃ x, Span a i n x := by
-    intro n hn
-    induction n with
-    | zero => omega
-    | succ n ih =>
-      by_cases he : n = i
-      · subst n; exact ⟨_, .one i⟩
-      · obtain ⟨x,hx⟩ := ih (by omega)
-        exact ⟨_,.more hx⟩
-  obtain ⟨x,hx⟩ := segment j ij
-  have powers (m : Nat) : Suffix a j (pp x m) := by
-    induction m with
-    | zero => exact ⟨i,ij,hx⟩
-    | succ m ih =>
-      rw [← h] at ih
-      obtain ⟨k,hk,hs⟩ := ih
-      exact ⟨k,by omega,spanJoin hs hx⟩
-  obtain ⟨m,hm⟩ := finiteIdem pool all x
-  obtain ⟨k,hk,hs⟩ := powers m
-  exact ⟨k,j,_,hk,hj,hs,hm⟩
 end Finite
-
-section Partition
-variable [Sem B]
-
-/-- Lemma 7.4. Both nonempty ends have length at most s. Only a nonempty middle costs a piece. -/
-inductive Layout (s : Nat) (a : Nat → B) : Nat → Nat → Nat → Prop where
-  | plain {i j} : i ≤ j → Layout s a i j (j-i)
-  | block {i j k l x} : i < j → j ≤ k → k < l → j-i ≤ s → l-k ≤ s →
-      Span a i j x → Span a k l x → Idem x →
-      Layout s a i l ((j-i)+(if j=k then 0 else 1)+(l-k))
-  | cat {i j k m n} : Layout s a i j m → Layout s a j k n → Layout s a i k (m+n)
-
-theorem Layout.ordered {s : Nat} {a : Nat → B} {i j n : Nat} (p : Layout s a i j n) :
-    i ≤ j := by
-  induction p with
-  | plain h => exact h
-  | block => omega
-  | cat => omega
-
-theorem shifted {a : Nat → B} {i j x} (k : Nat)
-    (h : Span (fun n => a (k+n)) i j x) : Span a (k+i) (k+j) x := by
-  induction h with
-  | one => exact .one _
-  | more _ ih => exact .more ih
-
-theorem lastIndex (P : Nat → Prop) (l u : Nat) (lu : l ≤ u) (pl : P l) :
-    ∃ j, l ≤ j ∧ j ≤ u ∧ P j ∧ ∀ k, j < k → k ≤ u → ¬P k := by
-  classical
-  induction u with
-  | zero => exact ⟨l,by omega,lu,pl,by intros; omega⟩
-  | succ u ih =>
-    by_cases h : P (u+1)
-    · exact ⟨u+1,lu,by omega,h,by intros; omega⟩
-    · have lt : l ≤ u := by
-        by_cases e : l = u+1
-        · subst l; contradiction
-        · omega
-      obtain ⟨j,lj,ju,pj,m⟩ := ih lt
-      refine ⟨j,lj,by omega,pj,?_⟩
-      intro k jk ku
-      by_cases e : k = u+1
-      · exact e ▸ h
-      · exact m _ jk (by omega)
-
-/-! # Two short ends around a long interval (Section 7)
-
-We use half-open intervals. After marking a short idempotent interval
-in the first s entries, we choose its last disjoint short copy (if any).
-This avoids introducing a partition into full groups of s entries.
-Removing the common product from the remaining pool justifies the
-same count as in the grouped argument. No neutral element is needed.
--/
-
-namespace Blocks
-/-- Every plain interval is a sequence of single entries. Each block
-retains two nonempty ends with equal idempotent product and counts its
-strictly nonempty intervening interval as one piece. -/
-inductive Partition (s : Nat) (a : Nat → B) : Nat → Nat → Nat → Prop where
-  | plain {i j} : i ≤ j → Partition s a i j (j-i)
-  | block {i j k l x} : i < j → j < k → k < l → j-i ≤ s → l-k ≤ s →
-      Span a i j x → Span a k l x → Idem x →
-      Partition s a i l ((j-i)+1+(l-k))
-  | cat {i j k m n} : Partition s a i j m → Partition s a j k n →
-      Partition s a i k (m+n)
-
-/-- These partitions work without changing the existing product lemmas. -/
-theorem Partition.asLayout {s : Nat} {a : Nat → B} {i j n}
-    (p : Partition s a i j n) : Layout s a i j n := by
-  induction p with
-  | plain le => exact .plain le
-  | block ij jk kl l r f g e =>
-    simpa only [if_neg (Nat.ne_of_lt jk)] using
-      Layout.block ij (Nat.le_of_lt jk) kl l r f g e
-  | cat _ _ h k => exact .cat h k
-
-private theorem pieces (s : Nat) (a : Nat → B)
-    (find : ∀ l, ∃ i j x, l ≤ i ∧ i < j ∧ j ≤ l+s ∧ Span a i j x ∧ Idem x)
-    (u l : Nat) (lu : l ≤ u) (live : List B)
-    (avail : ∀ i j x, l ≤ i → i < j → j ≤ u → j ≤ i+s →
-      Span a i j x → Idem x → x ∈ live) :
-    ∃ m, Partition s a l u m ∧ m ≤ live.length*(2*s+1)+s := by
-  classical
-  by_cases small : u < l+s
-  · exact ⟨_, .plain lu, by omega⟩
-  obtain ⟨i,j,x,li,ij,js,hx,idem⟩ := find l
-  have member := avail i j x li ij (by omega) (by omega) hx idem
-  let P := fun t => t = j ∨ ∃ k, j ≤ k ∧ k < t ∧ t ≤ k+s ∧ Span a k t x
-  obtain ⟨t,jt,tu,pt,mx⟩ := lastIndex P j u (by omega) (.inl rfl)
-  -- Include the initial singles in the first s pieces, not as a separate group.
-  have left : ∃ n, Partition s a l t n ∧ n ≤ 2*s+1 := by
-    rcases pt with eq | ⟨k,jk,kt,ks,hk⟩
-    · exact ⟨_, .plain (by omega),by omega⟩
-    by_cases gap : j < k
-    · exact ⟨_, .cat (.plain li) (.block ij gap kt (by omega) (by omega) hx hk idem),
-        by omega⟩
-    -- The two marks touch. Keep every entry single.
-    exact ⟨_, .plain (by omega),by omega⟩
-  have next : ∀ i' j' y, t ≤ i' → i' < j' → j' ≤ u → j' ≤ i'+s →
-      Span a i' j' y → Idem y → y ∈ live.erase x := by
-    intro i' j' y ti' ij' ju' js' h' hy
-    have ne : y ≠ x := by
-      intro e
-      subst y
-      exact mx j' (by omega) ju' (.inr ⟨i',by omega,ij',js',h'⟩)
-    exact (List.mem_erase_of_ne ne).mpr (avail _ _ _ (by omega) ij' ju' js' h' hy)
-  have hl : (live.erase x).length + 1 = live.length := by
-    have hp := List.length_pos_of_mem member
-    rw [List.length_erase_of_mem member]
-    omega
-  obtain ⟨n,hn,bn⟩ := left
-  obtain ⟨m,hm,bm⟩ := pieces s a find u t tu (live.erase x) next
-  refine ⟨_, .cat hn hm, ?_⟩
-  rw [← hl,Nat.succ_mul]
-  omega
-termination_by live.length
-decreasing_by omega
-
-def bound (b : Nat) := b * (2 * 2^b + 1) + 2^b
-
-/-- Bounded decomposition into blocks. A duplicate-free enumeration
-gives b equal to the cardinality of the semigroup. -/
-theorem partition (pool : List B) (all : ∀ x, x ∈ pool) (a : Nat → B) (u : Nat) :
-    ∃ m, Partition (2^pool.length) a 0 u m ∧ m ≤ bound pool.length := by
-  refine pieces (2^pool.length) a ?_ u 0 (Nat.zero_le _) pool
-    (fun _ _ x _ _ _ _ _ _ => all x)
-  intro l
-  obtain ⟨i,j,x,ij,b,h,e⟩ := interval pool all (fun n => a (l+n))
-  exact ⟨l+i,l+j,x,by omega,by omega,by omega,shifted l h,e⟩
-
-theorem partitionLayout (pool : List B) (all : ∀ x, x ∈ pool) (a : Nat → B) (u : Nat) :
-    ∃ m, Layout (2^pool.length) a 0 u m ∧ m ≤ bound pool.length := by
-  obtain ⟨m,p,h⟩ := partition pool all a u
-  exact ⟨m,p.asLayout,h⟩
-
-end Blocks
-
-def limit (pool : List B) := Blocks.bound pool.length
-
-theorem partition (pool : List B) (all : ∀ x, x ∈ pool) (a : Nat → B) (u : Nat) :
-    ∃ m, Layout (2^pool.length) a 0 u m ∧ m ≤ limit pool :=
-  Blocks.partitionLayout pool all a u
-end Partition
 
 section Coverage
 variable {Y W : Type} [Sem U] [OrdSem Y] [OrdSem B] [Sem W]
@@ -586,216 +481,6 @@ theorem oldPower (he : Idem e) (hb : Idem b) (hf : Idem f)
     | succ _ ih => rw [pp]; simpa only [show e*e=e from he,show f*f=f from hf] using M.mul ih hc
   exact ⟨_, M.expand (h m) he hm hf, powerCover hb bc m⟩
 
--- A compressed product records exactly the number of nonempty pieces.
-inductive Pieces (a : Nat → B) (q : B) : Nat → Nat → Nat → B → Prop where
-  | single (i) : Pieces a q i (i+1) 1 (a i)
-  | hole {i j} : i < j → Pieces a q i j 1 q
-  | enlarge {i j n x y} : Pieces a q i j n x → x ≤ y → Pieces a q i j n y
-  | join {i j k m n f g} : Pieces a q i j m f → Pieces a q j k n g →
-      Pieces a q i k (m+n) (f*g)
-
-variable {a : Nat → B} {i j k n : Nat}
-
-theorem piecesPos {q : B} (h : Pieces a q i j n f) : i < j ∧ 0 < n := by
-  induction h with
-  | single => omega
-  | hole => omega
-  | enlarge => assumption
-  | join => omega
-
-theorem spanPieces (h : Span a i j f) (q : B) : Pieces a q i j (j-i) f := by
-  induction h with
-  | one => simp only [Nat.add_sub_cancel_left]; exact .single _
-  | @more j x _ ih =>
-    have h := piecesPos ih
-    rw [show j+1-i=j-i+1 by omega]
-    exact .join ih (.single _)
-
-theorem spanReady (he : Idem e) (hb : Idem b) (h : Span a i j f)
-    (r : ∀ t, i ≤ t → t < j → Ready M e b (a t)) : Ready M e b f := by
-  induction h with
-  | one => exact r _ (by omega) (by omega)
-  | @more j x h ih =>
-    have hlt := (piecesPos (spanPieces h x)).1
-    exact readySame he hb (ih (fun t l u => r t l (by omega))) (r j (by omega) (by omega))
-
--- Evidence of coverage by at most n compressed pieces. Empty ranges use no unit.
-def Packed (M : Target U Y B) (e : U) (b : Y) (a : Nat → B) (i j n : Nat) :=
-  i = j ∨ ∃ m f, m ≤ n ∧ Pieces a (M.Q e) i j m f ∧ Ready M e b f
-
-theorem packJoin {m : Nat} (he : Idem e) (hb : Idem b)
-    (l : Packed M e b a i j m) (r : Packed M e b a j k n) :
-    Packed M e b a i k (m+n) := by
-  rcases l with eq|⟨s,x,hs,hx,rx⟩
-  · subst i
-    rcases r with eq|⟨t,y,ht,hy,ry⟩
-    · exact .inl eq
-    · exact .inr ⟨_,_,by exact Nat.le_trans ht (by omega),hy,ry⟩
-  rcases r with eq|⟨t,y,ht,hy,ry⟩
-  · subst k
-    exact .inr ⟨s,x,by omega,hx,rx⟩
-  exact .inr ⟨s+t,x*y,by omega,.join hx hy,readySame he hb rx ry⟩
-
-theorem packPlain (he : Idem e) (hb : Idem b) (le : i ≤ j)
-    (r : ∀ t, i ≤ t → t < j → Ready M e b (a t)) : Packed M e b a i j (j-i) := by
-  induction j with
-  | zero => exact .inl (by omega)
-  | succ j ih =>
-    by_cases h : i = j+1
-    · exact .inl h
-    rw [show j+1-i=j-i+1 by omega]
-    exact packJoin he hb (ih (by omega) (fun t l u => r t l (by omega)))
-      (.inr ⟨1,_,by omega,.single j,r j (by omega) (by omega)⟩)
-
-theorem packLayout {s : Nat} (he : Idem e) (hb : Idem b) (h : Layout s a i j n)
-    (r : ∀ t, i ≤ t → t < j → Ready M e b (a t)) : Packed M e b a i j n := by
-  induction h with
-  | plain le => exact packPlain he hb le r
-  | cat l u ih jh =>
-    have := l.ordered
-    have := u.ordered
-    exact packJoin he hb (ih (fun t lo hi => r t lo (by omega)))
-      (jh (fun t lo hi => r t (by omega) hi))
-  | @block i j k l x ij jk kl _ _ left right hx =>
-    have ready := spanReady he hb left (M := M) (fun t lo hi => r t lo (by omega))
-    have pl := spanPieces left (M.Q e)
-    have pr := spanPieces right (M.Q e)
-    have block := oldPower he hb hx ready
-    by_cases eq : j = k
-    · subst k
-      -- With an empty middle, x*x = x*x*x ≤ x*Q(e)*x.
-      have le : x*x ≤ x*M.Q e*x := by
-        obtain ⟨_,r',_⟩ := ready
-        have z := mono (mono (refl x) (M.sound r')) (refl x)
-        rwa [show x*x=x from hx] at z
-      exact .inr ⟨j-i+(l-j),_,by simp,.enlarge (.join pl pr) le,block⟩
-    · exact .inr ⟨j-i+1+(l-k),_,by simp [eq],.join (.join pl (.hole (by omega))) pr,block⟩
-
--- W is the input at fixed precision p, including the original label.
--- Level t means t applications of the binary splitting bound starting at t0.
--- The cap prevents using a precision above p.
-structure Input (M : Target U Y B) (W : Type) [Sem W] where
-  word : W → U
-  old : W → Y
-  wordMul (x y) : word (x*y) = word x * word y
-  oldMul (x y) : old (x*y) = old x * old y
-  demand : Nat → W → B
-  cap : Nat
-  lower {i j : Nat} : i ≤ j → j ≤ cap → ∀ w, demand j w ≤ demand i w
-  base (w) : demand 0 w ≤ M.Q (word w)
-  splitMany {t d} : d ≤ cap → ∀ xs : List W, t + xs.length ≤ d → ∀ z,
-    demand d (xs.foldr (· * ·) z) ≤ (xs.map (demand t)).foldr (· * ·) (demand t z)
-  split {t} : t+1 ≤ cap → ∀ x y, demand (t+1) (x*y) ≤ demand t x * demand t y
-
-variable {D : Input M W}
-def Covered (D : Input M W) (t : Nat) (w : W) : Prop :=
-  ∃ f, Ready M (D.word w) (D.old w) f ∧ D.demand t w ≤ f
-
--- Half-open ranges in a homogeneous node. Only nonempty ranges matter.
-structure Ranges (D : Input M W) (e : U) (b : Y) (u : Nat) where
-  val : Nat → Nat → W
-  cat {i j k : Nat} : i < j → j < k → k ≤ u → val i k = val i j * val j k
-  word {i j : Nat} : i < j → j ≤ u → D.word (val i j) = e
-  old {i j : Nat} : i < j → j ≤ u → D.old (val i j) = b
-
-theorem foldPieces {Z : Type} [Sem Z] (xs ys : List Z) (x y : Z) :
-    (xs ++ x :: ys).foldr (· * ·) y = xs.foldr (· * ·) x * ys.foldr (· * ·) y := by
-  induction xs with
-  | nil => rfl
-  | cons a xs ih => simp only [List.cons_append,List.foldr_cons,ih,Sem.assoc]
-
-/-- Flatten the layout at the children's threshold. Every nonempty middle
-is a single piece. No precision is consumed at concatenations. -/
-theorem listPieces {u t : Nat} (R : Ranges D e b u)
-    (single : ∀ z, z < u → D.demand t (R.val z (z+1)) ≤ a z)
-    (p : Pieces a (M.Q e) i j n f) (ju : j ≤ u) (cap : t ≤ D.cap) :
-    ∃ (xs : List W) (z : W), xs.length + 1 = n ∧ R.val i j = xs.foldr (· * ·) z ∧
-      (xs.map (D.demand t)).foldr (· * ·) (D.demand t z) ≤ f := by
-  induction p with
-  | single i => exact ⟨[],_,rfl,rfl,single i ju⟩
-  | @hole i j ij =>
-    have h := trans (D.lower (Nat.zero_le _) cap _) (D.base (R.val i j))
-    rw [R.word ij ju] at h
-    exact ⟨[],_,rfl,rfl,h⟩
-  | enlarge _ le ih =>
-    obtain ⟨xs,z,len,val,h⟩ := ih ju
-    exact ⟨xs,z,len,val,trans h le⟩
-  | @join i j k m n x y l r ih jh =>
-    have h1 := piecesPos l
-    have h2 := piecesPos r
-    obtain ⟨xs,s,ls,vs,ds⟩ := ih (by omega)
-    obtain ⟨ys,z,lz,vz,dz⟩ := jh ju
-    refine ⟨xs ++ s :: ys,z,?_,?_,?_⟩
-    · rw [List.length_append,List.length_cons]; omega
-    · rw [foldPieces,R.cat h1.1 h2.1 ju,vs,vz]
-    · rw [List.map_append,List.map_cons,foldPieces]
-      exact mono ds dz
-
-/-- One application of bounded splitting to the entire nonempty list. -/
-theorem piecesBound {u t d : Nat} (R : Ranges D e b u)
-    (single : ∀ z, z < u → D.demand t (R.val z (z+1)) ≤ a z)
-    (p : Pieces a (M.Q e) i j n f) (ju : j ≤ u)
-    (room : t+n ≤ d+1) (cap : d ≤ D.cap) : D.demand d (R.val i j) ≤ f := by
-  have := (piecesPos p).2
-  obtain ⟨xs,z,len,val,h⟩ := listPieces R single p ju (by omega)
-  rw [val]
-  exact trans (D.splitMany (t := t) cap xs (by omega) z) h
-
-def stride (M : Target U Y B) := max 1 (limit M.pool - 1)
-
-theorem manyCover {u t : Nat} (he : Idem e) (hb : Idem b)
-    (R : Ranges D e b u) (hu : 0 < u)
-    (children : ∀ i, i < u → Covered D t (R.val i (i+1)))
-    (cap : t + stride M ≤ D.cap) : Covered D (t + stride M) (R.val 0 u) := by
-  classical
-  have choices : ∀ i, ∃ f, i < u → Ready M e b f ∧ D.demand t (R.val i (i+1)) ≤ f := by
-    intro i
-    by_cases h : i < u
-    · obtain ⟨f,rf,df⟩ := children i h
-      rw [R.word (by omega) h, R.old (by omega) h] at rf
-      exact ⟨_,fun _ => ⟨rf,df⟩⟩
-    · exact ⟨M.Q e,fun hu' => False.elim (h hu')⟩
-  let a := fun i => Classical.choose (choices i)
-  have ha : ∀ i, i < u → Ready M e b (a i) ∧ D.demand t (R.val i (i+1)) ≤ a i :=
-    fun i => Classical.choose_spec (choices i)
-  obtain ⟨n,layout,bound⟩ := partition M.pool M.all a u
-  rcases packLayout he hb layout (M := M) (fun i _ hi => (ha i hi).1) with eq|⟨m,f,mn,p,r⟩
-  · omega
-  refine ⟨f,?_,?_⟩
-  · rw [R.word hu (Nat.le_refl _),R.old hu (Nat.le_refl _)]
-    exact r
-  · exact piecesBound R (fun i hi => (ha i hi).2) p (Nat.le_refl _)
-      (by unfold stride; omega) cap
-
--- Simon's theorem supplies a tree. Only the *original* colors occur here.
-inductive Forest (D : Input M W) (gen : W → Prop) : Nat → W → Prop where
-  | leaf {h w} : gen w → Forest D gen h w
-  | two {h x y} : Forest D gen h x → Forest D gen h y → Forest D gen (h+1) (x*y)
-  | many {h e b u} (R : Ranges D e b u) : 3 ≤ u → Idem e → Idem b →
-      (∀ i, i < u → Forest D gen h (R.val i (i+1))) → Forest D gen (h+1) (R.val 0 u)
-
-theorem uniformCover {gen : W → Prop}
-    (leaves : ∀ w, gen w → Covered D 0 w)
-    {h : Nat} {w : W} (tree : Forest D gen h w) (cap : h * stride M ≤ D.cap) :
-    Covered D (h * stride M) w := by
-  induction tree with
-  | @leaf h w hw =>
-    obtain ⟨f,rf,df⟩ := leaves w hw
-    exact ⟨f,rf, trans (D.lower (Nat.zero_le _) cap w) df⟩
-  | @two h x y _ _ ih jh =>
-    rw [Nat.succ_mul] at cap ⊢
-    have hc : h * stride M ≤ D.cap := by omega
-    obtain ⟨f,rf,df⟩ := ih hc
-    obtain ⟨g,rg,dg⟩ := jh hc
-    have hs : h * stride M + 1 ≤ h * stride M + stride M :=
-      Nat.add_le_add_left (Nat.le_max_left 1 _) _
-    refine ⟨f*g,?_,?_⟩
-    · rw [D.wordMul,D.oldMul]
-      exact readyMul rf rg
-    · exact trans (D.lower hs cap _) (trans (D.split (Nat.le_trans hs cap) x y) (mono df dg))
-  | @many h e b u R hu he hb _ ih =>
-    rw [Nat.succ_mul] at cap ⊢
-    exact manyCover he hb R (by omega) (fun i hi => ih i hi (by omega)) cap
 end Coverage
 
 section Rank
@@ -991,42 +676,48 @@ structure Words (A U : Type) [Sem U] where
   onto (u) : ∃ w, val w = u
 
 def Cuts (D : Data U I B) (W : Words A U) (n : I → Nat) (w : List A) (f : I → B) :=
-  ∀ a b, w = a++b → ∃ l r, Joint D n (W.val a) l ∧ Joint D n (W.val b) r ∧
-    Below f (Times l r)
+  ∀ (o : Option A) a b, w = Direct.Words.join o a b →
+    ∃ l r, Joint D n (W.val a) l ∧ Joint D n (W.val b) r ∧
+      Below f (fun i => l i * D.diag (W.val o.toList) i (n i) * r i)
 
 variable {W : Words A U} {s t : List A}
 
--- The cut may lie on either side, including at the common boundary.
+/-- The letter, or the boundary in the unmarked case, lies in a single factor. -/
 theorem glue {l r c d : I → B} (cs : Cuts D W n s l) (ct : Cuts D W n t r)
     (left : Joint D n (W.val s) c) (right : Joint D n (W.val t) d)
     (one : Below f (Times l d)) (two : Below f (Times c r)) :
     Cuts D W n (s++t) f := by
-  intro a b e
-  rcases List.append_eq_append_iff.mp e with ⟨u,rfl,rfl⟩ | ⟨u,rfl,rfl⟩
-  · obtain ⟨p,q,hp,hq,pq⟩ := ct u b rfl
-    rw [W.cat]
-    refine ⟨_,_,.prod left hp,hq,?_⟩
-    intro i
-    simp only [Times,assoc]
-    exact trans (two i) (mono (refl _) (pq i))
-  · obtain ⟨p,q,hp,hq,pq⟩ := cs a u rfl
+  intro o a b e
+  rcases Direct.Words.locate e with ⟨u,rfl,rfl⟩ | ⟨u,rfl,rfl⟩
+  · obtain ⟨p,q,hp,hq,pq⟩ := cs o a u rfl
     rw [W.cat]
     refine ⟨_,_,hp,.prod hq right,?_⟩
     intro i
     simp only [Times,← assoc]
     exact trans (one i) (mono (pq i) (refl _))
+  · obtain ⟨p,q,hp,hq,pq⟩ := ct o u b rfl
+    rw [W.cat]
+    refine ⟨_,_,.prod left hp,hq,?_⟩
+    intro i
+    simp only [Times]
+    rw [assoc (c i) (p i),assoc (c i)]
+    exact trans (two i) (mono (refl _) (pq i))
+
+variable (diagUp : ∀ x i k, D.lift i k (D.diag x i k) ≤ D.diag x i (k+1))
+include diagUp
 
 theorem liftCuts (i : I) (cs : Cuts D W n s f) :
     Cuts D W (inc n i) s (put f i (L D n f i)) := by
-  intro a b e
-  obtain ⟨p,q,hp,hq,pq⟩ := cs a b e
+  intro o a b e
+  obtain ⟨p,q,hp,hq,pq⟩ := cs o a b e
   refine ⟨_,_,.lift i hp,.lift i hq,?_⟩
   intro j
   by_cases eq : j = i
   · subst j
-    simp only [Times,put,if_true,L]
-    exact trans (D.liftMono _ _ (pq i)) (D.liftMul _ _ _ _)
-  · simp only [Times,put,if_neg eq]; exact pq j
+    simp only [inc,put,if_true,L]
+    refine trans (D.liftMono _ _ (pq i)) (trans (D.liftMul _ _ _ _) (mono ?_ (refl _)))
+    exact trans (D.liftMul _ _ _ _) (mono (refl _) (diagUp _ _ _))
+  · simp only [inc,put,if_neg eq]; exact pq j
 
 theorem allCuts (W : Words A U) (h : Joint D n x f) :
     ∃ w, W.val w = x ∧ Cuts D W n w f := by
@@ -1034,10 +725,10 @@ theorem allCuts (W : Words A U) (h : Joint D n x f) :
   | diag n x =>
     obtain ⟨w,rfl⟩ := W.onto x
     refine ⟨w,rfl,?_⟩
-    rintro a b rfl
+    rintro o a b rfl
     refine ⟨_,_,.diag _ _,.diag _ _,?_⟩
     intro i
-    simp only [W.cat, D.diagMul, Times]
+    simp only [Direct.Words.join,W.cat,D.diagMul,assoc]
     exact refl _
   | prod h k ih jh =>
     obtain ⟨s,rfl,cs⟩ := ih
@@ -1045,11 +736,11 @@ theorem allCuts (W : Words A U) (h : Joint D n x f) :
     exact ⟨s++t,W.cat s t,glue cs ct h k (fun _ => refl _) (fun _ => refl _)⟩
   | lift i _ ih =>
     obtain ⟨w,hw,cs⟩ := ih
-    exact ⟨w,hw,liftCuts i cs⟩
+    exact ⟨w,hw,liftCuts diagUp i cs⟩
   | @expand n x b i h hx hb ih =>
     obtain ⟨w,rfl,cs⟩ := ih
     have ex := Joint.expand i h hx hb
-    have cl := liftCuts i cs
+    have cl := liftCuts diagUp i cs
     have ll : L D n b i ≤ L D n b i * L D n b i := by
       have eq := D.liftMul i (n i) (b i) (b i)
       rw [show b i * b i = b i from hb i] at eq
@@ -1072,22 +763,23 @@ theorem allCuts (W : Words A U) (h : Joint D n x f) :
       · simp only [Times,put,if_neg e,show b j * b j = b j from hb j]
         exact refl _
 
--- The fiber condition is exactly the one-step precision dependency.
+/-- A single loss in precision realizes either kind of joint cut.
+The middle coordinate is the diagonal of the marker, even inside expansion. -/
 theorem jointSplit {E : Data V I B} (W : Words A U) (p : Project D E)
-    (fin : Periodic E) (u v : U)
-    (fiber : ∀ w, W.val w = u*v → ∃ a b, w = a++b ∧
+    (fin : Periodic E) (o : Option A) (u v : U)
+    (fiber : ∀ w, W.val w = u*W.val o.toList*v → ∃ a b, w = Direct.Words.join o a b ∧
       p.map (W.val a) = p.map u ∧ p.map (W.val b) = p.map v)
-    (h : Joint D n (u*v) f) :
+    (h : Joint D n (u*W.val o.toList*v) f) :
     ∃ l r, Joint E n (p.map u) l ∧ Joint E n (p.map v) r ∧
-      Below f (Times l r) := by
-  obtain ⟨w,hw,cs⟩ := allCuts W h
+      Below f (fun i => l i * D.diag (W.val o.toList) i (n i) * r i) := by
+  obtain ⟨w,hw,cs⟩ := allCuts diagUp W h
   obtain ⟨a,b,e,ha,hb⟩ := fiber w hw
-  obtain ⟨s,t,hs,ht,st⟩ := cs a b e
+  obtain ⟨s,t,hs,ht,st⟩ := cs o a b e
   obtain ⟨l,hl,sl⟩ := projectCover p fin hs
   obtain ⟨r,hr,tr⟩ := projectCover p fin ht
   rw [ha] at hl
   rw [hb] at hr
-  exact ⟨l,r,hl,hr,fun i => trans (st i) (mono (sl i) (tr i))⟩
+  exact ⟨l,r,hl,hr,fun i => trans (st i) (mono (mono (sl i) (refl _)) (tr i))⟩
 end Cuts
 
 section Insertion
@@ -1132,27 +824,11 @@ end TCS178
 #print axioms TCS178.finiteVectors
 #print axioms TCS178.subsetsLength
 #print axioms TCS178.subsetsComplete
-#print axioms TCS178.spanJoin
-#print axioms TCS178.interval
-#print axioms TCS178.Layout.ordered
-#print axioms TCS178.shifted
-#print axioms TCS178.lastIndex
-#print axioms TCS178.Blocks.partition
-#print axioms TCS178.partition
+#print axioms TCS178.Demand.iff_table
+#print axioms TCS178.Demand.project
 #print axioms TCS178.readyMul
 #print axioms TCS178.readySame
 #print axioms TCS178.oldPower
-#print axioms TCS178.piecesPos
-#print axioms TCS178.spanPieces
-#print axioms TCS178.spanReady
-#print axioms TCS178.packJoin
-#print axioms TCS178.packPlain
-#print axioms TCS178.packLayout
-#print axioms TCS178.foldPieces
-#print axioms TCS178.listPieces
-#print axioms TCS178.piecesBound
-#print axioms TCS178.manyCover
-#print axioms TCS178.uniformCover
 #print axioms TCS178.inIdeal
 #print axioms TCS178.idealUnique
 #print axioms TCS178.rankBounds

@@ -9,11 +9,23 @@ theorem allTrue (t : Dia M) : t.All (fun _ => True) := by
   | nil => simp [Every]
   | cons a l h t => simp only [Every,List.forall_mem_cons]; exact ⟨h,t⟩
 
-theorem into_more (c : Nat → Nat) (d : Nat) {a b : Dia M} (h : into d c a b) :
-    into (d+1) c a b :=
+theorem into_more (d : Nat) {a b : Dia M} (h : into d a b) :
+    into (d+1) a b :=
   mapsTree (P := fun _ => True) (fun _ _ _ e x hx => by
     obtain ⟨y,hy,t⟩ := e x hx
-    exact ⟨y,hy,cmp_more c d x y t⟩) a b (allTrue a) h
+    exact ⟨y,hy,cmp_more d x y t⟩) a b (allTrue a) h
+
+theorem maps_self {L : Type} {P : L → Prop} {r : L → L → Prop} (step : ∀ l, P l → r l l)
+    (t : Rose L) (ok : t.All P) : Maps r t t := by
+  cases t with
+  | node a cs =>
+    rw [Rose.All] at ok
+    exact .root (step _ ok.1) (fun v m => .dive m (maps_self step v (ok.2 _ m)))
+termination_by sizeOf t
+decreasing_by
+  have h := List.sizeOf_lt_of_mem m
+  simp_wf; subst_vars; try simp only [Rose.node.sizeOf_spec]
+  omega
 
 namespace Limits
 variable (B : Limits)
@@ -42,50 +54,65 @@ theorem nested (i n : Nat) {l : Letter M} (h : B.legal B.h i n l) (j : Nat) :
     have z := (h j).2.2 t ht
     exact ⟨z.1,all_imp t z.2 (fun _ a => ⟨a.1,fun l k => B.deeper d _ _ l (a.2 l k)⟩)⟩
 
-theorem cut_small (d : Nat) (m : Nat) : ∀ i n (l b : Letter M), n ≤ m →
-    B.legal d i n l → Letter.cmp (min · m) d l b → Letter.cmp id d l b := by
-  induction d with
-  | zero => exact fun _ _ _ _ _ h => False.elim h
+variable {B}
+theorem fixLetter (d : Nat) {i n : Nat} {l : Letter M} (h : B.legal d i n l) :
+    Letter.cmp d l l := by
+  induction d generalizing i n l with
+  | zero => exact False.elim h
   | succ d ih =>
-    intro i n l b nm h t
     rw [legal] at h
-    rw [Letter.cmp] at t ⊢
-    have bound (j) : l.params j ≤ m := by
-      have a := (h j).1
-      split at a <;> omega
-    refine ⟨t.1,fun j => (Nat.min_eq_left (bound j)).symm.trans (t.2.1 j),?_⟩
-    intro j a ha
-    obtain ⟨u,hu,f⟩ := t.2.2 j a ha
-    have g := ((h j).2.2 a ha).2
-    exact ⟨u,hu,mapsTree (mapsList (fun x y => ih j _ x y (bound j))) a u
-      (all_imp _ g (fun _ e => e.2)) f⟩
+    rw [Letter.cmp]
+    refine ⟨rfl,fun _ => Nat.le_refl _,?_⟩
+    intro j a m
+    refine ⟨a,m,maps_self ?_ a ((h j).2.2 a m).2⟩
+    intro s g z u
+    exact ⟨z,u,ih (g.2 _ u)⟩
 
-theorem cutSmall (i n m) {t u : Dia M} (nm : n ≤ m) (fit : B.fits i n t)
-    (e : into B.h (min · m) t u) : into B.h id t u :=
-  mapsTree (mapsList (fun x y => B.cut_small _ _ i _ x y nm)) t u
-    (all_imp _ fit.2 (fun _ p => p.2)) e
+theorem fixDia {i n} {t : Dia M} (h : B.fits i n t) : into B.h t t :=
+  maps_self (fun _ e l m => ⟨l,m,fixLetter _ (e.2 _ m)⟩) _ h.2
 
-variable {B} [TCS178.Sem X] [TCS178.Sem M] {k : Nat} {V : Nat → View X (Letter M)} {α : X → M}
+theorem widen {d i n m} {l : Letter M} (nm : n ≤ m) (h : B.legal d i n l) :
+    B.legal d i m l := by
+  cases d with
+  | zero => exact False.elim h
+  | succ d =>
+    rw [legal] at h ⊢
+    intro j
+    refine ⟨?_,(h j).2⟩
+    have a := (h j).1
+    by_cases e : i < j ∧ j ≤ B.h
+    · rw [if_pos e] at a ⊢
+      exact Nat.le_trans a nm
+    · rwa [if_neg e] at a ⊢
+
+def Growing (B : Limits) := ∀ i n m, n ≤ m → B.alphabet i n ≤ B.alphabet i m
+
+theorem fitsMono (g : B.Growing) (i n m) (t : Dia M) (nm : n ≤ m) (h : B.fits i n t) :
+    B.fits i m t :=
+  ⟨Nat.le_trans h.1 (Nat.mul_le_mul (Nat.succ_le_succ nm) (g _ _ _ nm)),
+    all_imp _ h.2 (fun _ a => ⟨a.1,fun _ k => widen nm (a.2 _ k)⟩)⟩
+
+variable [TCS178.Sem X] [TCS178.Sem M] {k : Nat} {V : Nat → View X (Letter M)} {α : X → M}
 def Down (B : Limits) (i n : Nat) (f : Bag M B.h) :=
-  ∀ t u, B.fits i n t → into B.h id t u → f.mem u → f.mem t
+  ∀ t u, B.fits i n t → into B.h t u → f.mem u → f.mem t
 
 theorem downMul {i n : Nat} {f g : Bag M B.h}
     (a : B.Down i n f) (b : B.Down i n g) : B.Down i n (f*g) := by
   rintro t u ht e ⟨x,y,m,p,q⟩
-  obtain ⟨r,s,v,c,d⟩ := pullTree (pullList (Letter.pull B.h id)) m e
+  obtain ⟨r,s,v,c,d⟩ := pullTree (pullList (Letter.pull B.h)) m e
   obtain ⟨o,w⟩ := B.shape _ _ v
   exact ⟨r,s,v,a _ _ (o.mpr ht) c p,b _ _ (w.mpr ht) d q⟩
 
 omit [TCS178.Sem M] in
 theorem downLift (i n) (f : Bag M B.h) :
-    B.Down i (n+1) (Bag.lift (B.fits i (n+1)) n f) := by
+    B.Down i (n+1) (Bag.lift (B.fits i (n+1)) f) := by
   rintro t u ht e ⟨_,y,q,g⟩
-  exact ⟨ht,y,q,into_comp _ _ _ _ _ e g⟩
+  exact ⟨ht,y,q,into_comp _ _ _ _ e g⟩
 
 omit [TCS178.Sem M] in
 theorem downDiag (i n) (a : M) : B.Down i n (B.diag i n a) := by
   rintro t u ht e ⟨_,hu⟩
-  exact ⟨ht,constMap (constCopy (single_copy a B.h id)) _ _ e hu⟩
+  exact ⟨ht,constMap (constCopy (single_copy a B.h)) _ _ e hu⟩
 
 theorem jointDown (s : B.Slots V k α)
     (dn : ∀ i n x, B.Down i n (B.truth V k x i n))

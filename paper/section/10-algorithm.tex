@@ -1,0 +1,85 @@
+% !TeX root = ../paper.tex
+\section{The algorithm}\label{sec:algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{thm:model}]
+Refine the color morphism by the base morphism. For an empty alphabet
+return the one-point model. Otherwise perform the following search.
+\begin{enumerate}
+\item Enumerate positive integer vectors \((p_1,\ldots,p_h)\) by
+increasing sum. For each vector compute the quotients \(U_{p_i}\),
+the numbers~\eqref{eq:theta} and \(N_i=\Theta(p_i)\).
+Skip vectors failing~\eqref{eq:spacing}.
+\item At the reference precisions and \(K=N_1\) compute the joint
+tables for all budgets between \(0\) and \(K\) at each grade.
+Process grades from \(h\) downwards. To add a grade, enumerate its
+slot labels, test supply using the previously computed tables, and
+test truth by trying all assignments of points to outer slots.
+Close the enlarged table under its four operations until it stops
+changing. Each closure is finite and no rule lowers a budget, so
+restricting the computation to these bounds loses no derivation.
+\item Check~\eqref{eq:certificate} by enumeration. On success return
+\(U_{p_h}\), with its original colors and all principal tests at depth
+\(p_h+2\) for each grade through \(h\).
+\end{enumerate}
+Theorem~\ref{thm:exists} ensures the search stops.
+Proposition~\ref{prop:test} gives transfer from the returned quotient
+to every precision. Given arbitrary finite families of tests, take a
+common depth by Lemma~\ref{lem:pol}. Transfer to a quotient of at
+least that depth and take word representatives. They satisfy every
+prescribed comparison and agreement for the chosen families.
+The converse uses the returned families themselves. Finally, dropping
+the base component of the colors preserves the statement by the
+refinement argument in Section~\ref{sec:cuts}.
+\end{proof}
+
+All trees used in this search are bounded diagrams. The algorithm
+does not enumerate branch languages or check the quantifiers in the
+row soundness theorem. Nor does it need a computable rate of convergence
+for the paths in the selection theorem. The search tests only the
+finite inclusions in~\eqref{eq:certificate}. We make no claim of a
+practical running time.
+
+\subsection{Automata and uniformity}
+
+Two finite transition tables suffice to present the input morphisms.
+Let a letter \(a\) act on \(M\) by \(s\mapsto s\alpha(a)\), and on
+\(D\) in the same way using \(\eta\). The action of a word is determined
+by its image and recovers that image by evaluation at the identity.
+Conversely the transformation monoids of two tables give finite
+morphisms in reading order. Thus we can compute the quotient using
+the two actions as the initial signature. If desired, list one word
+per quotient point and specify the edge relations by their finite
+comparison tables. For a common automaton recognizing the input
+languages, replacing each color by the state reached from the
+initial state suffices in the neighborhood tests of
+Corollary~\ref{cor:cover}.
+
+\begin{corollary}[Uniform dot-depth membership]\label{cor:machine}
+There is a single deterministic Turing machine that takes a nonnegative
+integer \(h\) and a DFA over a finite nonempty alphabet and decides
+membership of its language in the integer level \(\BB_h\) of the
+dot-depth hierarchy.
+\end{corollary}
+\begin{proof}
+Take \(\eta\) to distinguish the empty word from all other words.
+Use Corollary~\ref{cor:cover}, with direct inspection of the two
+fibers at \(h=0\). To make the coding precise, write
+\([v]=1^{l}0\operatorname{bin}(v)\), where the binary expansion has
+length \(l\), most significant bit first, with \(0\) encoded by the
+one digit \(0\). Number letters and states from zero. For alphabet
+size \(a\), state count \(n\), initial state \(q\), transitions
+\(\delta\) and final bits \(b_t\), the input is
+\[
+ [h][a][n][q]\,
+ \left(\prod_{t=0}^{n-1}\prod_{i=0}^{a-1}[\delta(t,i)]\right)
+ b_0\cdots b_{n-1}.
+\]
+Reject noncanonical or truncated fields, zero sizes, out-of-range
+states and any wrong number of final bits. All steps above operate
+on finite lists of integers and terminate. This gives the stated
+machine and, by fixing \(h\), the decision problem of~\cite{tcs}.
+\end{proof}
+
+For the half level \(h+\frac12\), run the construction through
+grade \(h+1\) and use the forward neighborhood at that grade.
+There is no promise that the input language is star-free.

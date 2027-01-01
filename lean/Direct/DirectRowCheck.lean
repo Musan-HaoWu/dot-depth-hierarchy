@@ -126,11 +126,11 @@ theorem new_iff {n : Params} {y : W} {v : ℕ → Bag M B.h}
   intro m
   obtain ⟨lo,hi⟩ := low_mem.mp m
   have top := Nat.le_trans hi (low_mem.mp A.height).2
-  have z := G.jointAdm A.dst.base.count.grow h i
+  have z := jointDown G.laws G.down h i
   have e := q i (low_mem.mpr ⟨lo,top⟩)
   rw [fill,if_pos hi] at e z
   exact one_iff A.src A.sr (low_mem.mpr ⟨lo,top⟩) u (A.trees i m u)
-    ((A.space i m).trans (A.bounded i top)) (A.space i m) e z.1
+    ((A.space i m).trans (A.bounded i top)) (A.space i m) e z
 
 theorem checkAt_iff : checkAt c d j N ↔ rowCondition F G j N D := by
   constructor

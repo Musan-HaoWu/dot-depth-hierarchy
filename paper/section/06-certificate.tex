@@ -1,0 +1,194 @@
+% !TeX root = ../paper.tex
+\section{A finite stopping rule}\label{sec:cert}
+
+We will search for a quotient \(U_{p_h}\) that answers every query.
+To check a candidate we use a finer quotient \(U_K\). All checks
+concern finite families of diagrams. Only after a successful check
+will we pass to the possibly infinite families of branches that they
+represent.
+
+Fix a computable function \(\Theta(p)\ge r(p)\). For soundness this
+inequality is enough. We will give an explicit choice in
+Section~\ref{sec:products} that guarantees termination.
+Try positive precisions \(p_h,\ldots,p_1\) with
+\begin{equation}\label{eq:spacing}
+       N_i=\Theta(p_i),\qquad p_i\ge N_{i+1}\quad(i<h),\qquad K=N_1.
+\end{equation}
+Thus \(K\ge N_i\ge r(p_i)>p_i\) and \(N_i\ge N_j\) for \(i\le j\).
+
+\begin{definition}[Finite test]\label{def:certificate}
+At each \(j\), take every \(u\in U_{p_j}\) and every joint tuple
+\(\FF\) there on the old grades \(i>j\), with budgets \(n_i\le N_i\).
+Require a point \(z\in U_K\) of color \(\alpha u\) and a single joint
+tuple \(\Gvec\) there such that
+\begin{equation}\label{eq:certificate}
+ \begin{array}{ll@{\qquad}l}
+  n'_i=n_i, & F_i\subseteq G_i &(i>j),\\
+  n'_i=N_i, & Q_i(u;N_i)\subseteq G_i &(i\le j).
+ \end{array}
+\end{equation}
+Here \(\nn'\) is the budget vector of \(\Gvec\).
+A vector of precisions passing all these tests is a \emph{certificate}.
+\end{definition}
+
+The point \(z\) may depend on \(u\) and on the entire old tuple.
+It must have the right color, but we do not require \(\pi_{p_j}z=u\).
+What matters is that \emph{one} derivation at \(z\) keeps the old
+entries and supplies all the new ones.
+
+\paragraph*{Two grades.}
+Here \(p_2<N_2\le p_1<N_1=K\). The two tests ask for the following
+inclusions in a single output tuple for each input.
+\[
+ \begin{array}{c@{\quad}l@{\qquad}ll}
+ j&\text{input}&\text{grade one}&\text{grade two}\\ \hline
+ 2& u\in U_{p_2}      & Q_1(u;N_1)\subseteq G_1 & Q_2(u;N_2)\subseteq G_2\\
+ 1& u\in U_{p_1},\,F_2 & Q_1(u;N_1)\subseteq G_1 & F_2\subseteq G_2
+ \end{array}
+\]
+In the second line \(F_2\) is any joint coordinate at \(u\) of
+budget \(n_2\le N_2\). Its budget stays at \(n_2\). For instance,
+let \(u\) be the long idempotent of Example~\ref{ex:zero} in \(U_{p_1}\)
+and take \(F_2\) from the single expansion there.
+Write \(D_o\) for the one-slot diagram of color \(o\). The test
+keeps \(D_o\) in \(G_2\) at budget one. At the same time it puts
+into \(G_1\) the one-slot diagram of color \(1\) requesting
+\([D_o]\) at budget one, since this diagram is true at \(u\).
+
+\paragraph*{How a finite test covers arbitrarily large diagrams.}
+Every quantifier in the test ranges over explicitly enumerable finite
+data. For \(i\le j\), the second inclusion is equivalent to
+\(V_i(u)\in G_i\), since \(N_i\ge r(p_j)\) and \(G_i\) is a downset.
+In particular, for any \(P\in Q_i(u)\), even one exceeding the
+budget \(N_i\), we have
+\begin{equation}\label{eq:allread}
+                  \Read_i(P)\subseteq\Read_i(G_i).
+\end{equation}
+Indeed, every reading factors through the map \(P\mapsinto V_i(u)\)
+of Theorem~\ref{thm:one}. This simple use of weakening permits us to
+build a guard of arbitrary size.
+
+\subsection{The rows supplied by a successful test}
+
+For each \(\Joint_K(x,\nn,\FF)\) with \(\nn\le\mathbf N\), form the row
+\begin{equation}\label{eq:row}
+       \bigl(\alpha x,\nn,A\bigr),\qquad
+          A_i=\Read_i(F_i)\ \text{with annotations bounded by }\mathbf N .
+\end{equation}
+For an expansion at grade \(j\) use as middle family \(Z\) all bounded
+readings of \(Q_j(x;n_j+1)\).
+
+The first three row rules follow directly from the corresponding
+tuple operations. For insertion the remaining issue is the join.
+The order of choices is useful here. We fix the middle branch \(D\)
+and use the test once. The resulting row works for every old list,
+including lists with arbitrarily many repetitions.
+
+\begin{lemma}[Providing a join]\label{lem:join}
+For a fixed old row and a fixed middle branch \(D\in Z\) there is
+one row of~\eqref{eq:row} providing its join with every finite old list.
+\end{lemma}
+\begin{proof}
+Fix a reading of \(D\) and a filling of the true diagram from which it
+is read. Let \(y\) be the point of its first chosen slot, with label
+\((\alpha y,(b_i,L_i)_{i>j})\). Thus
+\[
+             x\pr{j}y,\qquad b_i\le n_i(D)\le N_i\quad(i>j),
+\]
+where \(n_i(D)\) is the root annotation of \(D\). In particular all
+these lists are active at \(K\). The supply witness, projected to
+\(u=\pi_{p_j}y\), gives a joint tuple containing all their entries.
+Use this as the old tuple of Definition~\ref{def:certificate} at \(j\).
+Take the row of its output \(z,\Gvec\). It has the root color of \(D\)
+and the required higher budgets \(b_i\).
+
+A child of \(D\) of grade \(i>j\) reads from a request in \(L_i\)
+and hence from \(G_i\). A grade-\(j\) child reads from the outer
+subtree starting at the first chosen node. That subtree is true above
+\(y\), since all slots at the node are equivalent. Project to \(u\)
+and apply~\eqref{eq:allread}.
+
+For \(i<j\) we have \(y\pr{i}x\). Thus all diagrams in \(F_i\)
+are true above \(y\) by Lemma~\ref{lem:closure}. Projecting them
+and using~\eqref{eq:allread} handles the old branches attached directly
+at the new root. For \(j=1\) the colors of \(x,y\) are base-equivalent
+and this completes the join.
+
+For \(j>1\), build one grade-\((j-1)\) diagram. Its root has one slot
+of color \(\alpha x\) with budgets \(n_i\) and lists enumerating \(F_i\)
+for \(i\ge j\). Attach every diagram of \(F_{j-1}\) as an outer child.
+The slot is supplied at \(x\) by the old tuple itself and the children
+are true above \(x\). The diagram is therefore true above \(y\),
+and after projection above \(u\). Every guard is a reading of this
+diagram, irrespective of how often the old branches are requested.
+Equation~\eqref{eq:allread} puts all these readings into the chosen row.
+\end{proof}
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
+ vertex/.style={draw=teal,fill=teal!5,rounded corners=2pt,inner sep=4pt},
+ part/.style={draw=hair,fill=ink!2,rounded corners=2pt,inner sep=4pt},
+ edge/.style={->,draw=ink,line width=.65pt},
+ tag/.style={fill=white,inner sep=1.5pt,font=\footnotesize}]
+ \node[vertex] (root) at (0,0) {Root of \(D\)};
+ \node[part] (children) at (-4.2,-1.34) {Children of \(D\)};
+ \node[part] (low) at (-.58,-1.34) {Old grade \(1\)};
+ \node[vertex] (guard) at (3.15,-1.34) {Guard of color \(m\)};
+ \node[part] (two) at (1.56,-2.67) {Old grade \(2\)};
+ \node[part] (high) at (4.72,-2.67) {Old grades \(\ge3\)};
+ \draw[edge] (root) -- node[tag]{\(\ge3\)} (children);
+ \draw[edge] (root) -- node[tag]{\(1\)} (low);
+ \draw[edge] (root) -- node[tag]{\(2\)} (guard);
+ \draw[edge] (guard) -- node[tag]{\(2\)} (two);
+ \draw[edge] (guard) -- node[tag]{\(\ge3\)} (high);
+\end{tikzpicture}
+\caption{A join at grade \(3\). Edge labels give the grades. Each grey
+box stands for a list of branches, possibly empty. The guard keeps
+the old color even when the middle branch \(D\) changes the root
+color.}\label{fig:join}
+\end{figure}
+
+In Figure~\ref{fig:join}, why may old grade-one branches stay at
+the new root? In any realization the new root \(b\) and the guard
+\(w\) satisfy \(b\pr{2}w\). Hence \(w\pr{1}b\), so every grade-one
+branch supported by \(b\) is also supported by \(w\). We cannot
+infer \(w\pr{2}b\). This is why the old grade-two branches go below
+the guard. The two kinds of branches below it correspond exactly to
+the outer children and the lists in the last paragraph of the proof.
+
+\begin{proposition}[Soundness of the finite test]\label{prop:test}
+A certificate makes \(U_{p_h}\) a model as in Theorem~\ref{thm:model}.
+\end{proposition}
+\begin{proof}
+The rows~\eqref{eq:row} are certified in the sense of
+Definition~\ref{def:rows}. Follow their joint derivations.
+Diagonals give constant rows. Products factor by Lemma~\ref{lem:pull},
+and raises preserve readings. In an expansion the old tuple is
+idempotent, so every old branch factors into two old branches.
+Pulling a reading back through \(F_j^+ Q_j(x;n_j+1) F_j^+\) yields
+the required three factors with the same annotations. The outside
+factors are old readings. Lemma~\ref{lem:join} verifies the remaining
+condition. Thus Theorem~\ref{thm:rows} applies in every \(U_k\).
+
+Set \(p=p_h\) and \(r=r(p)\). We claim that every ordinary branch
+supported at grade \(i\) above \(x\in U_p\) can be read from \(V_i(x)\)
+after giving each vertex the number \(r\) at all higher grades.
+Induct on the branch. Let \(y\) realize the first vertex. At its
+class in \(V_i(x)\) choose the slot
+\[
+             \bigl(\alpha y,\ (r,[V_j(y)])_{j>i}\bigr).
+\]
+Indeed \(V_j(y)\in Q_j(y;r)\), and \(r>p\), so all its lists are
+inactive. The subtree at that class is \(V_i(y)\), up to ordering.
+By induction read each same-grade child in that subtree and each
+higher-grade child in its indicated entry. This proves the claim.
+
+Apply~\eqref{eq:certificate} at \(j=h\) to \(x\) with the empty old
+tuple. The resulting row contains every grade-one reading just
+described, since \(V_1(x)\in G_1\) and \(r\le N_i\) for each \(i\).
+Theorem~\ref{thm:rows} gives one point in each \(U_k\) supporting
+all these readings. Forget the annotations and apply
+Theorem~\ref{thm:mixed} to transfer all mixed queries.
+Lemma~\ref{lem:pol} passes from the quotients to arbitrary finite tests.
+\end{proof}

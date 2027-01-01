@@ -51,17 +51,17 @@ variable {h : Nat} {N : Params} {n : Params} {cs : List (Concrete M)}
 theorem Jobs.product {f g : Nat → Bag M h} (p : Jobs N (TCS178.Times f g) cs) :
     ∃ a b, Zip (Tree nodeMul) a b cs ∧ Jobs N f a ∧ Jobs N g b ∧
       (∀ i, peak h (N 1) a i ≤ peak h (N 1) cs i) ∧ ∀ i, peak h (N 1) b i ≤ peak h (N 1) cs i := by
-  let Q := fun (f : Nat → Bag M h) (t : Concrete M) => Variant cs t ∧ Readable (f t.root.grade) t
+  let Q := fun (f : Nat → Bag M h) (t : Concrete M) => Eligible h N (peak h (N 1) cs) t ∧ Readable (f t.root.grade) t
   obtain ⟨a,b,e,aa,bb⟩ := collect (z := Tree nodeMul) (Q f) (Q g) cs (fun t m => by
     obtain ⟨_,_,d,⟨r,s,l,u,v⟩,rd⟩ := p t m
     obtain ⟨j,k,z,rr,ss⟩ := rd.product l
     obtain ⟨gj,gk⟩ := sameGrade z
-    exact ⟨j,k,z,⟨.left z (.start m),r,by rw [gj]; exact u,rr⟩,
-      .right z (.start m),s,by rw [gk]; exact v,ss⟩)
+    exact ⟨j,k,z,⟨(Eligible.factors z (p.eligible m)).1,r,by rw [gj]; exact u,rr⟩,
+      (Eligible.factors z (p.eligible m)).2,s,by rw [gk]; exact v,ss⟩)
   have useQ (f) (a) (ok : ∀ t ∈ a, Q f t) : Jobs N f a :=
-    fun _ m => ⟨(p.variant (ok _ m).1).1,(p.variant (ok _ m).1).2.1,(ok _ m).2⟩
-  exact ⟨a,b,e,useQ f a aa,useQ g b bb,p.peaks (fun _ m => (aa _ m).1),
-    p.peaks (fun _ m => (bb _ m).1)⟩
+    fun _ m => ⟨(ok _ m).1.1,(ok _ m).1.2.1,(ok _ m).2⟩
+  exact ⟨a,b,e,useQ f a aa,useQ g b bb,Eligible.peaks (fun _ m => (aa _ m).1),
+    Eligible.peaks (fun _ m => (bb _ m).1)⟩
 
 theorem Order.product {a b : List (Concrete M)} {s t}
     (e : Zip (Tree nodeMul) a b cs) (p : O.Done s a) (q : O.Done t b) :
@@ -110,33 +110,16 @@ theorem decreaseOld (limit : ∀ i ∈ low h, N i ≤ N 1) {j} (m : j ∈ low h)
   · exact fun i _ _ => sm i
 
 theorem Jobs.lift {B : Limits} {f : Nat → Bag M B.h} {j z}
-    (p : Jobs N (TCS178.put f j (Bag.lift (B.fits j (z+1)) z (f j))) cs) :
+    (p : Jobs N (TCS178.put f j (Bag.lift (B.fits j (z+1)) (f j))) cs) :
     ∃ ds, Jobs N f ds ∧ (∀ i, peak B.h (N 1) ds i ≤ peak B.h (N 1) cs i) ∧
       ∀ y, (∀ t ∈ ds, O.Supports y t) → ∀ t ∈ cs, O.Supports y t := by
-  let cut := fun t : Concrete M => if t.root.grade = j then trim (min · z) t else t
-  have v (t) (m : t ∈ cs) : Variant cs (cut t) := by
-    unfold cut; split
-    · exact .cut _ (.start m)
-    · exact .start m
-  refine ⟨cs.map cut,?_,p.peaks (fun t m => by
-    obtain ⟨_,u,rfl⟩ := List.mem_map.mp m
-    exact v _ u),?_⟩
-  · intro t m
-    obtain ⟨a,u,rfl⟩ := List.mem_map.mp m
-    obtain ⟨g,s,_⟩ := p.variant (v a u)
-    refine ⟨g,s,?_⟩
-    have r := (p a u).2.2
-    unfold cut
-    split
-    next e =>
-      rw [trim_grade,e]
-      rw [e,TCS178.put,if_pos rfl] at r
-      exact Read.lift r
-    next e => simpa only [TCS178.put,if_neg e] using r
-  · intro y r t m
-    have u := r (cut t) (List.mem_map.mpr ⟨t,m,rfl⟩)
-    unfold cut at u
-    split at u
-    · exact O.outer _ _ u
-    · exact u
+  refine ⟨cs,?_,fun _ => Nat.le_refl _,fun _ p => p⟩
+  intro t m
+  obtain ⟨a,b,c⟩ := p _ m
+  refine ⟨a,b,?_⟩
+  by_cases eq : t.root.grade = j
+  · rw [eq,TCS178.put,if_pos rfl] at c
+    rw [eq]
+    exact Read.lift c
+  · simpa only [TCS178.put,if_neg eq] using c
 end Direct

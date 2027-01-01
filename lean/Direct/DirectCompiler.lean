@@ -104,7 +104,6 @@ end LanguageBase.AtlasMachine
 
 end DDUnit001
 
-
 /- AtlasMachine.Source -/
 section DDUnit002
 
@@ -218,7 +217,6 @@ end LanguageBase.AtlasMachine
 
 end DDUnit002
 
-
 /- AtlasMachine.Machine -/
 section DDUnit003
 
@@ -296,7 +294,6 @@ end
 end LanguageBase.AtlasMachine
 
 end DDUnit003
-
 
 /- AtlasMachine.Tape -/
 section DDUnit004
@@ -426,7 +423,6 @@ end LanguageBase.AtlasMachine
 
 end DDUnit004
 
-
 /- AtlasMachine.Run -/
 section DDUnit005
 
@@ -491,7 +487,6 @@ end
 end LanguageBase.AtlasMachine
 
 end DDUnit005
-
 
 /- InputBits.Basic -/
 section DDUnit006
@@ -591,7 +586,6 @@ end LanguageBase.InputBits
 
 end DDUnit006
 
-
 /- AtlasMachine.Drive -/
 section DDUnit007
 
@@ -669,7 +663,6 @@ end
 end LanguageBase.AtlasMachine
 
 end DDUnit007
-
 
 /- AtlasMachine.Execute -/
 section DDUnit008
@@ -758,7 +751,6 @@ end
 end LanguageBase.AtlasMachine
 
 end DDUnit008
-
 
 /- AtlasMachine.Read -/
 section DDUnit009
@@ -864,7 +856,6 @@ end LanguageBase.AtlasMachine
 
 end DDUnit009
 
-
 /- AtlasMachine.Compiler -/
 section DDUnit010
 
@@ -895,4 +886,3 @@ end
 end LanguageBase.AtlasMachine
 
 end DDUnit010
-

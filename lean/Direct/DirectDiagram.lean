@@ -25,11 +25,12 @@ def mul : Nat → Op (Letter M)
       a.image * b.image = c.image ∧ a.params = b.params ∧ a.params = c.params ∧
       ∀ i, Zip (Tree (Zip (mul d))) (a.req i) (b.req i) (c.req i)
 
-def cmp (cut : Nat → Nat) : Nat → Letter M → Letter M → Prop
+/-- A request with more time can reuse a witness with less time. -/
+def cmp : Nat → Letter M → Letter M → Prop
   | 0 => fun _ _ => False
   | d+1 => fun a b => a.image = b.image ∧
-     (∀ i, cut (a.params i) = b.params i) ∧
-     ∀ i, Copy (Maps (Copy (cmp cut d))) (a.req i) (b.req i)
+     (∀ i, b.params i ≤ a.params i) ∧
+     ∀ i, Copy (Maps (Copy (cmp d))) (a.req i) (b.req i)
 
 theorem assoc (d : Nat) : Assoc (mul (M := M) d) := by
   induction d with
@@ -65,8 +66,8 @@ theorem assoc (d : Nat) : Assoc (mul (M := M) d) := by
           (m.trans g.symm).trans f,n,fun i => (Classical.choose_spec (sub i)).2⟩
 
 /-- Pull the factors back through every request list and outer slot map. -/
-theorem pull (d : Nat) (cut : Nat → Nat) :
-    Pull (mul (M := M) d) (cmp cut d) := by
+theorem pull (d : Nat) :
+    Pull (mul (M := M) d) (cmp d) := by
   induction d with
   | zero => exact fun h => False.elim h
   | succ d ih =>
@@ -82,18 +83,18 @@ theorem pull (d : Nat) (cut : Nat → Nat) :
     refine ⟨.mk x.image a.params u,.mk y.image a.params v,?_,?_,?_⟩
     · rw [mul]; exact ⟨z0.trans a0.symm,rfl,rfl,fun i => (spec i).1⟩
     · rw [cmp]
-      exact ⟨rfl,fun i => (a1 i).trans (congrFun z2.symm i),fun i => (spec i).2.1⟩
+      exact ⟨rfl,fun i => by rw [z2]; exact a1 i,fun i => (spec i).2.1⟩
     · rw [cmp]
-      exact ⟨rfl,fun i => (a1 i).trans (congrFun (z2.symm.trans z1) i),fun i => (spec i).2.2⟩
+      exact ⟨rfl,fun i => by rw [← z1,z2]; exact a1 i,fun i => (spec i).2.2⟩
 end Letter
 
 def prodD [TCS178.Sem M] (h : Nat) : Op (Dia M) := Tree (Zip (Letter.mul h))
-def into (h : Nat) (cut : Nat → Nat) : Dia M → Dia M → Prop :=
-  Maps (Copy (Letter.cmp cut h))
+def into (h : Nat) : Dia M → Dia M → Prop :=
+  Maps (Copy (Letter.cmp h))
 
-theorem factor [TCS178.Sem M] (h d : Nat) :
-    Pull (prodD (M := M) h) (into h (min · d)) :=
-  pullTree (pullList (Letter.pull h _))
+theorem factor [TCS178.Sem M] (h : Nat) :
+    Pull (prodD (M := M) h) (into h) :=
+  pullTree (pullList (Letter.pull h))
 
 structure Bag (M : Type) (h : Nat) where
   mem : Dia M → Prop
@@ -124,20 +125,20 @@ instance [TCS178.Sem M] : TCS178.OrdSem (Bag M h) where
     rintro t ⟨x,y,p,a,b⟩
     exact ⟨x,y,p,e _ a,f _ b⟩
 
-def lift (fits : Dia M → Prop) (d : Nat) (f : Bag M h) : Bag M h :=
-  ⟨fun a => fits a ∧ ∃ b, f.mem b ∧ into h (min · d) a b⟩
+def lift (fits : Dia M → Prop) (f : Bag M h) : Bag M h :=
+  ⟨fun a => fits a ∧ ∃ b, f.mem b ∧ into h a b⟩
 
-theorem liftMono (fits : Dia M → Prop) (d : Nat) {a b : Bag M h} (l : a ≤ b) :
-    lift fits d a ≤ lift fits d b := by
+theorem liftMono (fits : Dia M → Prop) {a b : Bag M h} (l : a ≤ b) :
+    lift fits a ≤ lift fits b := by
   rintro t ⟨q,x,r,m⟩
   exact ⟨q,x,l _ r,m⟩
 
 theorem liftMul [TCS178.Sem M] (fits : Dia M → Prop)
     (shape : ∀ x y z, prodD h x y z → fits z → fits x ∧ fits y)
-    (d : Nat) (a b : Bag M h) :
-    lift fits d (a*b) ≤ lift fits d a * lift fits d b := by
+    (a b : Bag M h) :
+    lift fits (a*b) ≤ lift fits a * lift fits b := by
   rintro t ⟨q,z,⟨x,y,p,u,v⟩,m⟩
-  obtain ⟨s,r,e,f,g⟩ := factor h d p m
+  obtain ⟨s,r,e,f,g⟩ := factor h p m
   have hh := shape _ _ _ e q
   exact ⟨s,r,e,⟨hh.1,x,u,f⟩,hh.2,y,v,g⟩
 end Bag

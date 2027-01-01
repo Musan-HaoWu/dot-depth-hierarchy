@@ -1,4 +1,5 @@
 import DirectSlice
+import V7Ideal
 namespace Direct.Limits
 open TCS178 TCS178.OrdSem
 set_option autoImplicit false
@@ -58,14 +59,14 @@ theorem stepsRank (grow : B.Growing) (P : Palette (Slice B M j r))
     (h : Joint S.laws n x f) (lo : r ≤ n j) (ix : Idem x) (id : ∀ i, Idem (f i)) :
     let a := B.restrict j r (f j)
     let b := B.restrict j r (G (data S.laws) n x f j)
-    a = b ∨ rank P a < rank P b := by
+    a = b ∨ TwoSided.score P a < TwoSided.score P b := by
   intro a b
   by_cases e : a = b
   · exact .inl e
   have ia : a*a = a := restrictedIdem (id j)
   have ib : Idem b := restrictedIdem (Limits.full S.laws h ix id j).2.2
   have val : b = a * B.demand S.V k j r x * a := expValue grow h lo
-  refine .inr (rankRise P ib ?_ ?_ e)
+  refine .inr (TwoSided.rise P ia ib ?_ ?_ e)
   · rw [val,← Sem.assoc,← Sem.assoc,ia]
   · rw [val,Sem.assoc (a * _) a a,ia]
 

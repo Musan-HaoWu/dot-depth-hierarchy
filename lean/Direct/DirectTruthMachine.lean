@@ -22,7 +22,7 @@ theorem limit_pr {c : X → Config} (p : Primrec c) :
 theorem order_pr {c : X → Config} {i u v : X → ℕ} (p : Primrec c)
     (a : Primrec i) (b : Primrec u) (d : Primrec v) :
     PrimrecPred fun z => orderCode (c z) (i z) (u z) (v z) :=
-  test_pr (fst.comp (fst.comp p)) a (nat_sub.comp (depth_pr p) (const 1)) (word_pr b) (word_pr d)
+  test_pr (fst.comp p) a (depth_pr p) (word_pr b) (word_pr d)
 theorem image_pr {c : X → Config} {u v : X → ℕ} (p : Primrec c)
     (b : Primrec u) (d : Primrec v) :
     PrimrecPred fun z => atImage (u z) (v z) (c z) :=

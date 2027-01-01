@@ -17,14 +17,14 @@ theorem fixedModel (B : Limits) (k : Nat) (α : X → M) (hom : ∀ x y, α (x*y
 
 def Change (S : Stage B k α) (i n : Nat) :=
   ∀ z a, B.legal B.h i (n+1) a → (S.V i).sup k z a →
-    ∃ b, B.legal B.h i n b ∧ (S.V i).sup k z b ∧ Letter.cmp (min · n) B.h a b
+    ∃ b, B.legal B.h i n b ∧ (S.V i).sup k z b ∧ Letter.cmp B.h a b
 
 /-- For a changed coordinate, its new number still exceeds the precision.
 The old joint witness can therefore be reset exactly on those coordinates. -/
 theorem replaceAt (fix : S.Fixed) {n i : Nat} (kn : k < n) (hi : i ∈ low B.h)
     (higher : ∀ j ∈ above B.h i, ∀ z,
       ∃ t, B.fits j n t ∧ (S.V j).Real k z t ∧ 1 ≤ B.diagrams j n ∧
-        ∀ d, B.fits j (n+1) d → (S.V j).Real k z d → into B.h (min · n) d t) :
+        ∀ d, B.fits j (n+1) d → (S.V j).Real k z d → into B.h d t) :
     S.Change i n := by
   intro x a ha sa
   obtain ⟨im,rt,f,jf,old⟩ := (fix i hi _ a ha x).mp sa
@@ -55,7 +55,7 @@ theorem replaceAt (fix : S.Fixed) {n i : Nat} (kn : k < n) (hi : i ∈ low B.h)
     · obtain ⟨p,w,_⟩ := change _ m (by omega)
       rw [p,w]
       exact ⟨by omega,(spec j m).2.2.1,fun _ e => List.mem_singleton.mp e ▸ (spec j m).1⟩
-  refine ⟨b,hb,(fix i hi _ b hb x).mpr ⟨im,?_,?_⟩,Limits.compare ha rfl (fun _ => rfl) ?_⟩
+  refine ⟨b,hb,(fix i hi _ b hb x).mpr ⟨im,?_,?_⟩,Limits.compare ha rfl (fun _ => Nat.min_le_left _ _) ?_⟩
   · intro j t mt
     by_cases m : j ∈ H
     · by_cases e : a.params j ≤ n
@@ -87,7 +87,7 @@ theorem replaceAt (fix : S.Fixed) {n i : Nat} (kn : k < n) (hi : i ∈ low B.h)
     by_cases m : j ∈ H
     · by_cases h : a.params j ≤ n
       · rw [(keep _ m h).2]
-        exact ⟨d,md,fixDia _ (fun _ e => Nat.min_eq_left (Nat.le_trans e h)) fit⟩
+        exact ⟨d,md,fixDia fit⟩
       · obtain ⟨_,w,e⟩ := change _ m (by omega)
         rw [w]; rw [e] at fit
         exact ⟨_,List.mem_cons_self,(spec _ m).2.2.2 d fit (rt _ _ md)⟩
@@ -110,20 +110,8 @@ theorem allChange (fix : S.Fixed) (space : Space B S.V k r)
       have cut := (space.align hj (ih j hj (by omega)) outer' outer).maps
       refine ⟨u,h.1,h.2.1,nz _ hj _,?_⟩
       intro d fit real
-      exact into_comp _ _ _ _ _ (g.wide (all_imp _ fit.2 (fun _ a => a.2)) real) cut
+      exact into_comp _ _ _ _ (g.wide (all_imp _ fit.2 (fun _ a => a.2)) real) cut
   exact fun i hi => go (B.h+1) i hi (by omega)
-
-/-- Lemma 4.12. The cut itself need not fit the smaller bound.
-The smaller universal tree is a legal witness for the lift. -/
-theorem truthLift {i n : Nat} {x : X} {u v : Dia M}
-    (small : Top B S.V k i n x u) (large : Top B S.V k i (n+1) x v)
-    (trunc : into B.h (min · n) v u) :
-    B.truth S.V k x i (n+1) = Bag.lift (B.fits i (n+1)) n (B.truth S.V k x i n) := by
-  apply TCS178.OrdSem.anti
-  · intro d h
-    have e := large.wide (all_imp _ h.1.2 (fun _ a => a.2)) h.2
-    exact ⟨h.1,u,⟨small.1,small.2.1⟩,into_comp _ _ _ _ _ e trunc⟩
-  · exact (data S.laws).liftTrue x i n
 
 theorem base (fix : S.Fixed) (space : Space B S.V k r) (g : B.Growing)
     (nz : ∀ i ∈ low B.h, ∀ n, 1 ≤ B.diagrams i n) (kr : k < r)
@@ -138,25 +126,11 @@ theorem base (fix : S.Fixed) (space : Space B S.V k r) (g : B.Growing)
       Classical.choose_spec (pick n)
     rwa [Nat.max_eq_right rn] at a
   have h (n) (rn : r ≤ n) := (spec n rn).1
-  have cut (n) (a : r ≤ n) : into B.h (min · n) (U (n+1)) (U n) :=
+  have cut (n) (a : r ≤ n) : into B.h (U (n+1)) (U n) :=
     (space.align hi (allChange fix space nz kr a i hi)
       (spec (n+1) (by omega)).2 (spec n a).2).maps
   refine ⟨U,fun _ a => (h _ a).2.1,fun _ a => (h _ a).1,
-    fun n b _ fit w => (h _ b).wide (all_imp _ fit.2 (fun _ t => t.2)) w,cut,?_⟩
-  intro n rn d fit
-  have eq := truthLift (S := S) (h n rn) (h (n+1) (by omega)) (cut n rn)
-  constructor
-  · intro real
-    have t : (B.truth S.V k x i (n+1)).mem d := ⟨fit,real⟩
-    rw [eq] at t
-    obtain ⟨_,u,⟨hu,w⟩,e⟩ := t
-    exact ⟨u,hu,w,e⟩
-  · rintro ⟨u,hu,w,e⟩
-    have t : (B.truth S.V k x i (n+1)).mem d := by
-      rw [eq]
-      exact ⟨fit,u,⟨hu,w⟩,e⟩
-    exact t.2
+    fun n b _ fit w => (h _ b).wide (all_imp _ fit.2 (fun _ t => t.2)) w,cut⟩
 
-#print axioms truthLift
 #print axioms base
 end Direct.Limits.Stage

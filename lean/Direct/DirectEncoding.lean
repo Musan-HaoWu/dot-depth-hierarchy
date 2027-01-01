@@ -1,4 +1,5 @@
-import DirectStateTable
+import DirectRepresentatives
+import V7Plan
 open LanguageBase.Generation LanguageBase.Generation.Ordinary
 open LanguageBase.Generation.Effective
 namespace DirectTests.Finite

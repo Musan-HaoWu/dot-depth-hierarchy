@@ -2,127 +2,75 @@ import DirectChart
 open LanguageBase.Generation LanguageBase.Generation.Ordinary
 open LanguageBase.Generation.Effective
 namespace DirectTests.Finite
-open Precision Primrec
+open Direct Primrec
 set_option autoImplicit false
-set_option maxHeartbeats 1200000
-variable {X Y Z : Type} [Primcodable X] [Primcodable Y] [Primcodable Z]
+set_option maxHeartbeats 600000
+variable {X : Type} [Primcodable X] {a d : ℕ}
 
-open Set
-variable {a d : ℕ} {u v : Word a}
-theorem shortCode (w : Word a) :
-    (code w).length = 1 ↔ ∃ b : Fin a, w = FreeMonoid.of b := by
-  constructor
-  · intro p
-    rw [code,List.length_map] at p
-    obtain ⟨b,g⟩ := List.length_eq_one_iff.mp p
-    exact ⟨b,FreeMonoid.toList.injective g⟩
-  · rintro ⟨b,rfl⟩
-    exact rfl
+def middle (b : Option (Fin a)) : C := b.toList.map Fin.val
 
-def splits (P : Word a → Word a → Prop) (u v : Word a) :=
-  ∀ s t, s*t = u → ∃ b c, b*c = v ∧ P s b ∧ P t c
+theorem middle_inj : Function.Injective (@middle a) := by
+  intro u v e
+  have g : u.toList = v.toList := List.map_injective_iff.mpr Fin.val_injective e
+  cases u <;> cases v <;> simp_all
 
-theorem cuts_iff {R : C → C → Prop} {P : Word a → Word a → Prop}
+theorem middle_short (b : Option (Fin a)) : (middle b).length ≤ 1 := by
+  cases b <;> simp [middle]
+
+theorem encode_split (x : Word a) (b : Option (Fin a)) (s t : List (Fin a))
+    (h : x.toList = Words.join b s t) :
+    code (FreeMonoid.ofList s) ++ (middle b ++ code (FreeMonoid.ofList t)) = code x := by
+  simp only [code,middle,h,Words.join,List.map_append,FreeMonoid.toList_ofList]
+
+theorem decode_split {w : Word a} {s m t : C}
+    (l : m.length ≤ 1) (e : s ++ (m ++ t) = code w) :
+    ∃ (b : Option (Fin a)) (u v : Word a), w.toList = Words.join b u.toList v.toList ∧
+      code u = s ∧ middle b = m ∧ code v = t := by
+  obtain ⟨x,y,g,p,f⟩ := List.append_eq_map_iff.mp e
+  obtain ⟨z,r,h,k,j⟩ := List.append_eq_map_iff.mp f.symm
+  have zl : z.length ≤ 1 := by simpa [← k] using l
+  obtain ⟨b,rfl⟩ : ∃ b : Option (Fin a), b.toList = z := by
+    cases z with
+    | nil => exact ⟨none,rfl⟩
+    | cons c z =>
+      have q : z = [] := List.eq_nil_of_length_eq_zero (by simp only [List.length_cons] at zl; omega)
+      exact ⟨some c,by rw [q]; rfl⟩
+  exact ⟨b,FreeMonoid.ofList x,FreeMonoid.ofList r,by rw [g,h];rfl,p,k,j⟩
+
+theorem bounded {s m t : C} {w : Word a} (le : (code w).length ≤ d)
+    (e : s++(m++t) = code w) : s.length ≤ d ∧ m.length ≤ d ∧ t.length ≤ d := by
+  rw [← e,List.length_append,List.length_append] at le
+  omega
+
+theorem cuts_iff {R : C → C → Prop} {P : Words.Relation (Fin a)} {u v : Word a}
     (hu : (code u).length ≤ d) (hv : (code v).length ≤ d)
-    (h : ∀ s t : Word a, (code s).length ≤ d → (code t).length ≤ d →
-      (R (code s) (code t) ↔ P s t)) :
-    cuts (box a d) R (code u) (code v) ↔ splits P u v := by
+    (ok : ∀ s t : Word a, (code s).length ≤ d → (code t).length ≤ d →
+      (R (code s) (code t) ↔ P s.toList t.toList)) :
+    cuts (box a d) R (code u) (code v) ↔ Words.Matches P u.toList v.toList := by
   constructor
-  · rintro f s t rfl
-    rw [catCode,List.length_append] at hu
-    obtain ⟨p,_,q,_,pq,l,r⟩ := f _ (inside s (by omega)) _ (inside t (by omega)) (catCode s t).symm
-    obtain ⟨b,c,rfl,rfl,rfl⟩ := splitCode pq
-    rw [catCode,List.length_append] at hv
-    exact ⟨b,c,rfl,(h s b (by omega) (by omega)).mp l,(h t c (by omega) (by omega)).mp r⟩
-  · intro f p _ q _ e
-    obtain ⟨s,t,rfl,rfl,rfl⟩ := splitCode e
-    obtain ⟨b,c,rfl,l,r⟩ := f s t rfl
-    rw [catCode,List.length_append] at hu hv
-    exact ⟨_,inside b (by omega),_,inside c (by omega),(catCode b c).symm,
-      (h s b (by omega) (by omega)).mpr l,(h t c (by omega) (by omega)).mpr r⟩
+  · intro l b s t w
+    let x := FreeMonoid.ofList s
+    let y := FreeMonoid.ofList t
+    have e := encode_split u b s t w
+    obtain ⟨xs,bs,ys⟩ := bounded hu e
+    have mem : (code x,middle b,code y) ∈ (box a d).product ((box a d).product (box a d)) :=
+      List.mem_product.mpr ⟨inside x xs,List.mem_product.mpr
+        ⟨inside (FreeMonoid.ofList b.toList) bs,inside y ys⟩⟩
+    obtain ⟨⟨z,r⟩,_,eq,p,q⟩ := l _ mem ⟨middle_short b,e⟩
+    obtain ⟨a',v₁,v₂,g,rfl,h,rfl⟩ := decode_split (middle_short b) eq
+    have := middle_inj h
+    subst a'
+    obtain ⟨sz,_,sr⟩ := bounded hv eq
+    exact ⟨_,_,g,(ok x v₁ xs sz).mp p,(ok y v₂ ys sr).mp q⟩
+  · rintro l ⟨s,m,t⟩ _ ⟨len,e⟩
+    obtain ⟨b,x,y,u',rfl,rfl,rfl⟩ := decode_split (w := u) (s := s) (m := m) (t := t) len e
+    obtain ⟨xs,_,ys⟩ := bounded hu e
+    obtain ⟨z,r,g,p,q⟩ := l b _ _ u'
+    let z' := FreeMonoid.ofList z
+    let r' := FreeMonoid.ofList r
+    have eq := encode_split v b z r g
+    obtain ⟨sz,_,sr⟩ := bounded hv eq
+    exact ⟨(code z',code r'),List.mem_product.mpr ⟨inside z' sz,inside r' sr⟩,eq,
+      (ok x z' xs sz).mpr p,(ok y r' ys sr).mpr q⟩
 
-theorem pos_iff (i n : ℕ) :
-    Theory (pos (Fin a) (i+1) n) u v ↔
-    Theory (pos (Fin a) i n) u v ∧ Theory (pos (Fin a) i n) v u ∧
-      ((n = 0 ∧ ((code u).length = 1 → code u = code v)) ∨
-       (0 < n ∧ splits (Theory (pos (Fin a) (i+1) (n-1))) u v)) := by
-  constructor
-  · intro p
-    refine ⟨descend p,lower (Nat.lt_succ_self _) p,?_⟩
-    cases n with
-    | zero =>
-      refine .inl ⟨rfl,fun e => ?_⟩
-      obtain ⟨b,rfl⟩ := (shortCode u).mp e
-      have q : v = FreeMonoid.of b := p _ (marker b i 0) rfl
-      rw [q]
-    | succ n =>
-      refine .inr ⟨by omega,?_⟩
-      rintro s t rfl
-      exact cut i n s t v p
-  · rintro ⟨p,q,r⟩
-    have base : Theory (B (Fin a) i n) u v := by
-      cases i with
-      | zero => exact p
-      | succ j => exact BoolExpr.theory.mpr ⟨p,q⟩
-    cases n with
-    | zero =>
-      have s := (r.resolve_right (fun h => by omega)).2
-      apply lat_theory
-      rintro L (g|⟨b,rfl⟩) e
-      · exact base L g e
-      change u = FreeMonoid.of b at e
-      exact (inject (s ((shortCode u).mpr ⟨b,e⟩))).symm.trans e
-    | succ n =>
-      have s := (r.resolve_left (fun h => by omega)).2
-      apply lat_theory
-      rintro L (g|⟨_,m,_,t,rfl⟩) e
-      · exact base L g e
-      obtain ⟨w,l,z,k,g⟩ := e
-      obtain ⟨b,c,f,h,j⟩ := s w z g
-      exact ⟨b,h _ m l,c,j _ t k,f⟩
-
-theorem chart_iff {I N i n fuel : ℕ} (hi : i ≤ I) (hn : n ≤ N)
-    (hu : (code u).length ≤ d) (hv : (code v).length ≤ d) (time : i+n < fuel) :
-    (i,n,code u,code v) ∈ chart I N (box a d) fuel ↔ Theory (pos (Fin a) i n) u v := by
-  classical
-  induction fuel generalizing i n u v with
-  | zero => omega
-  | succ f ih =>
-    have key : (i,n,code u,code v) ∈ keys I N (box a d) := by
-      exact List.mem_product.mpr ⟨List.mem_range.mpr (by omega),
-        List.mem_product.mpr ⟨List.mem_range.mpr (by omega),List.mem_product.mpr
-          ⟨inside u hu,inside v hv⟩⟩⟩
-    let T := chart I N (box a d) f
-    change (i,n,code u,code v) ∈ (keys I N (box a d)).filter
-      (fun z => decide (entry (box a d) T z.1 z.2.1 z.2.2.1 z.2.2.2)) ↔ _
-    rw [List.mem_filter,decide_eq_true_eq,and_iff_right key]
-    change entry (box a d) T i n (code u) (code v) ↔ _
-    cases i with
-    | zero =>
-      change entry _ _ 0 n _ _ ↔ Theory (initial _) u v
-      have z (w : Word a) : code w = [] ↔ w = 1 := ⟨fun e => inject e,fun e => e ▸ rfl⟩
-      simp [entry,initial_theory,z]
-    | succ i =>
-      rw [pos_iff]
-      simp only [entry,Nat.succ_ne_zero, false_and, false_or, Nat.succ_pos,
-        true_and,Nat.add_sub_cancel,T,ih (i := i) (by omega) hn hu hv (by omega),
-        ih (i := i) (by omega) hn hv hu (by omega)]
-      cases n with
-      | zero => simp
-      | succ n =>
-        simp only [Nat.succ_ne_zero,false_and,false_or,Nat.succ_pos,true_and,Nat.add_sub_cancel]
-        rw [cuts_iff (P := Theory (pos (Fin a) (i+1) n)) hu hv
-          (fun s t l r => ih hi (by omega) l r (by omega))]
-
-noncomputable def test (a i n : ℕ) (u v : C) :=
-  (i,n,u,v) ∈ chart i n (box a (u.length + v.length)) (i+n+1)
-theorem test_iff (i n) : test a i n (code u) (code v) ↔ Theory (pos (Fin a) i n) u v :=
-  chart_iff le_rfl le_rfl (by omega) (by omega) (by omega)
-
-theorem test_pr {a i n : X → ℕ} {u v : X → C} (b : Primrec a)
-    (g : Primrec i) (c : Primrec n) (s : Primrec u) (t : Primrec v) :
-    PrimrecPred fun x => test (a x) (i x) (n x) (u x) (v x) :=
-  mem_list.comp (pair g (pair c (pair s t))) (chart_pr g c (lists_pr (list_range.comp b)
-    (nat_add.comp (list_length.comp s) (list_length.comp t))) (nat_add.comp
-      (nat_add.comp g c) (const 1)))
 end DirectTests.Finite

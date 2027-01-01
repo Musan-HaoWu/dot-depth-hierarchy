@@ -28,7 +28,7 @@ theorem up_pr {c : X → Config} {l : X → LabelCode} {i n t : X → ℕ}
   unfold upCode
   apply prim_some (shapes_pr a b d)
   exact (hit_pr (p.comp fst) (b.comp fst) snd).and
-    (mapTest_pr ((ht_pr a).comp fst) (d.comp fst) (w.comp fst) snd)
+    (mapTest_pr ((ht_pr a).comp fst) (w.comp fst) snd)
 attribute [local irreducible] conv upCode realCode
 theorem enlarge_pr {c : X → Config} {T : X → SupplyTable} {l : X → LabelCode} {x i n t : X → ℕ}
     (a : Primrec c) (r : Primrec T) (p : Primrec l) (s : Primrec x)

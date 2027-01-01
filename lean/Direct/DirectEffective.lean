@@ -75,7 +75,5 @@ theorem attempt_semi {x : X → Input} {p t : X → List ℕ} (a : Primrec x) (b
   unfold attempt
   exact and_congr_right fun h => and_congr_right fun l => pass_iff h l
 
-theorem inner_done : Inner := attempt_semi fst (fst.comp snd) (snd.comp snd)
-theorem uniform_test : FiniteTest plan := vector_test inner_done
-#print axioms uniform_test
+#print axioms attempt_semi
 end DirectTests.Finite

@@ -89,6 +89,7 @@ structure Limits where
   h : Nat
   alphabet : Nat → Nat → Nat
   diagrams : Nat → Nat → Nat
+  alphabetMono : ∀ i n m, n ≤ m → alphabet i n ≤ alphabet i m
 
 namespace Limits
 variable {M : Type} (B : Limits)
@@ -131,9 +132,9 @@ theorem shape (i n) : Keeps (prodD (M := M) B.h) (B.fits i n) :=
   keepsBounded (z := Letter.mul (M := M) B.h) (P := B.legal B.h i n) (B.cap i n) (B.legalShape _ _ _)
 
 theorem lift_product (i d) (a b : Bag M B.h) :
-    Bag.lift (B.fits i (d+1)) d (a*b) ≤
-      Bag.lift (B.fits i (d+1)) d a * Bag.lift (B.fits i (d+1)) d b :=
-  Bag.liftMul _ (fun _ _ _ z h => ⟨(B.shape i _ z).1.mpr h,(B.shape i _ z).2.mpr h⟩) d a b
+    Bag.lift (B.fits i (d+1)) (a*b) ≤
+      Bag.lift (B.fits i (d+1)) a * Bag.lift (B.fits i (d+1)) b :=
+  Bag.liftMul _ (fun _ _ _ z h => ⟨(B.shape i _ z).1.mpr h,(B.shape i _ z).2.mpr h⟩) a b
 end Limits
 #print axioms Limits.lift_product
 end Direct

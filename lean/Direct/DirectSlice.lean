@@ -1,5 +1,5 @@
 import Mathlib.Data.Finset.Powerset
-import DirectUnit
+import DirectProducts
 namespace Direct.Limits
 open Shape TCS178 TCS178.OrdSem
 set_option autoImplicit false
@@ -12,14 +12,10 @@ structure Slice (B : Limits) (M : Type) (i r : Nat) where
 def restrict (B : Limits) (i r) (f : Bag M B.h) : Slice B M i r :=
   ⟨⟨fun d => B.fits i r d ∧ f.mem d⟩,fun _ m => m.1⟩
 
-/-- Proposition 4.4. Every admissibility inequality below d is retained. -/
-theorem admRestrict {d n : Nat} (g : B.Growing) {f : Bag M B.h}
-    (a : B.Adm i n f) (dn : d ≤ n) : B.Adm i d (B.restrict i d f).bag := by
-  constructor
-  · intro t u ht e z
-    exact ⟨ht,a.1 t u (fitsMono g _ _ _ _ dn ht) e z.2⟩
-  · intro m md t u ht hu e z
-    exact ⟨fitsMono g _ _ _ _ md ht,a.2 m (Nat.lt_of_lt_of_le md dn) t u ht hu e z.2⟩
+theorem downRestrict {d n : Nat} (g : B.Growing) {f : Bag M B.h}
+    (a : B.Down i n f) (dn : d ≤ n) : B.Down i d (B.restrict i d f).bag := by
+  intro t u ht e z
+  exact ⟨ht,a t u (fitsMono g _ _ _ _ dn ht) e z.2⟩
 
 namespace Slice
 theorem ext {a b : Slice B M i r} (e : a.bag = b.bag) : a = b := by
@@ -104,15 +100,15 @@ variable (g : B.Growing)
 
 include g in
 theorem fixLift {n} (rn : r ≤ n) {f : Bag M B.h} (d : B.Down i n f) :
-    B.restrict i r (Bag.lift (B.fits i (n+1)) n f) = B.restrict i r f := by
+    B.restrict i r (Bag.lift (B.fits i (n+1)) f) = B.restrict i r f := by
   apply Slice.ext
   apply Bag.ext
   intro t
   constructor
   · rintro ⟨a,_,u,p,e⟩
-    exact ⟨a,d _ _ (fitsMono g i _ _ _ rn a) (B.cutSmall i r n rn a e) p⟩
+    exact ⟨a,d _ _ (fitsMono g i _ _ _ rn a) e p⟩
   · rintro ⟨a,b⟩
-    exact ⟨a,fitsMono g i _ _ _ (by omega) a,t,b,fixDia _ (fun _ m => Nat.min_eq_left (by omega)) a⟩
+    exact ⟨a,fitsMono g i _ _ _ (by omega) a,t,b,fixDia a⟩
 
 def demand (B : Limits) (V : Nat → View X (Letter M)) (k i r : Nat) (x : X) :
     Slice B M i r := ⟨B.truth V k x i r,fun _ m => m.1⟩

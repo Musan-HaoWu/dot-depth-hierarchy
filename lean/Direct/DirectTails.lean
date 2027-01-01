@@ -103,19 +103,14 @@ def success (x : Input) (p : List ℕ) := ∃ t, attempt x p t
 open Classical in
 theorem successful_tail (x : Input) (z : ¬ Small x) :
     ∃ n, 1 ≤ n ∧ ∃ p ∈ tails x.2.1 n, success x p := by
-  obtain ⟨r,l,_,a|⟨_,h,e,len,s,k⟩⟩ := trialTotal plan x
-  · exact False.elim (z a.1)
   let P := plan x z
-  let D := (P.R.S.levels P.b).assemble
+  obtain ⟨f,c⟩ := P.certificate
+  let D := (P.S.levels P.b).assemble
   have b : D.h = x.2.1 := P.height
-  have m : 1 ≤ D.h := by rw [b]; exact h
-  obtain ⟨n,hn,p,u,w⟩ := tail_exists D m ((P.R.S.treeCertificate P.b _).mp s)
+  have m : 1 ≤ D.h := by rw [b]; exact pos x z
+  obtain ⟨n,hn,p,u,w⟩ := tail_exists D m c
   have l : p.length = x.2.1+1 := (show tailOK D.h n p from
     of_decide_eq_true (List.mem_filter.mp u).2).1.trans (congrArg Nat.succ b)
   rw [b] at u
-  have e₁ : ∃ z : ¬Small x, Accepted x (D.bounds (readList p) 1)
-      (plan x z).R (plan x z).B (plan x z).b p :=
-    ⟨z,h,e,l,(P.R.S.treeCertificate _ _).mpr w,rfl⟩
-  obtain ⟨t,g,_⟩ := attempt_iff.mpr e₁
-  exact ⟨n,hn,p,u,t,g⟩
+  exact ⟨n,hn,p,u,(attempt_iff z).mpr ⟨l,w⟩⟩
 end DirectTests.Finite

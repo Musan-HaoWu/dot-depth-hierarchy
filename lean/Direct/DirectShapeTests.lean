@@ -14,9 +14,9 @@ def prodStep (x : Input) (l : List Triple) (r : Bool) (a b c : ℕ) :=
       aligned (triple l false) (requests a j) (requests b j) (requests c j)) ∨
   (r = false ∧ aligned (triple l true) (roots a) (roots b) (roots c) ∧
     aligned (triple l false) (sons a) (sons b) (sons c))
-def mapStep (h n : ℕ) (l : List Double) (r : Bool) (a b : ℕ) :=
+def mapStep (h : ℕ) (l : List Double) (r : Bool) (a b : ℕ) :=
   (r = true ∧ color a = color b ∧
-    ∀ j < h+1, min (param a j) n = param b j ∧
+    ∀ j < h+1, param b j ≤ param a j ∧
       Copy (double l false) (requests a j) (requests b j)) ∨
   (r = false ∧ ((∃ t ∈ sons b, double l false a t) ∨
     (Copy (double l true) (roots a) (roots b) ∧ ∀ t ∈ sons a, double l false t b)))
@@ -26,15 +26,15 @@ noncomputable def triples (x : Input) (n : ℕ) :=
   rounds ([true,false].product (R.product (R.product R)))
     (fun l r => prodStep x l r.1 r.2.1 r.2.2.1 r.2.2.2)
 
-noncomputable def doubles (h n b : ℕ) :=
+noncomputable def doubles (h b : ℕ) :=
   let R := List.range (b+1)
   rounds ([true,false].product (R.product R))
-    (fun l r => mapStep h n l r.1 r.2.1 r.2.2)
+    (fun l r => mapStep h l r.1 r.2.1 r.2.2)
 
 def prodTest (x : Input) (a b c : ℕ) :=
   triple (triples x (a+b+c) (a+b+c+1)) false a b c
-def mapTest (h n a b : ℕ) :=
-  double (doubles h n (a+b) (a+b+1)) false a b
+def mapTest (h a b : ℕ) :=
+  double (doubles h (a+b) (a+b+1)) false a b
 
 theorem prodStep_pr {x : X → Input} {L : X → List Triple} {r : X → Bool} {a b c : X → ℕ}
     (p : Primrec x) (t : Primrec L) (d : Primrec r) (u : Primrec a)
@@ -54,9 +54,9 @@ theorem prodStep_pr {x : X → Input} {L : X → List Triple} {r : X → Bool} {
       ((aligned_pr t true (roots_pr u) (roots_pr v) (roots_pr w)).and
         (aligned_pr t false (sons_pr u) (sons_pr v) (sons_pr w)))
 
-theorem mapStep_pr {h n : X → ℕ} {L : X → List Double} {r : X → Bool} {a b : X → ℕ}
-    (p : Primrec h) (m : Primrec n) (t : Primrec L) (d : Primrec r) (u : Primrec a) (v : Primrec b) :
-    PrimrecPred fun z => mapStep (h z) (n z) (L z) (r z) (a z) (b z) := by
+theorem mapStep_pr {h : X → ℕ} {L : X → List Double} {r : X → Bool} {a b : X → ℕ}
+    (p : Primrec h) (t : Primrec L) (d : Primrec r) (u : Primrec a) (v : Primrec b) :
+    PrimrecPred fun z => mapStep (h z) (L z) (r z) (a z) (b z) := by
   unfold mapStep
   apply PrimrecPred.or
   · apply PrimrecPred.and (Primrec.eq.comp d (const true))
@@ -64,7 +64,7 @@ theorem mapStep_pr {h n : X → ℕ} {L : X → List Double} {r : X → Bool} {a
     apply prim_all_lt (nat_add.comp p (const 1))
     have slotP {s : X → ℕ} (g : Primrec s) :
         Primrec (fun z : X × ℕ => atSlot (s z.1) z.2) := atSlot_pr (g.comp fst) snd
-    exact (Primrec.eq.comp (nat_min.comp (fst.comp (slotP u)) (m.comp fst)) (fst.comp (slotP v))).and
+    exact (nat_le.comp (fst.comp (slotP v)) (fst.comp (slotP u))).and
       (copy_pr (t.comp fst) false (snd.comp (slotP u)) (snd.comp (slotP v)))
   · apply PrimrecPred.and (Primrec.eq.comp d (const false))
     apply PrimrecPred.or
@@ -85,14 +85,14 @@ theorem prodTest_pr {x : X → Input} {a b c : X → ℕ} (p : Primrec x)
   exact prodStep_pr (p.comp (fst.comp fst)) (snd.comp fst) (fst.comp snd)
     (fst.comp (snd.comp snd)) (fst.comp (snd.comp (snd.comp snd))) (snd.comp (snd.comp (snd.comp snd)))
 
-theorem mapTest_pr {h n a b : X → ℕ} (p : Primrec h) (m : Primrec n)
+theorem mapTest_pr {h a b : X → ℕ} (p : Primrec h)
     (u : Primrec a) (v : Primrec b) :
-    PrimrecPred fun z => mapTest (h z) (n z) (a z) (b z) := by
+    PrimrecPred fun z => mapTest (h z) (a z) (b z) := by
   have d := nat_add.comp (nat_add.comp u v) (const 1)
   have g := list_range.comp d
   apply mem_list.comp (pair (const false) (pair u v))
-  apply rounds_pr (F := fun z l (r : Double) => mapStep (h z) (n z) l r.1 r.2.1 r.2.2)
+  apply rounds_pr (F := fun z l (r : Double) => mapStep (h z) l r.1 r.2.1 r.2.2)
     (product_pr (const [true,false]) (product_pr g g)) _ d
-  exact mapStep_pr (p.comp (fst.comp fst)) (m.comp (fst.comp fst)) (snd.comp fst)
+  exact mapStep_pr (p.comp (fst.comp fst)) (snd.comp fst)
     (fst.comp snd) (fst.comp (snd.comp snd)) (snd.comp (snd.comp snd))
 end DirectTests.Finite

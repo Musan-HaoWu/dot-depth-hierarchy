@@ -17,7 +17,7 @@ def images (c : Config) := c.2.2.1
 def points (c : Config) := c.2.2.2.1
 def limit (c : Config) := c.2.2.2.2
 def orderCode (c : Config) (i p q : ℕ) :=
-  test c.1.1 i (depth c - 1) (decodeWord p) (decodeWord q)
+  test c.1 i (depth c) (decodeWord p) (decodeWord q)
 def atImage (a b : ℕ) (c : Config) := equiv c.1 0 (decodeWord a) (decodeWord b)
 def realStep (c : Config) (T : SupplyTable) (i : ℕ) (p : List (ℕ × ℕ)) (w : ℕ × ℕ) :=
   ∃ y ∈ points c, orderCode c i w.1 y ∧

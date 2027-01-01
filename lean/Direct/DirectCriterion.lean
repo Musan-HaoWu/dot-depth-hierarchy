@@ -1,4 +1,4 @@
-import DirectShort
+import DirectIsolated
 namespace Direct.Limits.System
 open TCS178
 set_option autoImplicit false

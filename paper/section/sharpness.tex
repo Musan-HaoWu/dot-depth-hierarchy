@@ -1,0 +1,69 @@
+% !TeX root = ../paper.tex
+\clearpage
+\appendix
+\section{Why two slots can cost the full height}\label{app:sharp}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sharp}]
+The two slots at one node must lift to equivalent choices.
+Our example forces a strict increase of a factor whenever the output
+changes. If either factor has height greater than one, each slot
+can even be lifted separately.
+
+Take \(\rho=1\). Put \(a=H_L-1\), \(b=H_R-1\).
+At every precision the factors are the chains
+\(\{0,\ldots,a\}\), \(\{0,\ldots,b\}\), with identity projections.
+The distance from \((x,y)\) to the top is
+\(s=(a-x)+(b-y)\).
+At precision \(d\ge1\) use the result preorder
+\[
+           E\equiv O<[d-2]<[d-3]<\cdots<[0].
+\]
+Here \(E,O\) are distinct points, and the symbols \([t]\) are
+present exactly for \(0\le t<d-1\). Put
+\[
+ \mu_d(x,y)=
+ \begin{cases}
+     [s] & s<d-1,\\
+     E   & s\ge d-1\text{ and }s\text{ is even},\\
+     O   & s\ge d-1\text{ and }s\text{ is odd}.
+ \end{cases}
+\]
+Projection fixes the two parity symbols and every exact distance still
+present. It replaces each remaining symbol by its parity. Thus the
+projections are onto and order preserving, and the maps \(\mu_d\)
+are monotone and commute with projection.
+
+To check the one-step hypothesis, suppose \(\mu_d(x,y)\le z\),
+\(d>1\). If \(z=[t]\) then \(t\le s\). Increase the coordinates
+until the remaining distance is \(t\), and project. If \(z\) is a
+parity symbol, \(s\ge d-1\). Keep the pair if its parity agrees.
+Otherwise increase one coordinate by one, possible because \(s>0\).
+The remaining distance is at least \(d-2\), so the output at \(d-1\)
+is exactly the desired parity symbol.
+
+Now take \(m=a+b+1\) and start at \((0,0)\). Its output at \(m\)
+is a parity symbol. One node with slots \(E,O\) lies above it.
+A splitting at precision one would assign equivalent pairs to the
+two slots. The product of the chains is a partial order, so the pairs
+would be equal. But \(E,O\) project to distinct points. This fails
+at \(m-\rho=H_L+H_R-2\), as claimed.
+
+For multiplication take \(a=b\) and use as one monoid the disjoint
+union of the chain, the result preorder, a unit and a zero.
+Distinct components are incomparable. The product of two chain elements
+is their value under \(\mu_d\). Every other product of two nonunits
+is zero. This operation is commutative and associative since a product
+of three nonunits is always zero. The order is compatible by
+monotonicity of \(\mu_d\). Extend projections by fixing the unit,
+zero and chain. They are surjective homomorphisms.
+
+For the cut property the only new cases are products with a unit,
+where one lifts on the other side, and zero products of nonunits,
+where the two projected factors suffice. The output preorder at
+precision one has height \(a+1\). Any point above the bottom of the
+chain is in the chain, so the same two slots still cannot be split.
+\end{proof}
+
+The example concerns the one-step lifting hypothesis in
+Theorem~\ref{thm:split}. It gives no lower bound for the specific
+word quotients or for the decision algorithm.

@@ -9,6 +9,10 @@ SHA256SUMS text eol=lf
 *.tex text eol=lf
 *.py text eol=lf
 *.log text eol=lf
+lean/.gitignore text eol=lf
+lean/README.md text eol=lf
+lean/paper-sha256.txt text eol=lf
+paper/LICENSE-lipics.md text eol=lf
 lean/LICENSE -text
 lean/LICENSE.formalpedia -text
 lean/NOTICE.md -text

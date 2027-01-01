@@ -1,0 +1,57 @@
+% !TeX root = ../paper.tex
+\section*{Formalization and AI Disclosure}\label{ai-disclosure}
+\addcontentsline{toc}{section}{Formalization and AI Disclosure}
+\begingroup\small
+\noindent\textbf{Formal statements.}
+The Lean~4 project is in \href{https://github.com/Musan-HaoWu/dot-depth-hierarchy/tree/v3/lean}{\texttt{lean/}}.
+In the namespace \texttt{DirectTests.Finite},
+\texttt{Query.arbitrary\_base} proves the finite model statement of
+Theorem~\ref{thm:model} for a finite quotient-closed Boolean algebra
+and a morphism to a finite monoid. It chooses the input tables before
+the height and the model before the query. The algorithm takes finite
+transition tables. The choice of tables for an abstract algebra is
+existential. Theorems \texttt{Query.finite\_tests} and
+\texttt{Query.decide} give a computable model and a computable
+predicate on codes, with the latter specified on valid tree queries.
+The model is given by representatives at a computed precision. Principal
+tests are interpreted on this quotient.
+
+Theorems \texttt{covering} and \texttt{membership} handle both positive
+and Boolean levels. Theorem \texttt{uniform\_machine} uses the binary
+encoding in Corollary~\ref{cor:machine}. The proof of the fixed-level
+problem, \texttt{TCS500.Atlas.TCS6561}, uses the unmodified Formalpedia
+definitions~\cite{tcs}.
+The development includes the forms of tree matching and factorization
+forests used in the proof. The code stores boundary cuts and previous
+signatures explicitly. The lemmas \texttt{Direct.Words.at\_positions}
+and \texttt{Direct.Words.exact\_positions} justify the presentation of
+Section~\ref{sec:cuts}.
+
+In \texttt{Direct.Products}, the theorem \texttt{Tower.uniformCoverage}
+proves Theorem~\ref{thm:products} from binary cuts and a bounded
+positive exponent. The lemma \texttt{powerTrigger} identifies the
+condition for \(\ell=|B|\) with acceptance of the idempotent power.
+In \texttt{Direct.Limits.Task}, \texttt{combineProducts} applies this
+theorem with \(\ell=1\), hence two iterations of the binary cut
+bound per round. The executable schedule uses cardinality bounds
+for the color monoid and the ideal height.
+
+\smallskip
+\noindent\textbf{Verification.}
+The project specifies Lean~4.33.1 and Mathlib revision
+\href{https://github.com/leanprover-community/mathlib4/commit/0df444a360eaa60ab8c11dca51a86af692955474}{\texttt{0df444a360ea}}.
+The verification script builds the local sources in an empty directory,
+checks their axiom dependencies against \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}, invokes
+\texttt{leanchecker --fresh}, and checks the proof dependencies of
+the main results. The source guide identifies the statements proved
+in Lean and the representations used there.
+
+\smallskip
+\noindent\textbf{AI disclosure.}
+We used OpenAI Codex extensively in developing the mathematics,
+writing and checking the Lean proofs, and drafting and revising the
+manuscript. This includes the comparison with Peng and Wu~\cite{pw}
+and the restructuring of the argument around the finite model theorem.
+The manuscript is still under review and revision by the authors.
+\par\endgroup

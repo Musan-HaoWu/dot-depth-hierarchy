@@ -1,0 +1,252 @@
+% !TeX root = ../paper.tex
+\section{One finite model for all trees}\label{sec:model}
+
+Can we cover \(\{a,b\}\) by finitely many languages, each disjoint
+from at least one of \(\{aa\}\) and \(\{bb\}\)? With tests for the occurrence
+of a letter we can. Use one language for words containing \(a\) and
+another for words containing \(b\). If the two forbidden languages
+are \(\{ab\}\) and \(\{ba\}\), every positive combination of those
+tests that accepts \(a\) hits both. Allowing negation changes the
+answer again.
+
+In general we can choose any finite family of tests from a prescribed
+class. The smallest positive neighborhood of a word is the intersection
+of all the chosen tests it passes. With negation, its neighborhood
+consists of the words giving exactly the same answers. A cover fails
+for this family if some word to be covered has a neighborhood meeting
+every forbidden language. The same word must work against all of them.
+This is a star, with the word at its center and one witness in each
+forbidden language. We will compute tests that suffice for all such
+stars, even when further stars are attached at their leaves.
+
+\subsection{Levels and queries}
+
+Let \(A\) be a finite alphabet. Write \(A^*\) for the monoid of words
+with identity \(\eps\). Fix a morphism \(\eta:A^*\to D\) into a finite
+monoid. Let \(\BB_0\) consist of all unions of its fibers. For \(i\ge1\)
+put
+\[
+  \HH_i=\Pol(\BB_{i-1}),\qquad \BB_i=\Bool(\HH_i).
+\]
+Here \(\Pol(\mathcal C)\) consists of finite unions of products
+\(L_0a_1L_1\cdots a_sL_s\) with \(L_t\in\mathcal C\) and \(a_t\in A\).
+Both \(s=0\) and the empty union are allowed. Boolean closure is relative
+to \(A^*\). We call \(i\) a \emph{grade}. Its positive and Boolean
+classes have levels \(i-\frac12\) and \(i\), respectively.
+
+This covers every finite Boolean algebra of languages closed under left
+and right quotients by words. Indeed, agreement on the algebra is a
+finite-index congruence by quotient closure. Its classes are the atoms,
+so the quotient map can serve as \(\eta\). Conversely, fibers of a
+finite monoid morphism generate such an algebra. All finite monoids
+are given by tables and morphisms by the images of letters. From a list
+of automata for the algebra one can compute the atoms and a representative
+of each nonempty atom, hence also the table. The usual dot-depth base
+distinguishes just \(\eps\) from nonempty words. The trivial base gives
+the Straubing--Th\'erien hierarchy~\cite{cohen,perrin}.
+
+Independently fix a coloring morphism \(\alpha:A^*\to M\) into a finite
+monoid and an integer \(h\ge1\). Given finite families
+\(\mathcal F_i\subseteq\HH_i\) for \(1\le i\le h\), put
+\[
+ u\pr{i}^{\mathcal F}v
+ \quad\Longleftrightarrow\quad
+ \forall L\in\mathcal F_i\ (u\in L\ \Longrightarrow\ v\in L).
+\]
+Write \(\eqv{i}^{\mathcal F}\) for the symmetric part of this preorder.
+A \emph{query} is a finite nonempty rooted tree, directed away from
+the root, with a color in \(M\) at each vertex and a symbol
+\(\pr{i}\) or \(\eqv{i}\) on each edge. Grades may vary arbitrarily.
+A realization assigns a word of the indicated color to each vertex,
+satisfying the edge relations for \(\mathcal F\). The root word is
+free. Vertices may receive equal words, but there are no constraints
+between separate branches.
+
+\begin{theorem}[Finite model, Peng and Wu~{\cite[Section~9.6]{pw}}]\label{thm:model}
+From \(\eta,\alpha,h\) one can compute finite families
+\(\mathcal F_i^*\subseteq\HH_i\) and a finite monoid quotient recognizing
+their languages and the colors such that, for every query \(T\),
+\[
+ T\text{ is realizable for }\mathcal F^*
+ \quad\Longleftrightarrow\quad
+ \text{for every finite }\mathcal F,\ T\text{ is realizable for }\mathcal F.
+\]
+\end{theorem}
+The assignment on the right may depend on the tests. The families on
+the left are computed before seeing \(T\). To evaluate \(T\) on the
+quotient, work from the leaves upwards. Keep a point of the required
+color if it has an appropriate successor among the retained points of
+each child. Independence of the subtrees proves this procedure correct.
+
+\subsection{Why stars suffice for covering}\label{sec:stars}
+
+Let \(K,H_1,\ldots,H_s\) be regular languages recognized by \(\alpha\).
+A \emph{cover} of \(K\) is a finite family from the proposed class
+whose union contains \(K\) and each of whose members misses some \(H_t\).
+For \(s=0\) only the empty family is allowed. At grade \(i\) use the
+following neighborhood in the computed model, writing \(R\) for its
+edge relation,
+\[
+ \begin{array}{c|c|c}
+ \text{class}&R&\text{neighborhood of }u\\ \hline
+ \HH_i & \pr{i}^{\mathcal F^*} & \{v:u\pr{i}^{\mathcal F^*}v\}\\
+ \BB_i & \eqv{i}^{\mathcal F^*} & \{v:u\eqv{i}^{\mathcal F^*}v\}.
+ \end{array}
+\]
+
+\begin{corollary}\label{cor:cover}
+A cover exists precisely when every computed neighborhood centered in
+\(K\) misses at least one \(H_t\). In particular, covering, separation
+and membership are uniformly decidable at all levels.
+\end{corollary}
+\begin{proof}
+These neighborhoods belong to the proposed class. For the positive
+case we use closure under finite intersections proved in
+Lemma~\ref{lem:pol}. There are only finitely many distinct neighborhoods,
+so the condition suffices. If it fails, choose a center in \(K\)
+and a witness in each \(H_t\) in its neighborhood. The star of their
+colors, with edges \(R\), is realizable for every finite choice of tests
+by Theorem~\ref{thm:model}. Given a proposed cover, take its members
+as tests in the positive case, or all their constituent positive tests
+in the Boolean case. A cover member containing the new center must
+then contain every new witness. Recognition by \(\alpha\) keeps the
+center in \(K\) and the witnesses in their respective \(H_t\), a
+contradiction.
+
+A single forbidden language gives separation by taking the union of a
+cover. Taking the complement of \(K\) as this language gives membership.
+Every finite input list admits a common recognizing morphism by taking
+the product of the transition monoids, with multiplication in reading
+order. At level zero use the \(\eta\)-fibers directly.
+\end{proof}
+
+The Boolean neighborhoods give an optimal partition in a precise sense.
+For each block \(P\) and every finite partition into \(\BB_i\)-languages,
+some part \(Q\) satisfies \(\alpha(P)\subseteq\alpha(Q)\). Use an
+agreement star listing all colors of \(P\) and tests defining the other
+partition. Thus the subsets of \(M\) found together in a block of
+\emph{every} such partition, the pointlike sets, are exactly the subsets
+of images of computed blocks. This includes the empty set.
+
+\subsection{The Boolean step and related work}
+
+Cohen and Brzozowski introduced dot-depth~\cite{cohen}.
+Brzozowski and Knast proved that the hierarchy is infinite~\cite{strict},
+and Knast characterized level one~\cite{knast}. The question of
+decidability at every level is Problem~178 of \tcslist~\cite{tcs}.
+Our input includes the level.
+
+For \(i\ge1\), Place and Zeitoun~\cite[Corollary~12.3]{generic} proved that
+\[
+  \text{decidable }\BB_i\text{-covering}
+       \quad\Longrightarrow\quad
+  \text{decidable }\BB_{i+1}\text{-membership}.
+\]
+Their level-two covering results~\cite[Corollaries~3.11 and~3.12]{ddtwo}
+thus give level-three membership for both classical
+hierarchies~\cite{ddthree,generic}. To iterate the reduction we need
+level-three \emph{covering}, where one center must work against a
+whole list of forbidden languages.
+
+Place's \(\Sigma\)-trees~\cite[Section~IV.B]{placetrees} and the
+junctures of Place and Zeitoun~\cite[Section~5.2]{higher} already
+require a common word for several comparisons. See also~\cite{place}.
+Li~\cite[Theorem~3.1 and Section~6]{li} decides feasibility of a given
+tree of positive comparisons and uses stars for half-level covering.
+Here we must choose the tests before the tree is given.
+
+\paragraph*{Relation to Peng and Wu.}
+Independently of Peng and Wu~\cite[p.~3]{pw}, we proved that
+integer-level dot-depth covering is uniformly decidable by reducing
+it to simultaneous agreement of automaton states~\cite[Theorem~2.2]{wuzhao}.
+Peng and Wu extended this result to arbitrary finite quotient-closed
+Boolean bases and obtained one finite model for all mixed tree
+queries~\cite[Sections~9.5--9.6]{pw}. Following their
+approach~\cite[Sections~2--3 and~4.2]{pw}, we separate the soundness of the
+row rules from the construction of the rows and use chains of principal
+two-sided ideals to bound successive changes. Our earlier proof used a related
+rank counting two-sided divisors~\cite[Lemma~3.8]{wuzhao}.
+
+\paragraph*{Our contribution.}
+We give a new proof of Theorem~\ref{thm:model} using finite quotients
+of \(A^*\). Universal trees and maximal witnesses at successive grades
+yield a simulation that preserves all mixed queries
+(Theorem~\ref{thm:mixed}). Under a one-step lifting hypothesis, we
+prove the sharp bound \(H_L+H_R-1\) on the precision lost in cutting
+an entire tree, where \(H_L,H_R\) are the heights of the two factor
+orders (Section~\ref{sec:lift}). Finally, our selection theorem shows
+that stabilization along each path yields finitely many representatives
+that suffice at all later precisions (Theorem~\ref{thm:selection}).
+
+\subsection{How the proof fits together}\label{sec:roadmap}
+
+If one refinement leaves the color sets unchanged, how do we know
+that no later refinement will split them? We stop when a finite test
+succeeds. Figure~\ref{fig:proof} separates the two questions this
+raises.
+
+\paragraph*{Why does a successful test suffice?}
+The test compares finite sets of demands in the quotients of
+Section~\ref{sec:cuts}. The universal tree of Section~\ref{sec:trees}
+records all positive branches above a point. Section~\ref{sec:rows}
+gives four rules ensuring that branches can share a root.
+The joint tuples of Section~\ref{sec:joint} let us verify the rules
+from the outcome of the test in Section~\ref{sec:cert}.
+
+\paragraph*{Why will some test succeed?}
+The difficulty is to add a grade to a joint tuple while retaining
+the demands already met. We first cut a whole diagram along a
+factorization (Section~\ref{sec:lift}), then handle products of
+arbitrary length (Section~\ref{sec:products}). The resulting extension
+property lets us choose the precisions one grade at a time
+(Section~\ref{sec:selection}). This proves termination of the search
+in Section~\ref{sec:algorithm}.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  box/.style={draw=hair,fill=ink!2,rounded corners=2pt,
+    align=center,text width=3.82cm,minimum height=10.4mm,
+    inner xsep=1.6pt,inner ysep=3pt,font=\small,text=ink},
+  main/.style={box,draw=teal,fill=teal!5},
+  link/.style={->,draw=ink!78,line width=.66pt,rounded corners=2pt},
+  use/.style={link,draw=teal,line width=.85pt}]
+ \node[box] (trees) at (-2.32,0)
+   {Universal trees\\[-1pt]{\footnotesize Section~\ref{sec:trees}}};
+ \node[box] (cuts) at (2.32,0)
+   {Finite quotients\\[-1pt]{\footnotesize Section~\ref{sec:cuts}}};
+ \node[box] (rows) at (-4.65,-1.7)
+   {A common root\\[-1pt]{\footnotesize Theorem~\ref{thm:rows}}};
+ \node[box] (joint) at (0,-1.7)
+   {Joint tuples\\[-1pt]{\footnotesize Section~\ref{sec:joint}}};
+ \node[box] (split) at (4.65,-1.7)
+   {Cutting a diagram\\[-1pt]{\footnotesize Proposition~\ref{prop:cuts}}};
+ \node[main] (test) at (0,-3.35)
+   {The finite test\\[-1pt]{\footnotesize Definition~\ref{def:certificate}}};
+ \node[box] (add) at (4.65,-3.35)
+   {Adding a grade\\[-1pt]{\footnotesize Thm.~\ref{thm:add} via Thm.~\ref{thm:products}}};
+ \node[main] (sound) at (-4.65,-5.05)
+   {A pass suffices\\[-1pt]{\footnotesize Proposition~\ref{prop:test}}};
+ \node[main] (exists) at (4.65,-5.05)
+   {Some vector passes\\[-1pt]{\footnotesize Thm.~\ref{thm:exists} via Thm.~\ref{thm:selection}}};
+ \node[main,text width=5.1cm] (endpt) at (0,-6.65)
+   {One model for all queries\\[-1pt]{\footnotesize Theorem~\ref{thm:model}, proved in Section~\ref{sec:algorithm}}};
+ \draw[link] (trees) -- (rows);
+ \draw[link] (trees) -- (joint);
+ \draw[link] (cuts) -- (joint);
+ \draw[link] (cuts) -- (split);
+ \draw[link] (joint) -- (split);
+ \draw[link] (joint) -- (test);
+ \draw[link] (rows) -- (sound);
+ \draw[link] (split) -- (add);
+ \draw[link] (add) -- (exists);
+ \draw[use] (test.south) -- (0,-4.18) -| (-2.18,-5.05) -- (sound.east);
+ \draw[use] (0,-4.18) -| (2.18,-5.05) -- (exists.west);
+ \draw[use] (sound.south) |- (endpt.west);
+ \draw[use] (exists.south) |- (endpt.east);
+\end{tikzpicture}
+\caption{The main dependencies of the proof. The two sides use the
+same finite test. On the left we turn its output into rows and use
+Theorem~\ref{thm:mixed} on mixed queries. On the right we lift cuts and choose the
+precisions at which to run the test.}\label{fig:proof}
+\end{figure}

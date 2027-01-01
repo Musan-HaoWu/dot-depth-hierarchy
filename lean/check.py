@@ -1,4 +1,4 @@
-"""Check the frozen v2 sources against a build log and, when present, the paper."""
+"""Check the frozen v3 sources against a build log and, when present, the paper."""
 import argparse
 import hashlib
 import re
@@ -32,13 +32,12 @@ def check_log(logfile):
     hashes = {name: h for h, name in entries}
     sources = {"TCS178.lean": root / "TCS178.lean"}
     direct = list((root / "Direct").glob("*.lean"))
-    extra = list((root / "Supplement").glob("*.lean"))
-    sources.update({p.name: p for p in direct + extra})
+    sources.update({p.name: p for p in direct})
     sources.update({p.relative_to(root).as_posix(): p for p in (root / "Definitions").rglob("*.lean")})
     require(len(entries) == len(sources) and hashes.keys() == sources.keys(),
             "Module inventory differs from the verification log.")
     roots = set(re.findall(r'^  "([A-Za-z0-9_]+)",?$', (root / "lakefile.toml").read_text(), re.M))
-    require(roots == {p.stem for p in direct + extra if p.stem != "Route"},
+    require(roots == {p.stem for p in direct if p.stem != "Route"},
             "Lake module inventory differs from the local sources.")
     for name, file in sources.items():
         require(sha(file) == hashes[name], f"Stale log for {name}")
@@ -46,48 +45,58 @@ def check_log(logfile):
             mod = name[:-5].replace("/", ".")
             require(re.search("^" + re.escape(mod) + r" exit=0 ", log, re.M),
                     f"Missing compile result for {mod}")
-        forbid = r"\b(sorry|sorryAx|admit|native_decide)\b|^\s*axiom\s"
+        forbid = r"\b(sorry|sorryAx|admit|native_decide)\b|^\s*(?:axiom|postulate)\s"
         require(not re.search(forbid, file.read_text(encoding="utf-8"), re.M), f"Review {name}")
-    def audit_names(file):
-        names = file.read_text().split("def checkedNames", 1)[1].split("]", 1)[0]
-        return re.findall(chr(96) + r"([\w.]+)", names)
 
-    core = audit_names(root / "Direct/DirectAudit.lean")
-    supplement = audit_names(root / "Supplement/SupplementAudit.lean")
-    audited = core + supplement
-    require(len(audited) == len(set(audited)), "The audit list has repeated entries.")
+    imported = len(sources) - 2
     markers = [
-        f"Verified {len(core)} direct results.",
-        f"Verified {len(supplement)} supplementary results and both proof paths.",
-        "SupplementAudit kernel replay exit=0 replaying SupplementAudit with --fresh",
-        f"VERIFIED {len(extra)} supplementary modules.",
+        f"Axiom check passed for {imported} imported project modules,",
         "DirectAudit kernel replay exit=0 replaying DirectAudit with --fresh",
         "Proof dependency checks exit=0",
-        f"VERIFIED {len(sources)-1-len(extra)} modules plus Route.lean",
+        f"VERIFIED {len(sources)-1} modules plus Route.lean",
     ]
     for key in markers:
         require(key in log, f"Missing verification result {key}")
     require("sorryAx" not in log and "error:" not in log, "Unexpected diagnostic in verification log.")
-    for endpoint in ("TCS500.Atlas.TCS6561", "DirectTests.Finite.uniform_machine"):
-        require(f"{endpoint} uses universal trees and avoids the previous sufficiency proofs." in log,
-                f"Missing proof dependency check for {endpoint}")
-        require(f"'{endpoint}' depends on axioms: [propext, Classical.choice, Quot.sound]" in log,
-                f"Unexpected axioms for {endpoint}")
-    for endpoint in ("TCS500.Atlas.TCS6561ByChain", "DirectTests.Finite.uniformByChain"):
-        require(f"{endpoint} uses the repeated top-grade chain independently of the branching proof." in log,
-                f"Missing independent chain proof for {endpoint}")
-        require(f"'{endpoint}' depends on axioms: [propext, Classical.choice, Quot.sound]" in log,
-                f"Unexpected axioms for {endpoint}")
-    for endpoint in ("Direct.Limits.System.byStability", "DirectTests.Finite.ParityDFA.parityGap"):
-        require(f"'{endpoint}' depends on axioms: [propext, Classical.choice, Quot.sound]" in log,
-                f"Unexpected axioms for {endpoint}")
-    for lemma in ("Direct.Graded.Frame.universal", "Direct.Limits.System.commonAnnotation",
-                  "Direct.commonWitness", "Direct.Limits.System.jointRoot", "Direct.SplitSystem.uniform",
-                  "TCS178.Blocks.partition", "Direct.Products.Tower.uniformCoverage",
-                  "Direct.Tower.eventual_reference", "Direct.Selection.badIntervals"):
-        require(f" {lemma} both " in log, f"Missing shared proof dependency {lemma}")
-    print(f"{len(sources)} Lean sources and {len(audited)} audited theorems agree with {logfile.name}.")
-
+    roots = [
+        "TCS500.Atlas.TCS6561",
+        "DirectTests.Finite.uniform_machine",
+        "DirectTests.Finite.membership",
+        "DirectTests.Finite.covering",
+        "DirectTests.Finite.Query.arbitrary_base",
+    ]
+    common = [
+        "Direct.Rows.Table.sound",
+        "Direct.Graded.Frame.normalize",
+        "Direct.Limits.System.readSaturated",
+        "Direct.Limits.System.Cuts.splitCut",
+        "TCS178.jointSplit",
+        "Direct.Limits.Stage.idealHeight",
+        "Direct.Products.Tower.uniformCoverage",
+        "Direct.Products.balancedDemand",
+        "Direct.Products.alternatingPieces",
+        "Direct.Products.singlePieces",
+        "Direct.Products.absorb_power",
+        "Direct.Products.score_gain",
+        "Direct.Limits.readyCorrection",
+        "Direct.Limits.Task.combineProducts",
+        "Direct.Resolution.select",
+    ]
+    for endpoint in roots:
+        require(f"Body checks passed for {endpoint}" in log, f"Missing proof check for {endpoint}")
+        for lemma in common:
+            term = f"Proof path from {endpoint} to {lemma}"
+            require(term in log, f"Missing {term}")
+    for endpoint in roots + ["DirectTests.Finite.Query.decide",
+                             "DirectTests.Finite.Query.finite_tests",
+                             "DirectTests.Finite.Rates.uniform"]:
+        line = f"'{endpoint}' depends on axioms: [propext, Classical.choice, Quot.sound]"
+        require(line in log, f"Unexpected axioms for {endpoint}")
+    imports = {m for f in sources.values() for line in f.read_text().splitlines()
+               if line.startswith("import Mathlib") for m in line.split()[1:] if m.startswith("Mathlib")}
+    require(sorted(imports) == (root / "mathlib-imports.txt").read_text().splitlines(),
+            "The list of Mathlib imports is stale.")
+    print(f"{len(sources)} Lean files, the audit and all five proof dependency checks agree with {logfile.name}.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)

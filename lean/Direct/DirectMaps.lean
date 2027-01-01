@@ -84,22 +84,22 @@ namespace Direct
 open Shape
 set_option autoImplicit false
 variable {M : Type}
-theorem cmp_comp (d : Nat) (c : Nat → Nat) :
-    Compose (Letter.cmp (M := M) id d) (Letter.cmp c d) (Letter.cmp c d) := by
+theorem cmp_comp (d : Nat) :
+    Compose (Letter.cmp (M := M) d) (Letter.cmp d) (Letter.cmp d) := by
   induction d with
   | zero => exact fun _ _ _ e => False.elim e
   | succ d ih =>
     intro a b t x y
     rw [Letter.cmp] at x y ⊢
-    exact ⟨x.1.trans y.1,fun i => (congrArg c (x.2.1 i)).trans (y.2.1 i),
+    exact ⟨x.1.trans y.1,fun i => Nat.le_trans (y.2.1 i) (x.2.1 i),
       fun i => composeList (composeTree (composeList ih)) _ _ _ (x.2.2 i) (y.2.2 i)⟩
 
-theorem into_comp (d : Nat) (c : Nat → Nat) :
-    Compose (into (M := M) d id) (into d c) (into d c) :=
-  composeTree (composeList (cmp_comp d c))
+theorem into_comp (d : Nat) :
+    Compose (into (M := M) d) (into d) (into d) :=
+  composeTree (composeList (cmp_comp d))
 
-theorem single_copy (s : M) (d : Nat) (c : Nat → Nat) :
-    ∀ a b, Letter.cmp c d a b → single s d b → single s d a := by
+theorem single_copy (s : M) (d : Nat) :
+    ∀ a b, Letter.cmp d a b → single s d b → single s d a := by
   induction d with
   | zero => exact fun _ _ e => False.elim e
   | succ d ih =>
@@ -126,14 +126,14 @@ theorem prod_more [TCS178.Sem M] (d : Nat) :
     rw [Letter.mul] at h ⊢
     exact ⟨h.1,h.2.1,h.2.2.1,fun i => zipLift (treeLift (zipLift ih)) _ _ _ (h.2.2.2 i)⟩
 
-theorem cmp_more (c : Nat → Nat) (d : Nat) :
-    ∀ a b, Letter.cmp (M := M) c d a b → Letter.cmp c (d+1) a b := by
+theorem cmp_more (d : Nat) :
+    ∀ a b, Letter.cmp (M := M) d a b → Letter.cmp (d+1) a b := by
   induction d with
   | zero => exact fun _ _ e => False.elim e
   | succ d ih =>
     intro a b e
     rw [Letter.cmp] at e ⊢
-    have step u v (m : Copy (Letter.cmp (M := M) c d) u v) : Copy (Letter.cmp c (d+1)) u v := by
+    have step u v (m : Copy (Letter.cmp (M := M) d) u v) : Copy (Letter.cmp (d+1)) u v := by
       intro x hx
       obtain ⟨y,hy,r⟩ := m x hx
       exact ⟨y,hy,ih x y r⟩

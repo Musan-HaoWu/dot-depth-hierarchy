@@ -1,4 +1,4 @@
-import DirectStabilize
+import V7Budget
 namespace Direct.Limits
 set_option autoImplicit false
 open TCS178 TCS178.OrdSem
@@ -91,7 +91,7 @@ theorem expandSeen (p : B.Exact M) (E : UnitInfo M)
     {x y g} (h : S.Seen n j r x y g) (ix : Idem x) (iy : Idem y) (ig : Idem g) :
     S.Seen n j r x y (g * B.demand S.V k j r x * g) := by
   obtain ⟨f,jf,old,obs,id⟩ := S.idempotentPreimage fin h ix iy ig
-  obtain ⟨a,ja,s,q⟩ := stationary p E fin jf ix id hj room
+  obtain ⟨a,ja,s,q⟩ := rankedExpansion p E fin jf ix id hj room
   exact ⟨a,ja,(Old.ext (fun i u => congrArg (B.restrict _ _) (s i u))).trans old,
     by rw [q,obs]⟩
 
@@ -114,4 +114,34 @@ noncomputable def target (p : B.Exact M) (E : UnitInfo M)
   expand := S.expandSeen p E fin hj room
 #print axioms expandSeen
 end Stage
+
+/-- At a fixed idempotent input, one correction is already idempotent.
+Its square is still ready, hence bounded by the base demand. -/
+theorem readyCorrection {U Y T : Type} [Sem U] [OrdSem Y] [OrdSem T]
+    {D : Target U Y T} {e : U} {b : Y} {g : T}
+    (h : Ready D e b g) (ie : Idem e) (ib : Idem b) (ig : Idem g) :
+    Idem (g * D.Q e * g) ∧ Ready D e b (g * D.Q e * g) := by
+  let v := g * D.Q e * g
+  have sound {a} (p : Ready D e b a) : a ≤ D.Q e := by
+    obtain ⟨_,u,_⟩ := p
+    exact D.sound u
+  have a : g*v = v := by
+    unfold v
+    rw [← Sem.assoc,← Sem.assoc,show g*g=g from ig]
+  have z : v*g = v := by
+    unfold v
+    rw [Sem.assoc (g * _) g g,show g*g=g from ig]
+  have vg : g ≤ v := by
+    have low := mono (mono (refl g) (sound h)) (refl g)
+    rw [show g*g=g from ig,show g*g=g from ig] at low
+    exact low
+  have u := oldPower ie ib ig h
+  refine ⟨?_,u⟩
+  have top : v*v ≤ D.Q e := sound (readySame ie ib u u)
+  apply anti
+  · have r := mono (mono (refl g) top) (refl g)
+    rw [← Sem.assoc g v v,a,Sem.assoc v v g,z] at r
+    exact r
+  · exact trans (show v ≤ g*v by rw [a]; exact refl _) (mono vg (refl _))
+#print axioms readyCorrection
 end Direct.Limits

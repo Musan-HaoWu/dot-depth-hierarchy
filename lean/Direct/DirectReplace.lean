@@ -34,8 +34,8 @@ theorem depth (d : Nat) {i n : Nat} {l : Letter M} (hi : i ≤ B.h)
     exact ⟨ft.1,all_imp _ ft.2 (fun _ u => ⟨u.1,fun _ r =>
       ih valid.2 (by omega) (u.2 _ r)⟩)⟩
 
-theorem shortCmp (c : Nat → Nat) (d e : Nat) {i n : Nat} {a b : Letter M}
-    (h : B.legal d i n a) (m : Letter.cmp c e a b) : Letter.cmp c d a b := by
+theorem shortCmp (d e : Nat) {i n : Nat} {a b : Letter M}
+    (h : B.legal d i n a) (m : Letter.cmp e a b) : Letter.cmp d a b := by
   induction d generalizing e i n a b with
   | zero => exact False.elim h
   | succ d ih =>
@@ -74,11 +74,11 @@ theorem construct {i n : Nat} {l : Letter M} (mem : i ∈ low B.h)
   · obtain ⟨a,b⟩ := outside j e
     simp [a,b,Every]
 
-theorem compare {i n : Nat} {a b : Letter M} {c : Nat → Nat}
+theorem compare {i n : Nat} {a b : Letter M}
     (h : B.legal B.h i n a) (im : a.image = b.image)
-    (params : ∀ j, c (a.params j) = b.params j)
-    (cp : ∀ j, Copy (into B.h c) (a.req j) (b.req j)) :
-    Letter.cmp c B.h a b := by
+    (params : ∀ j, b.params j ≤ a.params j)
+    (cp : ∀ j, Copy (into B.h) (a.req j) (b.req j)) :
+    Letter.cmp B.h a b := by
   generalize eq : B.h = d at h ⊢
   cases d with
   | zero => exact False.elim h
@@ -88,7 +88,7 @@ theorem compare {i n : Nat} {a b : Letter M} {c : Nat → Nat}
     refine ⟨im,params,?_⟩
     intro j t ht
     obtain ⟨s,m,u⟩ := cp j t ht
-    exact ⟨s,m,mapsTree (mapsList (fun _ _ => shortCmp c d B.h)) _ _
+    exact ⟨s,m,mapsTree (mapsList (fun _ _ => shortCmp d B.h)) _ _
       (all_imp _ ((h j).2.2 t ht).2 (fun _ w => w.2)) u⟩
 
 end Direct.Limits

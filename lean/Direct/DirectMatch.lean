@@ -1,7 +1,6 @@
 import DirectSelection
 
-/-! Sections 8.3–8.5. Points are represented by words. Projection to precision d
-is the same representative interpreted at d. It need not realize the earlier point. -/
+/-! Comparing filled trees at two precisions by matching their suppliers. -/
 namespace Direct
 set_option autoImplicit false
 variable {X L : Type}
@@ -126,23 +125,5 @@ decreasing_by
     subst_vars; simp only [Rose.node.sizeOf_spec]
     omega
 
-def matchD (tree : Nat → X → Rose (List L)) (a b : Demand X) :=
-  b.k ≤ a.d ∨ V.Real a.d b.x (tree a.k a.x)
-
-theorem demandAF (tree : Nat → X → Rose (List L))
-    (truth : ∀ k, 1 ≤ k → ∀ x, V.Real k x (tree k x))
-    (a : AF V.matchL) : AF (V.matchD tree) := by
-  intro x
-  have f (i) := V.mark _ _ (x i).pos (x i).kd _ _ (truth _ (x i).pos (x i).x)
-  let t := fun i => Classical.choose (f i)
-  have h (i) : V.erase (t i) = tree (x i).k (x i).x ∧
-      V.Valid (x i).k (x i).d (x i).x (t i) := Classical.choose_spec (f i)
-  obtain ⟨i,j,ij,r⟩ := Rose.kruskal (families a) t
-  refine ⟨i,j,ij,?_⟩
-  by_cases gap : (x i).d < (x j).k
-  · right
-    rw [← (h i).1]
-    exact V.pull (Nat.le_trans (x i).pos (x i).kd) gap r (h i).2 (h j).2
-  · exact Or.inl (Nat.le_of_not_lt gap)
 end View
 end Direct

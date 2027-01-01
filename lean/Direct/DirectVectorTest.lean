@@ -65,7 +65,7 @@ theorem nums_exist (z : ¬ Small x) (l : List ℕ) : ∃ t, nums x l t := by
   have b : k < K+1 := Nat.lt_succ_of_le (includes m)
   simp [readList,b]
 theorem bounds_eq (z : ¬ Small x) (c : nums x p t) :
-    bounds p t = ((plan x z).R.S.levels (plan x z).b).assemble.bounds (readList p) := by
+    bounds p t = ((plan x z).S.levels (plan x z).b).assemble.bounds (readList p) := by
   funext i
   have g : readList p i ∈ 0::p := by
     unfold readList
@@ -75,44 +75,26 @@ theorem bounds_eq (z : ¬ Small x) (c : nums x p t) :
   exact (numeric_iff z).mp (c _ g)
 
 def rowsCheck (x : Input) (p t : List ℕ) :=
-  ∃ z : ¬ Small x, (plan x z).R.S.checkRows (plan x z).b (readList p) (bounds p t)
+  ∃ z : ¬ Small x, (plan x z).S.checkRows (plan x z).b (readList p) (bounds p t)
 
 def attempt (x : Input) (p t : List ℕ) :=
   admissible x p t ∧ nums x p t ∧ rowsCheck x p t
 
-theorem attempt_iff :
-    (∃ t, attempt x p t ∧ k = bounds p t 1) ↔
-      ∃ z : ¬ Small x, Accepted x k (plan x z).R (plan x z).B (plan x z).b p := by
+theorem attempt_iff (z : ¬Small x) :
+    (∃ t, attempt x p t) ↔ p.length = x.2.1+1 ∧
+      ((plan x z).S.levels (plan x z).b).assemble.Certificate (readList p) := by
+  let P := plan x z
+  rw [← P.S.treeCertificate P.b]
   constructor
-  · rintro ⟨t,⟨⟨z,l,r⟩,m,⟨_,q⟩⟩,e⟩
-    rw [bounds_eq z m] at e
-    refine ⟨z,by unfold Small at z; omega,(plan x z).height,l,?_,e⟩
+  · rintro ⟨t,⟨_,l,r⟩,m,⟨_,q⟩⟩
     rw [bounds_eq z m] at q r
     unfold decreasing at r
-    rw [← (plan x z).height] at r
-    exact ⟨r,q⟩
-  · rintro ⟨z,_,h,l,⟨r,q⟩,e⟩
+    rw [← P.height] at r
+    exact ⟨l,r,q⟩
+  · rintro ⟨l,r,q⟩
     obtain ⟨t,m⟩ := nums_exist z p
-    refine ⟨t,⟨⟨z,l,?_⟩,m,z,?_⟩,?_⟩
-    · rw [bounds_eq z m,← h]; exact r
+    refine ⟨t,⟨z,l,?_⟩,m,z,?_⟩
+    · rw [bounds_eq z m,← P.height]; exact r
     · rw [bounds_eq z m]; exact q
-    · rw [bounds_eq z m]; exact e
-
-abbrev Query := Input × List ℕ × List ℕ
-def Inner := Semi fun z : Query => attempt z.1 z.2.1 z.2.2
-theorem vector_test (s : Inner) : FiniteTest plan := by
-  unfold FiniteTest Trial
-  apply Semi.and (table_semi (fst.comp fst) (fst.comp (snd.comp fst)) (snd.comp (snd.comp fst)))
-  apply Semi.or
-  · exact Semi.prim ((small_pr (fst.comp fst)).and
-      ((Primrec.eq.comp snd (const [])).and (Primrec.eq.comp (fst.comp (snd.comp fst)) (const 1))))
-  · let P := fun (w : (Input × Report) × List ℕ) (t : List ℕ) =>
-      attempt w.1.1 w.2 t ∧ w.1.2.1 = bounds w.2 t 1
-    have h : Semi (fun z : ((Input × Report) × List ℕ) × List ℕ => P z.1 z.2) := by
-      unfold Inner at s
-      apply Semi.and (s.comp (pair (fst.comp (fst.comp fst)) (pair (snd.comp fst) snd)))
-      exact Semi.prim (Primrec.eq.comp (fst.comp (snd.comp (fst.comp fst)))
-        (read_pr snd (read_pr (snd.comp fst) (const 1))))
-    exact (Semi.ex (D := P) h).of_eq (fun _ => attempt_iff)
 
 end DirectTests.Finite

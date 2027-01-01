@@ -1,4 +1,5 @@
-import DirectTrial
+import V7Machine
+import DirectCodes
 open LanguageBase.Generation LanguageBase.Generation.Ordinary
 open LanguageBase.Generation.Effective
 namespace DirectTests.Finite
@@ -36,7 +37,6 @@ theorem step_pr {D : X → Program} {s a : X → ℕ} (d : Primrec D)
 theorem states_pr {D : X → Program} (d : Primrec D) :
     Primrec (fun x => (D x).states) :=
   list_cons.comp (fst.comp d) (list_cons.comp (const 0) (list_flatten.comp (snd.comp d)))
-
 
 def exec (D : Program) (s : ℕ) (u : C) := u.foldl D.step s
 theorem exec_pr {D : X → Program} {s : X → ℕ} {u : X → C}
@@ -82,4 +82,37 @@ def box (a n : ℕ) := Direct.Pool.lists (List.range a) n
 theorem inside (w : Word a) {n} (h : (code w).length ≤ n) : code w ∈ box a n :=
   Direct.Pool.lists_ok _ _ _ h (fun i m => List.mem_range.mpr
     ((valid_iff _).mpr ⟨w,rfl⟩ i m))
+def action (D : Program) (u v : C) :=
+  ∀ s ∈ D.states, exec D s u = exec D s v
+
+theorem action_pr {D : X → Program} {u v : X → C}
+    (p : Primrec D) (f : Primrec u) (g : Primrec v) :
+    PrimrecPred fun z => action (D z) (u z) (v z) := by
+  unfold action
+  apply prim_all (states_pr p)
+  exact Primrec.eq.comp (exec_pr (p.comp fst) snd (f.comp fst))
+    (exec_pr (p.comp fst) snd (g.comp fst))
+
+theorem act_run {a : ℕ} (D : Program) (s : D.State) (w : Word a) :
+    ((D.trans a w).act s).val = run D.step s.val w := by
+  induction w using word_induction with
+  | nil => rw [map_one]; rfl
+  | snoc u b ih =>
+    rw [run_snoc,← ih,map_mul,Program.trans,FreeMonoid.lift_eval_of]
+    rfl
+
+theorem action_iff {a : ℕ} (D : Program) (s t : Word a) :
+    action D (code s) (code t) ↔ D.trans a s = D.trans a t := by
+  constructor
+  · intro p
+    have e : (D.trans a s).act = (D.trans a t).act := by
+      funext i
+      apply Subtype.ext
+      rw [act_run,act_run,← exec_code,← exec_code]
+      exact p i.val i.property
+    exact congrArg Action.mk e
+  · intro e i hi
+    rw [exec_code,exec_code,← act_run D (⟨i,hi⟩ : D.State),
+      ← act_run D (⟨i,hi⟩ : D.State), e]
+
 end DirectTests.Finite

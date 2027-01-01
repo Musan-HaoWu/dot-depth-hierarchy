@@ -1,6 +1,6 @@
 import Std
 
-/-! Section 8.2. Almost-full relations. No transitivity hypothesis is used. -/
+/-! Almost-full relations. No transitivity hypothesis is used. -/
 namespace Direct
 set_option autoImplicit false
 variable {X : Type}

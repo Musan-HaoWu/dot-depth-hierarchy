@@ -1,0 +1,187 @@
+% !TeX root = ../paper.tex
+\section{A universal tree for several preorders}\label{sec:trees}
+
+For this section \(X,Y\) are nonempty finite sets, each with a coloring
+into an arbitrary set \(M\) and \(h\) preorders. The preorders can be
+unrelated until Section~\ref{sec:mixed}. No multiplication is involved.
+
+\subsection{Branches and slots}
+
+A \emph{branch of grade \(i\)} is a finite colored rooted tree with a
+formal incoming edge of grade \(i\). All edges are positive comparisons
+and their grades never decrease along a path, including the incoming
+edge. A point \(x\) \emph{supports} the branch if its root can be
+realized at some \(a\) with \(x\pr{i}a\). The anchor \(x\) is external
+to the branch and has no prescribed color. Write \(\TT_i^X(x)\) for
+the set of such branches.
+
+A \emph{template} of grade \(i\) is a finite rooted tree of nonempty
+lists of \emph{slots}. Call this the outer tree. Each slot carries a
+color and, for every \(j>i\), a finite list of grade-\(j\) templates.
+These lists may be empty. We fix orders on children and lists to identify
+positions when multiplying templates later. Write \(\nu\le\mu\) if
+the node of slot \(\nu\) is the same as or an ancestor of the node of
+\(\mu\). Thus every pair of slots at one node is ordered both ways.
+
+Write \(x\supp_i P\) if one can choose points \(a_\nu\) of the
+specified colors for the outer slots of \(P\) such that
+\[
+ x\pr{i}a_\nu,\qquad
+ \nu\le\mu\ \Longrightarrow\ a_\nu\pr{i}a_\mu,\qquad
+ a_\nu\supp_j Q\quad\text{for every grade-\(j\) entry \(Q\) at \(\nu\)} .
+\]
+All entries at one slot use its one point. All slots at a node use one
+class. These are different requirements. Two red points in the same
+grade-one class might each see just one of blue and green at grade
+two. They can fill two red slots with one requirement each. Neither
+can fill a red slot that requires both colors.
+
+A \emph{reading} chooses any outer slot for the root of a branch,
+copying its color. A same-grade child continues at any greater or equal
+slot, and a higher-grade child starts a reading of an entry of that
+grade at the chosen slot. All choices can be repeated or omitted
+independently. Denote the set of readings by \(\Read_i(P)\).
+It follows by substitution that \(x\supp_i P\) implies
+\(\Read_i(P)\subseteq\TT_i^X(x)\).
+
+\begin{definition}[Universal tree]\label{def:universal}
+To form \(\UU_i^X(x)\), put one slot for each point \(a\in[x]_i\)
+at the root. Give it the color of \(a\) and the one entry
+\(\UU_j^X(a)\) at each grade \(j>i\). For each class strictly above
+\([x]_i\), attach one outer child \(\UU_i^X(b)\) for a representative
+\(b\) of that class.
+\end{definition}
+A recursion path changes grade or strictly increases the class, so it
+visits at most \(h|X|\) nodes. The same subtree can be stored once
+and used independently. Filling each slot with its defining point shows
+\(x\supp_i\UU_i^X(x)\).
+
+\begin{lemma}[Expansion]\label{lem:expand}
+Given a template \(P\) of grade \(i\) and \(N\ge1\), one can form a
+single branch \(E_N(P)\in\Read_i(P)\) such that for any \(Y\) with
+at most \(N\) classes on a chain in each preorder and any \(y\in Y\),
+\[
+                 E_N(P)\in\TT_i^Y(y)\quad\Longrightarrow\quad
+                 y\supp_i P .
+\]
+\end{lemma}
+\begin{proof}
+Replace a node with slots \(s_1,\ldots,s_m\) by the grade-\(i\) chain
+\((s_1\cdots s_m)^N\). Attach the expanded higher entries at
+\emph{every} occurrence of their slot. Attach the expanded outer
+children at the last occurrence of \(s_m\). This is a reading.
+In any realization there are at most \(N-1\) strict class increases
+along the chain. Some complete round has none. Use its points for
+the slots, recursively recovering all their higher entries there.
+The expanded outer children start above every chosen point by
+transitivity, so the same argument applies to them.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=0.92cm,y=0.9cm,>=Stealth,thick,
+  slot/.style={draw=ink,circle,fill=white,inner sep=2pt,minimum size=5.5mm},
+  high/.style={draw=teal,rounded corners=1.5pt,text=teal,inner sep=2.1pt},
+  link/.style={->,ink}, up/.style={->,teal}]
+ \draw[fill=ink!4,draw=hair,rounded corners=5pt] (-.52,-.52) rectangle (1.52,.52);
+ \node[slot] (a) at (0,0) {\(a\)};
+ \node[slot] (b) at (1,0) {\(b\)};
+ \node[high] (c) at (0,1.22) {\(Q\)};
+ \draw[up] (a)--node[left,font=\small]{\(j\)}(c);
+ \node[slot] (d) at (.5,-1.34) {\(c\)};
+ \draw[link] (.5,-.52)--node[left,font=\small]{\(i\)}(d);
+ \draw[->,muted] (2,0)--node[above,font=\small]{\(E_3\)}(3.05,0);
+ \draw[fill=teal!8,draw=teal,rounded corners=5pt] (5.67,-.52) rectangle (7.77,.52);
+ \foreach \x/\y in {0/a,1/b,2/a,3/b,4/a,5/b} {
+   \node[slot] (v\x) at (3.85+1.15*\x,0) {\(\y\)};
+ }
+ \foreach \x/\y in {0/1,1/2,2/3,3/4,4/5}
+    \draw[link] (v\x)--(v\y);
+ \foreach \x in {0,2,4}{
+   \node[high] (u\x) at (3.85+1.15*\x,1.22) {\(E_3(Q)\)};
+   \draw[up] (v\x)--(u\x);
+ }
+ \node[slot] (e) at (9.6,-1.34) {\(c\)};
+ \draw[link] (v5)--(e);
+ \node[slot] (f) at (10.72,-1.34) {\(c\)};
+ \node[slot] (g) at (11.84,-1.34) {\(c\)};
+ \draw[link] (e)--(f); \draw[link] (f)--(g);
+ \node[text=teal,font=\small] at (6.72,-1.03) {one possible round};
+\end{tikzpicture}
+\caption{Expansion with \(i<j\). Whichever round falls in one class,
+its \(a\)-witness still supports \(Q\) and its two points can reach
+the lower chain of \(c\)'s.}\label{fig:round}
+\end{figure}
+
+\begin{theorem}[Universal tree]\label{thm:universal}
+For \(1\le i\le h\),
+\[
+ \TT_i^X(x)=\Read_i(\UU_i^X(x)),\qquad
+ \TT_i^X(x)\subseteq\TT_i^Y(y)
+ \quad\Longleftrightarrow\quad y\supp_i\UU_i^X(x).
+\]
+In the inclusion test it suffices to check support of the single
+branch \(E_{|Y|}(\UU_i^X(x))\) at \(y\).
+\end{theorem}
+\begin{proof}
+Follow a realization above \(x\). At grade \(i\), stay at the same
+outer node while the assigned points remain in its class, using their
+respective slots. At a strict ascent enter the child for the new
+class. This also handles the initial step from \(x\). On increasing
+the grade, start in the universal tree at the current slot for the
+new grade. This reads the given branch. The reverse inclusion follows
+from the defining filling. The expansion lemma and substitution now
+give both implications of the second assertion.
+\end{proof}
+
+\subsection{From one positive branch to all mixed queries}\label{sec:mixed}
+
+Assume now that both structures satisfy
+\(\pr{j}\subseteq\eqv{i}\) whenever \(i<j\). Put
+\(G_i(x,y)\) if \(\TT_i^X(x)\subseteq\TT_i^Y(y)\).
+Say \(y\) is \emph{maximal for \(x\) at \(i\)} if \(G_i(x,y)\) holds
+and no strictly higher \(i\)-class still has it. This condition depends
+only on the two \(i\)-classes.
+
+\begin{lemma}[Choosing the witness]\label{lem:normalize}
+If \(G_i(x,y)\), there exists \(b\) with \(y\pr{i}b\), of the color
+of \(x\), maximal for \(x\) at every grade \(j\ge i\).
+\end{lemma}
+\begin{proof}
+Choose \(z\) above \(y\) maximal at \(i\). In a filling of
+\(\UU_i^X(x)\) above \(z\), take the point \(w\) assigned to the root
+slot for \(x\). Its class supports that whole template, including
+the other root slots, so \(G_i(x,w)\) holds. Maximality gives
+\(w\eqv{i}z\). The point \(w\) has the right color and supports
+\(\UU_j^X(x)\) for all \(j>i\). At \(i=h\) we are done. Otherwise
+apply the lemma recursively to \(G_{i+1}(x,w)\). The resulting
+\(b\) satisfies \(w\pr{i+1}b\), hence \(w\eqv{i}b\), preserving
+maximality at \(i\).
+\end{proof}
+
+\begin{theorem}[Mixed queries]\label{thm:mixed}
+Suppose every grade-one branch supported somewhere in \(X\) is
+supported somewhere in \(Y\). There is a relation \(R\subseteq X\times Y\)
+total on \(X\), preserving colors, such that for each \(xRy\)
+every mixed query realized with root \(x\) is realized with root \(y\).
+\end{theorem}
+\begin{proof}
+Take \(xRy\) if the colors agree and \(y\) is maximal for \(x\) at
+all grades. Apply the hypothesis to
+\(E_{|Y|}(\UU_1^X(x))\). Theorem~\ref{thm:universal} and
+Lemma~\ref{lem:normalize} give totality.
+
+If \(xRy\) and \(x\pr{i}a\), then \(G_i(a,y)\) by transitivity.
+The lemma yields \(y\pr{i}b\) with the right color and maximality
+for \(a\) from \(i\) upwards. At smaller grades both pairs
+\(x,a\) and \(y,b\) remained equivalent, so \(aRb\).
+If also \(a\pr{i}x\), then \(G_i(x,b)\) and maximality at \(y\)
+forces \(b\pr{i}y\). Thus each outgoing edge of either kind can be
+matched while retaining \(R\). Induction on the tree finishes the proof.
+\end{proof}
+
+A simulation is the usual way to preserve existential tree tests
+\cite{jung,lutz}. Here repeated rounds force an entire class, and
+maximization lets us handle agreement edges and decreases of grade.
+The proof chooses a new successor separately for each child. It does
+not assert the corresponding statement for graphs with shared descendants.

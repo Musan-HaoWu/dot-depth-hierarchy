@@ -53,7 +53,7 @@ theorem sound {k I n x f} (h : D.relation k I n x f) (i) (u : i ∈ I) :
     Universal.Good (frame D.growing i) (f i) (n i) ∧
       ∀ t, f i t → B.fits i (n i) t ∧ (D.view i).Real k x t := by
   obtain ⟨b,jb,rfl⟩ := h
-  have adm := ((D.seq k).stage.jointAdm D.growing jb i).good D.growing
+  have adm := (D.seq k).stage.jointGood D.growing jb i
   have eq : mask (B := B) I b i = (b i).mem := by funext t; simp [mask,u]
   rw [eq]
   refine ⟨adm,?_⟩

@@ -1,0 +1,342 @@
+% !TeX root = ../paper.tex
+\section{Keeping requests together under multiplication}\label{sec:joint}
+
+Suppose a slot asks for two branches above a word \(ucv\).
+If we cut two derivations separately, we may obtain two records
+on the left, each accounting for just one request. There is no rule
+allowing us to take their union. We need one record on each side
+that works for both branches, even if they start at different grades.
+We therefore keep the requests in a tuple and cut its derivation
+once (Lemma~\ref{lem:jointcut}).
+
+Two numbers play different roles. The \emph{precision} \(k\) tells
+us which word quotient \(U_k\) we are using. A \emph{budget} counts
+how many times a coordinate of the tuple may be raised or expanded
+along a derivation path. We first explain what information a
+coordinate stores.
+
+\subsection{Two operations on templates}
+
+A \emph{diagram} is a template with a nonnegative integer \(b_j\)
+on each higher-grade list, including empty lists. Thus the label of an
+outer slot at grade \(i\) is
+\[
+             \ell=(s,(b_j,L_j)_{j>i}).
+\]
+Here \(s\) is the color and \(L_j\) is a list of grade-\(j\) diagrams,
+called requests. We use the following finite sets, defined from higher
+grades downwards.
+\begin{itemize}
+\item In the slot alphabet \(\mathcal A_i(n)\), each \(b_j\le n\),
+all entries of \(L_j\) lie in \(\dt{j}{b_j}\), and
+\(|L_j|\le|\dt{j}{b_j}|\). In particular \(\mathcal A_h(n)=M\).
+\item In \(\dt{i}{n}\) there are at most
+\((n+1)|\mathcal A_i(n)|\) outer slots, all from \(\mathcal A_i(n)\).
+\end{itemize}
+Both sets increase with \(n\), the \emph{budget}. The outer budget
+is not part of the object. These conventions let us list any subset
+of a request domain and place the whole alphabet at each of \(n+1\)
+outer nodes. We also use diagrams of unrestricted outer size with
+legal slot labels, each belonging to some \(\mathcal A_i(n)\).
+Every such diagram fits some budget.
+
+\emph{Multiplication} keeps every position. Diagrams of the same
+shape, including all list positions and numbers, multiply their colors
+pointwise. For families take all such products, as for branches.
+The operation is associative since both parenthesizations require a
+common shape. At fixed \(i,n\) the families form a finite monoid
+ordered by inclusion. Write \(\Delta_i(s,n)\) for all diagrams in
+\(\dt{i}{n}\) with color \(s\) everywhere. Then
+\[
+ \Delta_i(s,n)\Delta_i(t,n)=\Delta_i(st,n),\qquad
+ \Delta_i(1,n)F=F=F\Delta_i(1,n).
+\]
+Indeed every shape can be colored constantly.
+
+Why use lists even when two entries coincide? Consider two legal
+lists \([D,D]\) and \([E_1,E_2]\) at the same budget, all entries
+of the same shape. Their product is \([DE_1,DE_2]\). Deleting the
+second copy of \(D\) would prevent this multiplication. When reading
+branches, on the other hand, one occurrence of \(D\) suffices for
+any number of children. The next operation expresses this freedom.
+
+\emph{Weakening} permits reuse of positions. Write \(P\mapsinto Q\)
+if the outer slots of \(P\) map monotonically into those of \(Q\)
+for the ancestor preorders and, at corresponding slots,
+\begin{equation}\label{eq:weak}
+  s_P=s_Q,\qquad b_j^P\ge b_j^Q,\qquad
+  \forall D\in L_j^P\ \exists E\in L_j^Q\quad D\mapsinto E
+  \quad(j>i).
+\end{equation}
+The inequality means that a request allowing more steps can use
+an answer already available earlier. A map may identify positions,
+skip nodes and disregard list order. Identity and composition make
+this a preorder. Reading an annotated branch follows
+Section~\ref{sec:trees}, with the additional condition that each
+vertex annotation dominates the numbers of its chosen slot. Thus
+\(P\mapsinto Q\) implies \(\Read_i(P)\subseteq\Read_i(Q)\) by
+composition. We write \(\Read_i(F)\) for the union over a family.
+
+\begin{lemma}[Pullback of factors]\label{lem:pull}
+If \(P\mapsinto Q_1Q_2\), there is a factorization \(P=P_1P_2\)
+with \(P_t\mapsinto Q_t\). The same holds for a branch read from
+\(Q_1Q_2\), with each factor read from the corresponding \(Q_t\).
+\end{lemma}
+\begin{proof}
+Fix all position choices in the map or reading, recursively including
+requests. On the original shape copy the first and second colors from
+each chosen position. Leave its numbers and all list lengths unchanged.
+This gives legal factors with the same choices, and their product has
+the original colors.
+\end{proof}
+
+For a family \(F\subseteq\dt{i}{n}\) put
+\[
+ F^+=\{P\in\dt{i}{n+1}:\exists Q\in F,\ P\mapsinto Q\}.
+\]
+Raising the budget this way preserves exactly the readings.
+Indeed \(F\subseteq F^+\), and every reading of a new diagram
+composes with a map into an old one. Pullback gives
+\((FG)^+\subseteq F^+G^+\). Moreover the product of two downsets
+at the same budget is a downset. Throughout, downsets are relative to
+the stated budget.
+
+\subsection{Supply, truth and the joint table}\label{sec:supply}
+
+Fix \(k\) and work in \(U_k\). At each grade \(i\), we first define
+which slot labels a point \emph{supplies}, then the diagrams \emph{true}
+above it. The joint table for grades already defined determines supply
+at the next grade down. Start with the empty set of grades, with an
+empty tuple available at every point.
+
+\begin{enumerate}
+\item Suppose the table for grades \(j>i\) is defined.
+A point \(x\) supplies \(\ell=(s,(b_j,L_j)_{j>i})\) when
+\begin{align}
+ &\alpha x=s,\quad \text{every request in }L_j\text{ is true above }x
+      \text{ at grade }j,\label{eq:supplytruth}\\
+ &\exists\FF\quad \Joint_k(x,\mathbf b,\FF)
+       \quad\text{and}\quad
+       L_j\subseteq F_j\ \text{ for every }j>i\text{ with }b_j\le k .
+       \label{eq:supply}
+\end{align}
+List containment here and below refers to entries. A budget \(b_j>k\)
+defers the joint requirement, never the truth requirement.
+\item A diagram is true above \(x\) if its outer slots can be assigned
+points above \(x\) monotonically at grade \(i\), as in
+Section~\ref{sec:trees}, with every assigned point supplying its label.
+Write \(Q_i(x)\) for all these diagrams and
+\(Q_i(x;n)=Q_i(x)\cap\dt{i}{n}\). Precision is part of the point.
+\item Form the joint table for the grades from \(i\) through \(h\) by
+the rules below, using the truth sets just defined.
+\end{enumerate}
+
+For a set of grades on which truth has been defined,
+\(\Joint_k(x,\nn,\FF)\) records one tuple
+\(F_i\subseteq\dt{i}{n_i}\) at \(x\). It is the least relation
+closed under the following operations.
+\begin{description}
+\item[Diagonal.] At any \(x,\nn\) take \(F_i=\Delta_i(\alpha x,n_i)\).
+\item[Product.] Multiply points and their tuples coordinatewise at
+equal budget vectors.
+\item[Raise at \(j\).] Increase \(n_j\) by one and replace \(F_j\)
+by \(F_j^+\).
+\item[Expansion at \(j\).] If \(x^2=x\) and \(F_i^2=F_i\) for every
+coordinate, increase \(n_j\) by one and replace \(F_j\) by
+\begin{equation}\label{eq:expansion}
+              L Q L,\qquad L=F_j^+,\qquad Q=Q_j(x;n_j+1).
+\end{equation}
+\end{description}
+The last two operations keep \(x\) and all other coordinates.
+A raise gives more room to write down the same branches. Expansion
+is where a new branch can enter, through the middle factor \(Q\).
+The two outside copies of \(L\) will allow us to cut on either side
+of that factor.
+Tests up to given budgets require only a finite closure computation.
+One can also discard coordinates or restore them with diagonal values
+at arbitrary budgets. Indeed, delete the operations acting there
+and use diagonal entries throughout the derivation. Diagonals multiply
+exactly and at an idempotent point are idempotent. In particular,
+restricting the full table to an earlier set of grades gives precisely
+the earlier table. We freely pad unused coordinates with budget zero.
+Every coordinate of budget zero is diagonal, by induction on the rules.
+
+\paragraph*{When must two requests be obtained together?}
+Take \(h=3\) and a grade-one slot with nonempty lists at budgets
+\(b_2=1\) and \(b_3=3\). At precision \(k=2\), we must check truth
+for both lists and find a joint tuple containing the grade-two
+list. At \(k=3\), both lists are active. Two separate derivations,
+one for each list at the very same point, would still leave us
+without a derivation to cut. Equation~\eqref{eq:supply} asks for
+one tuple containing both lists. This also explains the direction
+of the inequality in~\eqref{eq:weak}. Increasing a budget can
+defer a joint requirement, but it can never activate a deferred one.
+
+\begin{lemma}[Closure]\label{lem:closure}
+At each grade, the following assertions hold.
+\begin{enumerate}
+\item Both supply and truth respect weakening, even between different
+budgets. They are preserved by multiplication of equally shaped data
+at the corresponding points. In particular
+\[
+ \Delta_i(\alpha x,n)\subseteq Q_i(x;n),\qquad
+ Q_i(x;n)Q_i(y;n)\subseteq Q_i(xy;n).
+\]
+\item Each joint coordinate \(F_i\) is a downset in
+\(\dt{i}{n_i}\) contained in \(Q_i(x;n_i)\).
+\item Under projection to \(U_q\), \(q\le k\), supply and truth
+persist. Each joint tuple at \(x\) is contained coordinatewise in
+a joint tuple at \(\pi_q x\) at the same budgets.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Descend in grade, assuming all three properties for the higher table.
+For a constant label at a point of that color, higher truth follows
+by induction and the diagonal supplies every request. To multiply
+labels, multiply the two witnessing tuples. Requests multiply at
+the same positions and their budgets agree. To weaken a supplied
+label, raise the tuple to the larger budgets of the weaker label.
+Each active list was already active before raising. All its entries
+are covered by the downset property and~\eqref{eq:weak}. Truth
+of every entry follows by higher-grade weakening, including at inactive
+coordinates. Under projection some lists may become inactive.
+Project the common tuple and the higher truth witnesses. These
+arguments prove the claims about supply. For truth, assign a constant
+point, multiply fillings, compose a filling with a slot map, or project
+the points of a filling, respectively.
+
+Now induct over the enlarged table. The diagonal is downward closed
+because a weakening preserves all colors that it uses. Products use
+Lemma~\ref{lem:pull}. Raises use weakening. In an expansion, \(L\)
+is contained in \(Q\) and \(Q^2\subseteq Q\) by idempotence of \(x\),
+so \(LQL\subseteq Q\). This proves the second assertion.
+
+For projection replay the derivation with coordinatewise supersets.
+Only expansion requires care. The projected point is idempotent.
+Take a common positive power of the replayed tuple making it idempotent
+in its finite product monoid. The original tuple was idempotent,
+so this power still contains it. Expand now, using persistence of
+truth and monotonicity of the operations. This proves the third
+assertion and completes the induction.
+\end{proof}
+
+\begin{example}[Truth without joint supply]\label{ex:zero}
+Let the base be trivial and color powers of \(a\) by length modulo two,
+with colors \(1,o\) and \(o^2=1\). Take \(h=2\), \(k\ge1\).
+At depth \(n\) all lengths at least \(2^n-1\) agree at every grade.
+To see this, induct on the grade and depth. Match a cut by copying
+the length of any side shorter than \(2^{n-1}-1\), leaving the other
+long, or keeping both sides long if possible. There is room even for
+a marker. Do this in both directions.
+
+Take a sufficiently long idempotent power \(x\) of \(\beta_k(a)\).
+Then \(\alpha x=1\) and \(x\eqv{2}x\beta_k(a)\).
+The one-slot grade-two diagram of color \(o\) is true above \(x\).
+A grade-one slot of color \(1\) requesting it at budget zero cannot
+be supplied by \(x\), since that coordinate is diagonal. At budget
+one it can. Expand the budget-zero diagonal at \(x\). The two outside
+one-slot diagrams of color \(1\) and the true middle diagram give the
+requested color \(1o1=o\). Thus the budget records information that
+ordinary tree support alone loses.
+\end{example}
+
+\subsection{Two consequences of the rules}
+
+\begin{lemma}[Absorption]\label{lem:absorb}
+In an ordered semigroup let \(L\le L^2\), \(L\le Q\) and \(Q^2\le Q\).
+Then \(G=LQL\) satisfies
+\[
+                L\le G\le Q,\qquad LG=G=GL,\qquad G^2=G .
+\]
+These conclusions apply to~\eqref{eq:expansion}.
+\end{lemma}
+\begin{proof}
+We have \(L\le L^3\le G\le Q^3\le Q\).
+Inserting an extra \(L\) at either end increases \(G\) by \(L\le L^2\),
+and the extra middle factors \(LQ,QL\) are at most \(Q\).
+Thus \(LG=G=GL\). Now \(G=LG\le G^2\), while the four inner factors
+of \(G^2\) multiply to at most \(Q\). For an expansion use
+\(F_j^+= (F_j^2)^+\subseteq (F_j^+)^2\) and Lemma~\ref{lem:closure}.
+\end{proof}
+
+\begin{lemma}[Cutting a joint tuple]\label{lem:jointcut}
+Let \(c\in A\cup\{\eps\}\) and put
+\(\boldsymbol\Delta(c)_i=\Delta_i(\alpha c,n_i)\).
+If \(\Joint_{k+1}(ucv,\nn,\FF)\), there are joint tuples
+\(\Gvec,\mathbf H\) at \(\pi_k u,\pi_k v\), respectively, with
+the same budgets and
+\[
+              \FF\subseteq\Gvec\,\boldsymbol\Delta(c)\,\mathbf H .
+\]
+\end{lemma}
+\begin{proof}
+At the original precision, every joint derivation has a representative
+word \(w\) for its point with the following property. For every cut
+\(w=acb\), the tuple factors as above with joint tuples at the values
+of \(a,b\), without projection.
+
+For a diagonal take any representative. For a product concatenate the
+representatives. The marked letter lies in one factor. For a boundary
+cut either factor containing the boundary will do. Multiply the untouched
+factor into the appropriate side. For a raise use
+\[
+ (G\Delta H)^+\subseteq G^+\Delta^+H^+,\qquad
+ \Delta_i(s,n)^+\subseteq\Delta_i(s,n+1).
+\]
+The latter inclusion holds because weakening copies colors.
+
+For an expansion take two copies \(ww\) of the old representative.
+This still represents \(x\). The raised old tuple \(\mathbf L\) admits
+all cuts of \(w\), and the expanded tuple \(\Gvec\) satisfies
+\(\mathbf L\Gvec=\Gvec=\Gvec\mathbf L\) by Lemma~\ref{lem:absorb}
+and idempotence of unchanged coordinates. Cut the raised tuple on
+the copy containing the mark or boundary. Use the expanded tuple on
+the intact copy. This works even for \(w=\eps\).
+
+Finally apply the exact cut in Lemma~\ref{lem:local} to this
+representative of \(ucv\). Project the two tuples by
+Lemma~\ref{lem:closure}. The middle diagonal depends only on the
+color of \(c\) and the budgets, which are unchanged.
+\end{proof}
+
+\subsection{One diagram for every budget}\label{sec:master}
+
+There is no a priori bound on the budgets occurring in a true
+diagram. The key is to choose a cutoff large enough for two purposes.
+It must fit the tree of classes, and it must exceed \(k\) so that
+replacing a still larger budget by the cutoff leaves the request
+inactive.
+
+Put \(r(k)=2^{|U_k|}\), so \(r(k)>k\) by Lemma~\ref{lem:local}.
+At a fixed precision \(k\), form \(V_i(x)\) by the class recursion of
+Definition~\ref{def:universal}, placing at a class exactly one copy
+of every slot label in \(\mathcal A_i(r(k))\) supplied by a member
+of that class. There is at least one, by taking empty lists.
+A node is indexed by a strictly increasing chain of classes starting
+at \([x]_i\). A chain is determined by its underlying subset. Hence
+there are at most \(2^{|U_k|}\) nodes, and \(V_i(x)\in\dt{i}{r(k)}\).
+Choosing the supplying points shows \(V_i(x)\in Q_i(x)\).
+
+\begin{theorem}[One test for all budgets]\label{thm:one}
+For any precisions of \(x,y\) and every legal diagram \(P\),
+\[
+ P\in Q_i(x)\ \Longleftrightarrow\ P\mapsinto V_i(x),\qquad
+ Q_i(x)\subseteq Q_i(y)\ \Longleftrightarrow\ V_i(x)\in Q_i(y).
+\]
+\end{theorem}
+\begin{proof}
+Only compression of a true \(P\) needs proof. Fix \(k\) and write
+\(r=r(k)\). Descend on \(i\). At a slot filled by \(a\), keep the
+lists with \(b_j\le r\). Replace each list with \(b_j>r\) by the
+single request \(V_j(a)\) at budget \(r\). All original entries map
+into this one by induction. Since \(r>k\), the replacement stays
+inactive. The old joint witness can be reset on the changed coordinates,
+so the resulting label is supplied by \(a\). It belongs to
+\(\mathcal A_i(r)\). Follow the classes of the given filling in
+\(V_i(x)\), as in Theorem~\ref{thm:universal}. This gives the required
+map by~\eqref{eq:weak}. The other implications follow from weakening.
+\end{proof}
+
+Thus one comparison of finite diagrams decides inclusion of the entire
+truth sets, without cutting down the numbers inside any request that
+we keep.

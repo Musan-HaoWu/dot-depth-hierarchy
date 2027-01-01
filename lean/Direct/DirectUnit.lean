@@ -1,4 +1,4 @@
-import DirectProducts
+import DirectQuotient
 namespace Direct
 open Shape
 set_option autoImplicit false
@@ -77,6 +77,10 @@ theorem tree (h : Neutral z P Q) : Neutral (Tree z) (Rose.All P) (Rose.All Q) :=
       rw [Every,List.forall_mem_cons] at p
       rw [ih p.1,jh p.2]
 end Neutral
+
+inductive Generated {Z : Type} [TCS178.Sem Z] (p : Z → Prop) : Z → Prop where
+  | leaf {z} : p z → Generated p z
+  | mul {x y} : Generated p x → Generated p y → Generated p (x*y)
 
 structure UnitInfo (M : Type) [TCS178.Sem M] where
   one : M

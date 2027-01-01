@@ -1,0 +1,148 @@
+% !TeX root = ../paper.tex
+\section{Lifting a whole tree at bounded cost}\label{sec:lift}
+
+We turn to termination. To enlarge a joint tuple we will cut a whole
+diagram along a factorization. The local law in
+Lemma~\ref{lem:local} loses a unit of precision per cut. Applying it
+naively along paths would make the loss depend on the diagram.
+Here is the observation that prevents this. A move inside a class
+can be used for one slot while retaining the original precision for
+all further choices. Only a strict move costs precision.
+
+For comparison, Place and Zeitoun cut a whole \(\Sigma_2\)-chain
+at the cost of one unit of rank~\cite[Lemma~7.8]{higher}. Place
+proves a related decomposition for \(\Sigma_{2,3}\)-trees over a
+factor-closed language~\cite[extended version, Lemma~39]{placetrees}.
+Here both factors must also preserve the equivalence of the slots
+at every node. The bound will depend only on the two output heights.
+
+\subsection{A lifting lemma for preorders}
+
+The height of a preorder is the largest number of classes on a strict
+chain. Consider a tree of lists of slots, now allowing empty lists.
+For a preorder \(Z\), a labeling by \(z_s\in Z\) is \emph{above}
+\(z\) if there is a center at each node, above \(z\) at the root and
+nondecreasing along edges, with every slot equivalent to the center
+of its node. For nonempty lists this just says that the labels are
+monotone in the slot preorder and above \(z\).
+
+\begin{lemma}[Lifting]\label{lem:lift}
+Let \(Z,P\) be preorders, with \(P\) of height at most \(H\).
+For \(\rho\le d\le m\) let \(W_d\) be a set of choices with a map
+\(a\mapsto\bar a\in P\) and a relation \(a\mathrel{R_d}z\)
+upward closed in \(z\in Z\). Let \(E\subseteq P\times Z\).
+Assume that for \(d>\rho\) one has the single step
+\[
+ a\mathrel{R_d}z\quad\Longrightarrow\quad
+ \exists b\in W_{d-1}\quad
+ \bar a\le\bar b,\quad b\mathrel{R_{d-1}}z,\quad E(\bar b,z).
+\]
+If \(m\ge\rho+H\) and \(a\mathrel{R_m}z\), then for every finite
+tree labeled above \(z\) one can label its slots by \(p_s\in P\)
+above \(\bar a\) with \(E(p_s,z_s)\) for every occurrence \(s\).
+\end{lemma}
+\begin{proof}
+At a node with center \(w\), keep a choice \(a\in W_d\) with
+\(a\mathrel{R_d}w\). This holds initially and upon descent by upward
+closure. If \(t\) strict increases of the current output have occurred
+on this path, maintain \(d+t\ge\rho+H\). Thus \(d>\rho\).
+
+If some \(b\in W_{d-1}\) satisfies \(b\mathrel{R_{d-1}}w\) and
+\(\bar a<\bar b\) strictly, move to \(b\) and retry this node.
+Each retry increases \(t\), hence there are at most \(H-1\) on a path.
+When none is possible apply the step separately to every \(z_s\)
+at this node. Since \(z_s\) and \(w\) are equivalent, each resulting
+choice is still related to \(w\). Its output must therefore be
+equivalent to \(\bar a\). Use these outputs for the slots and
+\(\bar a\) as center. Descend to every child with the unchanged
+\(a,d\). This also works for an empty list.
+\end{proof}
+
+\begin{theorem}[Uniform splitting]\label{thm:split}
+For each precision \(d\) let \(L_d,R_d,Z_d\) be preorders with
+order-preserving projections that compose and are identities at equal
+precisions. Let maps
+\(\mu_d:L_d\times R_d\to Z_d\) commute with projection. Assume
+\[
+ \mu_d(b,c)\le z\quad\Longrightarrow\quad
+ \exists b',c'\quad
+ \pi_{d-1}b\le b',\quad\pi_{d-1}c\le c',\quad
+ \mu_{d-1}(b',c')=\pi_{d-1}z
+\]
+for \(d>\rho\). Let \(H_L,H_R\) bound the heights at \(\rho\)
+of the two factor preorders. If
+\[
+                         m\ge\rho+H_L+H_R-1 ,
+\]
+then a tree in \(Z_m\) above \(\mu_m(b,c)\) splits into trees of
+the same shape above \(\pi_\rho b,\pi_\rho c\), with
+\(\mu_\rho(b_s,c_s)=\pi_\rho z_s\) at every slot.
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:lift} with \(Z=Z_m\),
+\(W_d=L_d\times R_d\) and \(P=L_\rho\times R_\rho\),
+reading a pair by projection to \(P\). The relation at \(d\) is
+\(\mu_d(u,v)\le\pi_d z\), and \(E\) is equality at \(\rho\).
+The step follows by projection of the given cut.
+Every strict move in \(P\) is strict in at least one coordinate,
+so its height is at most \(1+(H_L-1)+(H_R-1)\).
+\end{proof}
+
+The maps need neither monotonicity nor associativity. The three
+preorders can be different. For the connection with lifting word
+factorizations through inequalities see Almeida, Kl\'ima and
+Kunc~\cite[Corollary~3.2]{almeidaklimakunc}.
+
+\begin{proposition}[Sharpness]\label{prop:sharp}
+For every \(H_L,H_R\ge1\), the loss \(H_L+H_R-1\) in
+Theorem~\ref{thm:split} is optimal, even with surjective projections,
+monotone maps and just two slots at one node. For \(H_L=H_R=H\),
+the loss \(2H-1\) is optimal even for multiplication in finite
+commutative monoids with compatible preorders.
+\end{proposition}
+The example in Appendix~\ref{app:sharp} reveals the distance to the
+top of a pair of chains one step at a time. Until the distance is
+known, two equivalent slots can force opposite parities.
+
+\subsection{Cutting words, with or without a marker}
+
+Fix a grade \(j\) and a budget \(r\). Abbreviate
+\(Q_j(\beta_k w;r)\) to \(Q_k(w)\) in this section and the next.
+Write \(\Delta(s)=\Delta_j(s,r)\). For \(k\ge1\) define
+\begin{equation}\label{eq:splitbound}
+ \rho=\max(k,r)+1,\qquad s_r(k)=\rho+2|U_\rho|-1.
+\end{equation}
+The quotient size bounds the height for every grade.
+
+\begin{proposition}[Cutting at a position or a boundary]\label{prop:cuts}
+For all words \(u,v\), all \(c\in A\cup\{\eps\}\) and \(m\ge s_r(k)\),
+\[
+             Q_m(ucv)\subseteq Q_k(u)\Delta(\alpha c)Q_k(v).
+\]
+For \(c=\eps\) the middle factor is the identity.
+\end{proposition}
+\begin{proof}
+Apply Theorem~\ref{thm:split} to the outer filling of a diagram in
+\(Q_m(ucv)\), with output precision \(\rho\) and
+\(\mu_d(b,e)=b\beta_d(c)e\). The step is Lemma~\ref{lem:local}.
+This gives left and right fillings above \(\beta_\rho u,\beta_\rho v\).
+At a slot the original label is still supplied at the projected point
+\(b\beta_\rho(c)e\) by Lemma~\ref{lem:closure}.
+
+Every list at that slot has budget at most \(r<\rho\). Thus a single
+joint tuple supplies all the lists. Cut this tuple by
+Lemma~\ref{lem:jointcut}, keeping \(c\) in the middle. At each position
+of each list choose a factorization of its entry from the resulting
+three families. Keep the numbers and the positions. This gives
+three labels, with colors \(\alpha b,\alpha c,\alpha e\). The first and
+last are supplied at \(\pi_{\rho-1}b,\pi_{\rho-1}e\), since their joint
+tuples contain every chosen factor and membership implies truth.
+The middle label has color \(\alpha c\) throughout its nested requests.
+
+Doing this at every slot gives three diagrams of the original shape.
+The middle one lies in \(\Delta(\alpha c)\). The outer two have
+fillings at \(\rho-1\ge k\), so projection finishes the proof.
+\end{proof}
+
+The middle color is forced by the position of the cut. We never
+need a test separating the word \(c\) from other words.

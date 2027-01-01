@@ -34,7 +34,7 @@ theorem capShield {s : M} (hj : j ∈ low h) (old : Ready h N f zs)
       obtain ⟨l,r⟩ := mem_above.mp m
       exact bd i (low_mem.mpr ⟨by omega,r⟩)
     · exact fun _ m => (old _ (List.mem_filter.mp m).1).2.1
-  · refine ⟨rfl,rfl,rfl,?_⟩
+  · refine ⟨rfl,rfl,fun _ => Nat.le_refl _,?_⟩
     intro v m
     obtain ⟨m,e⟩ := aboveShield.mp m
     exact ⟨(old _ m).1,e,(old _ m).2.2⟩
@@ -42,11 +42,12 @@ theorem capShield {s : M} (hj : j ∈ low h) (old : Ready h N f zs)
 theorem weightAt (h c : Nat) (a : Concrete M) :
     weight h c a = total h c a.root.n a.sons := by cases a; exact node _ _ _ _
 
-theorem dropInsert {s w : M} {m : Params} {g : Family M}
+theorem dropInsert {s : M} {m : Params}
     (hj : j ∈ low h) (limit : ∀ i ∈ low h, N i ≤ N 1)
     (light : weight h (N 1) t j ≤ peak h (N 1) cs j)
     (old : ∀ i, peak h (N 1) zs i ≤ peak h (N 1) cs i)
-    (small : ∀ i ∈ low h, m i ≤ N i) (root : Rooted h w m g j t) :
+    (small : ∀ i ∈ low h, m i ≤ N i) (numbers : ∀ i, restrictN h j m i ≤ t.root.n i)
+    (children : ∀ u ∈ t.sons, j ≤ u.root.grade) :
     total h (N 1) m (attach j t (shield h j s n zs) zs) 1 <
       total h (N 1) (TCS178.inc n j) cs 1 := by
   let a := shield h j s n zs
@@ -65,8 +66,10 @@ theorem dropInsert {s w : M} {m : Params} {g : Family M}
     · omega
     · omega
   have down : total h c m vs j < total h c b cs j := by
-    rw [weightAt,root.2.2.1] at light
-    exact Cost.middle _ _ hi (cap j lo hi) light high
+    rw [weightAt] at light
+    have weak : total h c (restrictN h j m) t.sons j ≤ total h c t.root.n t.sons j :=
+      Cost.mono h c (fun i _ _ => numbers i) (fun _ _ _ => Nat.le_refl _)
+    exact Cost.middle _ _ hi (cap j lo hi) (Nat.le_trans weak light) high
   by_cases first : j = 1
   · rw [first] at down; exact down
   have oldPeak (i) : peak h c a.sons i ≤ peak h c cs i :=
@@ -84,7 +87,7 @@ theorem dropInsert {s w : M} {m : Params} {g : Family M}
     apply (peak_le _ _).mpr
     intro v mem e
     rcases parts.mp mem with q|⟨_,q⟩|⟨_,u⟩
-    · have z := (root.2.2.2 _ q).2.1; omega
+    · have z := children _ q; omega
     · subst v; rw [weightAt]; exact Nat.le_refl _
     · omega
   have za : a.root.n (j-1) = 0 := by
@@ -100,7 +103,7 @@ theorem dropInsert {s w : M} {m : Params} {g : Family M}
     apply (peak_le _ _).mpr
     intro v mem e
     rcases parts.mp mem with q|⟨_,rfl⟩|⟨p,_⟩
-    · have z := (root.2.2.2 _ q).2.1; omega
+    · have z := children _ q; omega
     · omega
     · exact Nat.le_trans (atMost _ _ p e) (old i)
 #print axioms dropInsert

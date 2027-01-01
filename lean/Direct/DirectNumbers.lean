@@ -64,7 +64,7 @@ theorem mulCode_pr {x : X → Input} {k s t u : X → ℕ}
 
 noncomputable def bound (x : Input) (z : ¬ Small x) (k : ℕ) :=
   let P := plan x z
-  (P.R.S.levels P.b).assemble.θ k
+  (P.S.levels P.b).assemble.θ k
 
 theorem bound_eq (z : ¬ Small x) (a : reps x 0 L) {T} (b : reps x k T) :
     threshold x.2.1 (L.map Encodable.encode) (2^T.length) = bound x z k := by

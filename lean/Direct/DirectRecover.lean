@@ -13,15 +13,43 @@ noncomputable def part (H : Grades) (I : Nat → Prop) :=
   H.filter (fun j => decide (I j))
 theorem mem_part {H I i} : i ∈ part H I ↔ i ∈ H ∧ I i := by simp [part]
 
+def low (j : Nat) := above j 0
+
+theorem low_mem {i j} : i ∈ low j ↔ 1 ≤ i ∧ i ≤ j := mem_above
+
+namespace Tower
+variable (A : Tower X L)
+
+def Old (j : Nat) (N : Params) (p : Nat) (n : Params) (u : X) (f : Labels L) :=
+  (∀ i, if i ∈ above A.h j then n i ≤ N i else n i = 0) ∧
+  A.joint p (above A.h j) n u f
+
+def FiniteRows :=
+  ∀ j N, 1 ≤ j → j ≤ A.h → ∃ pool : List (Params × Labels L),
+    ∀ p n u f, A.Old j N p n u f → (n,f) ∈ pool
+
+end Tower
+
+/-- All predicates depend only on a finite observation at a given
+precision. A change to an unused budget can discard that coordinate. -/
+structure Profiles (A : Tower X L) where
+  E : Resolution X
+  color : ∀ p x y, 1 ≤ p → E.tag p x = E.tag p y → A.α x = A.α y
+  le : ∀ p x y i, 1 ≤ p → E.tag p x = E.tag p y → (A.V i).le p x y
+  keep : ∀ p x y i l, 1 ≤ p → E.tag p x = E.tag p y →
+    (A.V i).sup p x l → (A.V i).sup p y l
+  drop : ∀ p d x i l, 1 ≤ p → p ≤ d → (A.V i).sup d x l → (A.V i).sup p x l
+  same : ∀ p x y I n f, 1 ≤ p → E.tag p x = E.tag p y →
+    A.joint p I n x f → A.joint p I n y f
+  reset : ∀ p x H n m f, A.joint p H n x f → ∃ g, A.joint p H m x g ∧
+    ∀ i ∈ H, m i = n i → ∀ t, f i t → g i t
+
 structure Requests (A : Tower X L) where
   image : L → Nat
   n : L → Params
   req : L → Nat → List (Diagram L)
   legal : Nat → L → Prop
-  cod : L → Nat → Nat
-  eq : ∀ i l l' j, legal i l → legal i l' → j ∈ above A.h i → (cod l j = cod l' j ↔
-    n l j = n l' j ∧ req l j = req l' j)
-  bound : ∀ i j b, j ∈ above A.h i → ∃ c, ∀ l, legal i l → n l j < b → cod l j < c
+  P : Profiles A
   fit : ∀ i l, legal i l → ∀ j ∈ above A.h i, ∀ t ∈ req l j, (A.F j).fits (n l j) t
   supply : ∀ i k x l, 1 ≤ i → i ≤ A.h → 1 ≤ k →
     ((A.V i).sup k x l ↔ legal i l ∧ A.α x = image l ∧
@@ -29,145 +57,50 @@ structure Requests (A : Tower X L) where
       ∃ f, A.joint k (above A.h i) (n l) x f ∧
         ∀ j ∈ above A.h i, n l j ≤ k → ∀ t ∈ req l j, f j t)
 
-namespace Requests
-variable {A : Tower X L} (R : Requests A)
+namespace Profiles
+variable {A : Tower X L} (P : Profiles A) {z : Nat → X}
+def Stable (P : Profiles A) (z : Nat → X) (J : Grades) :=
+  P.E.Path z → ∃ p, 1 ≤ p ∧ ∀ d, p ≤ d → A.Covers J p (z p) d (z d)
 
-/-- The two calls use the same visible-prefix schedule. -/
-theorem price {rate : Tower.Rate} (one : A.OneAt rate) {i : Nat} (a : (A.V i).Letter)
-    (p : Nat) (fixed : Nat → Prop) (hp : 1 ≤ p)
-    (grow : ∀ j ∈ above A.h i, ¬ fixed j → A.θ p ≤ R.n a.l j) :
-    let I := part (above A.h i) fixed
-    let J := part (above A.h i) (fun j => ¬ fixed j)
-    let q := Tower.addBound rate (R.n a.l) p a.d I J
-    a.d ≤ q ∧ ∀ m x f u, q ≤ m → A.joint m I (R.n a.l) x f → A.Covers J p u m x →
-      ∃ g, A.joint a.d (J ++ I) (R.n a.l) x g ∧ Retain I f g ∧ A.New J (R.n a.l) p u g := by
-  intro I J q
-  exact A.addAt one p a.d I J _ hp (Nat.le_trans a.pos a.kd)
-    (fun j h => by have e := mem_above.mp (mem_part.mp h).1; exact ⟨by omega,e.2⟩)
-    ((above_nodup _ _).filter _)
-    (fun _ h g => (mem_part.mp h).2 (mem_part.mp g).2)
-    (fun j h => grow j (mem_part.mp h).1 (mem_part.mp h).2)
+theorem shrink {p d : Nat} {J : Grades} (ok : A.within J) (path : P.E.Path z)
+    (hp : 1 ≤ p) (pd : p ≤ d) : A.Covers J d (z d) p (z p) :=
+  A.covers_trans (A.covers_down ok hp pd (A.covers_refl (p := d) (x := z d)))
+    (A.covers_reverse (fun i _ => P.le _ _ _ i hp (path _ _ hp pd).symm))
 
-/-- Lemma 8.3. Fixed requests are copied from the later joint element.
-Growing requests are covered using the earlier tree at precision p. -/
-theorem recover {i : Nat} (lo : 1 ≤ i) (hi : i ≤ A.h) (a b : (A.V i).Letter)
-    (p : Nat) (fixed : Nat → Prop)
-    (hp : 1 ≤ p) (pk : p ≤ a.k) (img : A.α a.x = A.α b.x)
-    (same : ∀ j ∈ above A.h i, fixed j →
-      (R.n a.l j = R.n b.l j ∧ R.req a.l j = R.req b.l j) ∧ R.n a.l j ≤ p)
-    (grow : ∀ j ∈ above A.h i, ¬ fixed j → A.θ p ≤ R.n a.l j)
-    {rate : Tower.Rate} (one : A.OneAt rate) :
-    let q := Tower.addBound rate (R.n a.l) p a.d (part (above A.h i) fixed)
-      (part (above A.h i) (fun j => ¬ fixed j))
-    q < b.k → A.Covers (part (above A.h i) (fun j => ¬ fixed j)) p a.x q b.x →
-      (A.V i).sup a.d b.x a.l := by
-  intro q lt cov
-  obtain ⟨dq,ext⟩ := R.price one a p fixed hp grow
-  let H := above A.h i
-  let I := part H fixed
-  let J := part H (fun j => ¬ fixed j)
-  have hd := Nat.le_trans a.pos a.kd
-  obtain ⟨la,ea,ta,_⟩ := (R.supply _ _ _ _ lo hi a.pos).mp a.offered
-  obtain ⟨_,_,_,f,jf,fb⟩ := (R.supply _ _ _ _ lo hi b.pos).mp b.offered
-  obtain ⟨g,jg,fg⟩ := A.project q b.k I H (R.n a.l) (R.n b.l) b.x f
-    (Nat.le_trans hd dq) (Nat.le_of_lt lt) jf (by
-      intro j m
-      obtain ⟨h,t⟩ := mem_part.mp m
-      exact ⟨h,(same j h t).1.1⟩)
-  obtain ⟨v,jv,gv,req⟩ := ext q _ g a.x (Nat.le_refl _) jg cov
-  obtain ⟨w,jw,vw⟩ := A.project a.d a.d H (J ++ I) (R.n a.l) _ b.x v hd (Nat.le_refl _) jv (by
-    intro j m
-    refine ⟨List.mem_append.mpr ?_,rfl⟩
-    by_cases u : fixed j
-    · exact Or.inr (mem_part.mpr ⟨m,u⟩)
-    · exact Or.inl (mem_part.mpr ⟨m,u⟩))
-  have covered : ∀ j ∈ H, ∀ t ∈ R.req a.l j, w j t := by
-    intro j m t ht
-    apply vw j m
-    by_cases u : fixed j
-    · have mi : j ∈ I := mem_part.mpr ⟨m,u⟩
-      obtain ⟨eq,le⟩ := same j m u
-      obtain ⟨en,er⟩ := eq
-      have ak := a.kd
-      rw [er] at ht
-      exact gv j mi t (fg j mi t (fb j m (by omega) t ht))
-    · obtain ⟨ij,jh⟩ := mem_above.mp m
-      exact req j (mem_part.mpr ⟨m,u⟩) t (R.fit i _ la j m t ht)
-        (A.down j _ _ _ _ (by omega) jh hp pk (ta j m t ht))
-  exact (R.supply _ _ _ _ lo hi hd).mpr ⟨la,img.symm.trans ea,
-    fun j m t h => (A.sound _ _ _ _ _ hd jw j m).2 t (covered j m t h),
-    w,jw,fun j m _ => covered j m⟩
+theorem union (J : Grades) (ok : A.within J)
+    (each : ∀ i ∈ J, P.Stable z [i]) : P.Stable z J := by
+  intro path
+  induction J with
+  | nil => exact ⟨1,Nat.le_refl _,fun _ _ _ m => by cases m⟩
+  | cons i J ih =>
+    have mi := ok i List.mem_cons_self
+    have vi : A.within [i] := fun _ e => List.mem_singleton.mp e ▸ mi
+    have vj : A.within J := fun _ e => ok _ (List.mem_cons_of_mem _ e)
+    obtain ⟨p,hp,f⟩ := each i List.mem_cons_self path
+    obtain ⟨q,hq,g⟩ := ih vj (fun _ m => each _ (List.mem_cons_of_mem _ m))
+    refine ⟨max p q,by omega,?_⟩
+    intro d hd a ma
+    rcases List.mem_cons.mp ma with rfl|e
+    · exact A.covers_trans (P.shrink vi path hp (Nat.le_max_left p q))
+        (f d (by omega)) _ List.mem_cons_self
+    exact A.covers_trans (P.shrink vj path hq (Nat.le_max_right p q)) (g d (by omega)) _ e
 
-variable (one : A.One)
-include R one in
-theorem lettersAF {i : Nat} (lo : 1 ≤ i) (hi : i ≤ A.h)
-    (ih : ∀ j ∈ above A.h i, AF ((A.V j).matchD (A.tree j))) :
-    AF (A.V i).matchL := by
-  intro s
-  let H := above A.h i
-  let n := fun j r => if j ∈ H then R.n (s r).l j else 0
-  let c := fun j r => if j ∈ H then R.cod (s r).l j else 0
-  let I := fun (f : Nat → Prop) => part H f
-  let J := fun (f : Nat → Prop) => part H (fun j => ¬ f j)
-  obtain ⟨rate,oneAt⟩ := one
-  let add := fun f p r => Tower.addBound rate (R.n (s r).l) p (s r).d (I f) (J f)
-  have cost (f : Nat → Prop) p r (hp : 1 ≤ p)
-      (g : ∀ j ∈ H, ¬ f j → A.θ p ≤ n j r) : (s r).d ≤ add f p r :=
-    (R.price oneAt (s r) p f hp (fun j m => by have h : j ∈ H := m; simpa only [n,if_pos h] using g j m)).1
-  have fin (j b) : ∃ B, ∀ r, n j r < b → c j r < B := by
-    by_cases hj : j ∈ H
-    · obtain ⟨B,bd⟩ := R.bound _ _ b hj
-      refine ⟨B,fun r lt => ?_⟩
-      simp only [c, n, if_pos hj] at lt ⊢; exact bd _ ((R.supply _ _ _ _ lo hi (s r).pos).mp (s r).offered).1 lt
-    · exact ⟨1,by simp [c,hj]⟩
-  apply Selection.letters H n c fin (by
-    intro j u v e
-    by_cases m : j ∈ H
-    · simp only [n,c,if_pos m] at e ⊢
-      exact ((R.eq i _ _ _
-        ((R.supply _ _ _ _ lo hi (s u).pos).mp (s u).offered).1
-        ((R.supply _ _ _ _ lo hi (s v).pos).mp (s v).offered).1 m).mp e).1
-    · simp [n,m])
-    (fun i => A.α (s i).x) (fun i => (s i).k) (fun i => (s i).d) A.θ A.card
-    (fun _ => A.img _) (fun i => (s i).kd) (fun i j => (A.V _).matchL (s i) (s j))
-    (fun _ _ e => Or.inl e) add cost
-    (fun f p u q v => A.Covers (J f) p (s u).x q (s v).x)
-  · intro f p q r ok
-    let a := fun j => Demand.mk (p j) (q j) (s (r j)).x (ok j).1 (ok j).2.2
-    obtain ⟨u,v,lt,h⟩ := many (J f) (fun g => (A.V g).matchD (A.tree g))
-      (fun g m => ih g (mem_part.mp m).1) a
-    refine ⟨u,v,lt,?_⟩
-    by_cases le : p v ≤ q u
-    · exact .inl le
-    · have okJ : A.within (J f) := by
-        intro j m
-        have e := mem_above.mp (mem_part.mp m).1
-        exact ⟨by omega,e.2⟩
-      exact .inr ((A.covers_iff okJ (ok u).1 (Nat.le_trans (ok u).1 (ok u).2.2)).mpr
-        (fun g m => (h g m).resolve_left le))
-  · intro f p u v hp pk img same big lt cv
-    have s' j (m : j ∈ H) := by simpa only [n,c,if_pos m] using same j m
-    have b' j (m : j ∈ H) := by simpa only [n,if_pos m] using big j m
-    apply Or.inr
-    apply R.recover lo hi _ _ p f hp pk img _ b' oneAt lt cv
-    intro j m t
-    exact ⟨(R.eq i _ _ _
-      ((R.supply _ _ _ _ lo hi (s u).pos).mp (s u).offered).1
-      ((R.supply _ _ _ _ lo hi (s v).pos).mp (s v).offered).1 m).mp (s' j m t).1,(s' j m t).2⟩
+/-- On one branch, every bounded set of old demands which survives
+long enough can be met at every later precision. -/
+theorem persistent (fin : A.FiniteRows) (path : P.E.Path z)
+    (i) (hi : i ∈ low A.h) (N : Params) :
+    ∃ p, 1 ≤ p ∧ ∀ a d, p ≤ a → a ≤ d → ∀ n f, A.Old i N a n (z a) f →
+      ∃ g, A.joint d (above A.h i) n (z d) g ∧ Retain (above A.h i) f g := by
+  obtain ⟨pool,all⟩ := fin i N (low_mem.mp hi).1 (low_mem.mp hi).2
+  let I := above A.h i
+  let hit := fun k (b : Params × Labels L) =>
+    ∃ g, A.joint k I b.1 (z k) g ∧ Retain I b.2 g
+  have lower (a d) (ha : 1 ≤ a) (ad : a ≤ d) (b) (h : hit d b) : hit a b := by
+    obtain ⟨g,j,r⟩ := h
+    obtain ⟨f,t,u⟩ := A.project a d I I b.1 b.1 _ _ ha ad j (fun _ e => ⟨e,rfl⟩)
+    exact ⟨f,P.same _ _ _ _ _ _ ha (path _ _ ha ad) t,fun i m d h => u _ m d (r _ m d h)⟩
+  obtain ⟨p,hp,up⟩ := settle pool hit lower
+  exact ⟨p,hp,fun a d u v n f o => up a d u v _ (all _ _ _ _ o) ⟨f,o.2,fun _ _ _ m => m⟩⟩
 
-/- Proposition 8.5. Downward induction, including the empty higher alphabet. -/
-include R one in
-theorem records (i : Nat) (lo : 1 ≤ i) (hi : i ≤ A.h) :
-    AF (A.V i).matchL ∧ AF ((A.V i).matchD (A.tree i)) := by
-  have lower : ∀ j ∈ above A.h i, AF ((A.V j).matchD (A.tree j)) := by
-    intro j m
-    obtain ⟨ij,jh⟩ := mem_above.mp m
-    exact (records j (by omega) jh).2
-  have a := R.lettersAF one lo hi lower
-  exact ⟨a,(A.V i).demandAF (A.tree i)
-    (fun k hk x => (A.univ i k x lo hi hk).true_tree _ (Nat.le_refl _)) a⟩
-termination_by A.h - i
-decreasing_by omega
-#print axioms records
-end Requests
+end Profiles
 end Direct

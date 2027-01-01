@@ -1,4 +1,4 @@
-import DirectSufficiency
+import DirectTargets
 namespace Direct.Limits
 open Shape
 set_option autoImplicit false
@@ -99,7 +99,16 @@ variable {P : List M}
 theorem addGrade (yes : ∀ s, s ∈ P) (B : Limits) (i) :
     ∃ C, AgreeAbove B C i ∧ C.ExactAt M i ∧ (0 < i → ∀ n, B.alphabet 0 n = C.alphabet 0 n) := by
   have u (n) := countFinite (B.legal B.h i n) (Pool.letters B P B.h i n) (Pool.letters_ok yes _ _ _)
-  let E := {B with alphabet := fun j => if j = i then fun n => Classical.choose (u n) else B.alphabet j}
+  let E := {B with
+    alphabet := fun j => if j = i then fun n => Classical.choose (u n) else B.alphabet j
+    alphabetMono := by
+      intro j n m nm
+      by_cases ji : j = i
+      · simp only [if_pos ji]
+        exact Count.mono (Classical.choose_spec (u n)) (Classical.choose_spec (u m))
+          (fun _ h => widen nm h)
+      · simp only [if_neg ji]
+        exact B.alphabetMono j n m nm}
   have v (n) := countFinite (E.fits i n) (Pool.diagrams E P i n) (Pool.diagrams_ok yes i n)
   let C := {E with diagrams := fun j => if j = i then fun n => Classical.choose (v n) else E.diagrams j}
   have p : AgreeAbove B C i := ⟨rfl,fun j m => by simp [C,E,show j ≠ i by omega],
@@ -124,7 +133,7 @@ theorem counts (yes : ∀ s, s ∈ P) (h : Nat) :
       ∀ i, h < i → ∀ n, B.alphabet i n = 0 := by
     induction d with
     | zero =>
-      exact ⟨⟨h,fun _ _ => 0,fun _ _ => 0⟩,rfl,fun _ => rfl,fun _ l r => False.elim (by omega),fun _ _ _ => rfl⟩
+      exact ⟨⟨h,fun _ _ => 0,fun _ _ => 0,fun _ _ _ _ => Nat.le_refl _⟩,rfl,fun _ => rfl,fun _ l r => False.elim (by omega),fun _ _ _ => rfl⟩
     | succ d ih =>
       obtain ⟨B,b,zero,done,out⟩ := ih (by omega)
       obtain ⟨C,a,fix,keepZero⟩ := addGrade yes B (h-d)
@@ -158,4 +167,3 @@ theorem Exact.tables (p : B.Exact M) : Levels.Tables B M := by
 
 #print axioms counts
 end Direct.Limits
-

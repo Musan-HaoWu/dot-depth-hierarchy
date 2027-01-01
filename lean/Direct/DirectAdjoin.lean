@@ -18,7 +18,8 @@ theorem System.uniformAdjoin (S : System M W) (b : B.Exact M)
       ∃ g, Joint ((S.seq k).level B k).stage.laws (put n j N) ((S.seq k).eval w) g ∧
         (∀ i, i ≠ j → f i ≤ g i) ∧ (S.levels b).Q j r m w ≤ g j := by
   let L : Task S b A := ⟨C,a,j,r,k,r + 2 ^ B.diagrams j r,hj,hk,le_rfl⟩
-  obtain ⟨kd,base⟩ := L.extend (B.mass n) n ⟨fresh,inactive⟩ (Nat.le_refl _)
+  obtain ⟨sd,base⟩ := L.extend (B.mass n) n ⟨fresh,inactive⟩ (Nat.le_refl _)
+  have kd := Nat.le_trans L.start_ge sd
   refine ⟨kd,?_⟩
   intro N hN m w f dm jf
   induction N, hN using Nat.le_induction with
@@ -37,7 +38,7 @@ theorem System.uniformAdjoin (S : System M W) (b : B.Exact M)
     · intro t mt
       simp only [put,if_true,TCS178.L,data]
       exact ⟨fitsMono b.grow j r (N+1) t (Nat.le.step rN) mt.1,t,add t mt,
-        fixDia _ (fun _ h' => Nat.min_eq_left (Nat.le_trans h' rN)) mt.1⟩
+        fixDia mt.1⟩
 
 #print axioms System.uniformAdjoin
 

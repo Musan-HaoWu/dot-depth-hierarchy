@@ -1,0 +1,211 @@
+% !TeX root = ../paper.tex
+\section{Choosing the precisions}\label{sec:selection}
+
+The test at \(p_h\) asks for a witness at \(N_1\), a number chosen
+last. We will choose finitely many paths that work at every later
+precision. Each path may start at a different point from the one
+whose requirements it preserves.
+
+There is a reason to consider all budgets together. At the top grade
+let \(P_m\) be a chain of \(m\) singleton slots alternating two colors,
+starting with the first. Its downset under \(\mapsinto\) is strictly
+contained in that of \(P_{m+1}\), since adjacent unequal colors force
+a strict step in the target chain. On any fixed finite domain these
+downsets eventually agree with their union, yet none contains that
+union. This example of Peng and Wu~\cite[Section~7.2]{pw} shows why
+agreement on a fixed list of diagrams alone cannot justify stopping.
+
+\subsection{An abstract selection theorem}\label{sec:abstract}
+
+Consider finite sets \(X_p\), \(p\ge1\), with coherent projections
+\(\pi_p:X_d\to X_p\) for \(p\le d\). A \emph{path} is a sequence
+\(z_p\in X_p\) with \(\pi_p z_d=z_p\). We use the following elementary
+fact. From points \(x_n\in X_{p_n}\) with \(p_n\to\infty\), one can
+extract a path \(z\) such that at every \(p\), infinitely many \(x_n\)
+project to \(z_p\). Successively keep an infinite subsequence with
+constant projection at precision \(1,2,\ldots\), discarding the
+finitely many points below the current precision. The constants are
+coherent.
+
+At each grade \(i=1,\ldots,h\) give \(X_p\) a preorder and assign
+to each \(x\) a set \(S_i(x)\) of slot labels, from a common possibly
+infinite alphabet for that grade. Projections preserve comparisons and
+supplied labels. Let \(T_i(x)\) consist of all finite trees of nonempty
+lists of these labels fillable above \(x\), using the grade-\(i\)
+preorder and the supply condition at each slot. The internal content
+of labels is irrelevant. These sets decrease under refinement along
+each path. We say a sequence of sets \emph{stabilizes} if it is
+eventually constant.
+
+\begin{theorem}[Selection]\label{thm:selection}
+Assume the following local implication at each grade, on each path \(z\),
+\begin{equation}\label{eq:localrec}
+ \bigl(T_l(z_p)\text{ stabilizes for each }l>i\bigr)
+       \quad\Longrightarrow\quad S_i(z_p)\text{ stabilizes}.
+\end{equation}
+Then every \(T_i\) stabilizes on every path. Let \(B(x)\) be another
+set of requirements preserved by projection and stabilizing along each
+path. This is automatic if \(B(x)\) is a subset of a fixed finite set
+and \(B(x)\subseteq B(\pi_p x)\). Put
+\[
+ R(x)=\bigl(B(x),T_1(x),\ldots,T_h(x)\bigr),
+\]
+ordered by componentwise inclusion. There exist \(b\ge1\) and a path
+\(z^a\) for each \(a\in X_b\) such that
+\begin{equation}\label{eq:selection}
+ \boxed{\quad R(x)\subseteq R(z^{\pi_b x}_d)
+ \qquad(p\ge b,\ x\in X_p,\ d\ge1).\quad}
+\end{equation}
+In particular the maximal tuples at precision \(p\) are the same for
+all \(p\ge b\). Each is realized along one path at every such precision.
+\end{theorem}
+
+We give the short tree argument needed for the proof. A relation is
+\emph{almost full} if every infinite sequence contains an earlier
+term related to a later one. It need not be transitive. A finite
+family matches another if each of its entries is related to some
+entry of the other. A labeled tree matches another if it matches
+a child subtree of the latter, or the roots have related labels and
+the families of child subtrees match recursively. A target entry
+may be used more than once.
+
+\begin{lemma}[Weak tree matching]\label{lem:af}
+For an almost full relation, matching on finite families and matching
+on finite labeled trees are almost full.
+\end{lemma}
+\begin{proof}
+Suppose an infinite sequence of families has no matching pair.
+One member of the first family fails to find a match in infinitely
+many later families. Choose that member, keep just those later families
+and repeat. This produces a sequence of members with no related pair.
+
+For trees take a bad sequence \(T_1,T_2,\ldots\), at each step
+minimizing the size of \(T_n\) among choices admitting an infinite
+bad continuation of the prefix. Replace each tree by the family
+of its root label and its child subtrees, relating only like kinds,
+using the original relation on labels and tree matching on subtrees.
+These families have no matching pair. The extraction just given
+produces a bad sequence of members. Only finitely many of the chosen
+members can be root labels. Discarding an initial segment leaves
+child subtrees \(S_a\) of \(T_{n_a}\) at strictly increasing indices.
+Then
+\[
+            T_1,\ldots,T_{n_1-1}, S_1,S_2,\ldots
+\]
+is bad, since any earlier tree matching \(S_a\) would also match
+\(T_{n_a}\). This contradicts minimality at \(n_1\).
+\end{proof}
+This is the minimal bad sequence argument for a weak form of Kruskal's
+theorem. For stronger embeddings see Sternagel~\cite{sternagel2014}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:selection}]
+Descend on \(i\). By induction and~\eqref{eq:localrec}, the supplied
+sets at grade \(i\) stabilize on every path.
+
+\emph{Matching one slot.} Record a supply as
+\((p,d,a,\ell)\), with \(p\le d\), \(a\in X_p\) and
+\(\ell\in S_i(a)\). Relate this record to \((p',d',a',\ell')\)
+if \(p'\le d\), or if \(p'>d\) and \(\ell\in S_i(\pi_d a')\).
+This relation is almost full. Otherwise a bad sequence has
+\(p_1\le d_1<p_2\le d_2<\cdots\). Extract a path \(z\) from its
+suppliers. Choose \(q\) after supply stabilizes along that path and
+an index \(n\) with \(p_n\ge q\) and \(\pi_q a_n=z_q\).
+Then \(\ell_n\) is supplied at \(z_q\), hence at \(z_{d_n}\).
+Some later \(a_m\) projects there, giving the missing match.
+
+\emph{Matching a whole tree.} If \(T_i\) failed to stabilize along
+a path \(x\), we could choose disjoint successive intervals
+\([p_n,d_n]\) as above and trees
+\[
+                 P_n\in T_i(x_{p_n})\setminus T_i(x_{d_n}).
+\]
+Choose a filling of each \(P_n\) and decorate every slot with its
+record, using the interval of the tree and its actual supplier.
+Apply Lemma~\ref{lem:af} first to the lists at nodes and then to
+the trees. Some earlier decorated tree matches a later one.
+Project the later filling to the earlier \(d_n\). The intervals are
+disjoint, so every matched slot now supplies the required earlier
+label. A skipped path preserves comparison by transitivity, and slots
+matched at the same node are equivalent. The resulting filling is
+above \(x_{d_n}\), a contradiction.
+
+\emph{One finite set of paths.} It suffices to find \(b\) such that
+for every \(a\in X_b\) some path \(z\) satisfies \(R(a)\subseteq R(z_d)\)
+for all \(d\). Indeed, \(R(x)\subseteq R(\pi_b x)\) for \(p\ge b\).
+If no such \(b\) exists, choose a failing point \(a_p\) at each precision
+and extract a path \(z\) from this sequence. Choose \(q\) after \(R\)
+has stabilized along \(z\). Some \(a_p\) with \(p\ge q\) projects to
+\(z_q\). Then
+\[
+              R(a_p)\subseteq R(z_q)\subseteq R(z_d)
+              \qquad\text{for every }d\ge1,
+\]
+by stabilization for \(d\ge q\) and projection for \(d<q\). This
+contradicts the choice of \(a_p\).
+
+For maximal \(R(a)\) at level \(b\), the inclusions
+\(R(a)\subseteq R(z^a_d)\subseteq R(z^a_b)\) for \(d\ge b\)
+must be equalities. Every later tuple lies below a maximal one at
+\(b\) by projection and finiteness. This proves the last assertion.
+\end{proof}
+
+\subsection{Why supply stabilizes}\label{sec:stopsupply}
+
+Apply the theorem to \(X_p=U_p\) with the slot labels of
+Section~\ref{sec:supply}. The sets \(T_i(x)\) are exactly \(Q_i(x)\),
+because every finite outer tree of legal labels fits some budget.
+The following verification is the only use of the joint algebra
+in the selection argument.
+
+\begin{lemma}\label{lem:stopsupply}
+The local implication~\eqref{eq:localrec} holds.
+\end{lemma}
+\begin{proof}
+Let \(z\) be a path. Choose \(p\) after all the higher truth sets
+have stabilized along it and put \(b=\Theta(p)\). Consider the finite
+set of possible requirements of the following kind. On any subset
+\(I\) of higher grades, at budgets \(\le b\), ask for a joint tuple
+containing a specified family at each coordinate. Along \(z\) the
+satisfied requirements can only decrease by projection. Choose
+\(a\ge\max(p,b)\) after these finite data have stabilized.
+
+Take any label supplied at \(z_a\) and any \(d\ge a\). Its color and
+the truth of all its requests persist. Split the higher grades into
+\(I\), those with budgets at most \(b\), and \(J\), the others.
+The lists on \(I\) were active at \(a\), so a joint tuple containing
+them is available at \(z_m\) for every \(m\ge a\). Choose \(m\ge d\)
+large enough for Corollary~\ref{cor:add}, with output \(d\), reference
+\(p\), and the actual budgets of this label. Since
+\(Q_j(z_p)=Q_j(z_m)\) for \(j\in J\), add all these grades to the
+tuple on \(I\). The resulting tuple at \(z_d\) contains all the lists,
+including those that have become active since \(a\). This proves
+supply at \(z_d\). The reverse inclusion is projection.
+\end{proof}
+
+Only the starting point \(a\) must work for all labels. The auxiliary
+precision \(m\) may be chosen after the label and \(d\) are known.
+
+\begin{theorem}[Existence of a certificate]\label{thm:exists}
+With~\eqref{eq:theta}, some positive vector passes
+Definition~\ref{def:certificate}.
+\end{theorem}
+\begin{proof}
+Choose \(p_h,p_{h-1},\ldots,p_1\) in that order. At step \(j\)
+the bounds \(N_i\) for \(i>j\) are fixed. In Theorem~\ref{thm:selection} take as additional
+finite requirements
+the color and all requests for joint tuples on grades \(i>j\) with
+budgets \(n_i\le N_i\) containing specified families. These persist
+under projection. Choose \(p_j\) at least the threshold \(b\) from
+Theorem~\ref{thm:selection}, respecting~\eqref{eq:spacing}. Associate
+to each \(u\in U_{p_j}\) the path \(z^{\pi_b u}\) at this step.
+No lower-grade budget is needed for either choice.
+
+Now \(K=N_1\) is known. Given any input \(u,\FF\) to the test at
+\(j\), choose \(m\ge K\) sufficiently large for
+Corollary~\ref{cor:add} to add all grades \(i\le j\) at output \(K\)
+with reference \(p_j\). Indeed \(N_i\ge N_j=\Theta(p_j)\).
+Take \(x\) to be the \(m\)-th point of the path chosen for \(u\).
+By~\eqref{eq:selection} it has color \(\alpha u\), retains all old
+requirements and satisfies \(Q_i(u)\subseteq Q_i(x)\) at every grade. The corollary gives the required tuple at
+\(\pi_K x\). This proves~\eqref{eq:certificate} for every input.
+\end{proof}

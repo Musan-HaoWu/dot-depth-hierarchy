@@ -213,7 +213,6 @@ end LanguageBase.Generation.ListDD
 
 end DDUnit019
 
-
 /- Target.Syntax -/
 section DDUnit020
 
@@ -365,7 +364,6 @@ theorem dotDepth_iff (k : ℕ) (L : AtlasA.Language a) :
 end LanguageBase.Target
 
 end DDUnit020
-
 
 /- Generation.Semi -/
 section DDUnit021
@@ -534,7 +532,6 @@ end LanguageBase.Generation.Effective
 
 end DDUnit021
 
-
 /- Target.DFA -/
 section DDUnit059
 
@@ -660,7 +657,6 @@ end LanguageBase.Target
 
 end DDUnit059
 
-
 /- Target.Prefix -/
 section DDUnit060
 
@@ -763,7 +759,6 @@ end LanguageBase.Target
 
 end DDUnit060
 
-
 /- Target.Blocks -/
 section DDUnit061
 
@@ -844,7 +839,6 @@ end LanguageBase.Target
 
 end DDUnit061
 
-
 /- Target.Parser -/
 section DDUnit062
 
@@ -914,7 +908,6 @@ end LanguageBase.Target
 
 end DDUnit062
 
-
 /- Target.Endpoint -/
 section DDUnit063
 
@@ -977,7 +970,6 @@ theorem transfer (compile : ∀ p : Bits → Prop, ComputablePred p → AtlasA.R
 end LanguageBase.Target
 
 end DDUnit063
-
 
 namespace LanguageBase.Generation.Effective
 open Primrec

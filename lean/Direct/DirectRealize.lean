@@ -1,111 +1,159 @@
 import DirectPremises
+
+/-! # Constructing rows from the joint relation
+
+Multiplication and relabelling are read one branch at a time. An
+insertion supplies the whole joined tree, including its single guard. -/
 namespace Direct.Limits.RealData
-open Shape Tower Cost Order Direct.Insert
+open Shape Tower Cost Order Direct.Insert Rows
 set_option autoImplicit false
 variable {M X Y : Type} [TCS178.Sem M] [TCS178.Sem X] [TCS178.Sem Y] {B : Limits}
   {N : Params} {α : X → M} {S : Stage B (N 1) α} {O : Order Y M}
   (R : RealData S O)
 
-include R in
-theorem expansion {n x b j cs w} (ih : Solve S O w) (jb : Joint S.laws n x b)
-    (idem : TCS178.Idem x) (ff : ∀ i, TCS178.Idem (b i))
-    (bd : Within B.h N (TCS178.inc n j))
-    (p : Jobs N (TCS178.put b j (TCS178.G (data S.laws) n x b j)) cs)
-    (le : total B.h (N 1) (TCS178.inc n j) cs 1 ≤ w) : O.Done (α x) cs := by
-  let P := O.Possible (α x) b (Variant cs)
-  obtain ⟨hj,_,small⟩ := bd.before
-  obtain ⟨zs,ready,done,peaks,roots⟩ := R.oldList ih jb bd p le
-  have hp : ∃ y, P y := by
-    obtain ⟨y,g,h⟩ := done
-    exact ⟨y,roots y ⟨g,h⟩⟩
-  have ss : α x * α x = α x := (S.laws.hom _ _).symm.trans (congrArg α idem)
-  have closed : ∀ y z, P y → P z → P (y*z) :=
-    O.closed ss ff (fun _ _ _ e v => ⟨.left e v,.right e v⟩)
-  let ts := cs.filter (fun t => decide (t.root.grade = j))
-  suffices ∃ y, P y ∧ ∀ t ∈ ts, O.Supports y t by
-    obtain ⟨y,a,u⟩ := this
-    refine ⟨y,a.1,?_⟩
-    intro t m
-    by_cases e : t.root.grade = j
-    · exact u t (List.mem_filter.mpr ⟨m,decide_eq_true e⟩)
-    exact a.2 t (.start m) (by simpa only [TCS178.put,if_neg e] using (p t m).2.2)
-  have dh := R.depth
-  obtain ⟨jl,jh⟩ := low_mem.mp hj
-  apply O.assemble P hp closed ts (j-1) (by omega)
-  intro t mt
-  obtain ⟨mem,eq⟩ := List.mem_filter.mp mt
-  have gr := of_decide_eq_true eq
-  have lo := (low_mem.mp hj).1
-  have read := (p t mem).2.2
-  rw [gr,TCS178.put,if_pos rfl] at read
-  obtain ⟨l,m,r,u,f,e,lr,rr,mid⟩ := split read
-  have va : Variant cs u := .left e (.start mem)
-  have vl : Variant cs l := .left f va
-  have vm : Variant cs m := .right f va
-  have vr : Variant cs r := .right e (.start mem)
-  have gl := ((sameGrade f).1.trans (sameGrade e).1).trans gr
-  have gm := ((sameGrade f).2.trans (sameGrade e).1).trans gr
-  have gR := (sameGrade e).2.trans gr
-  refine ⟨by omega,l,m,r,u,f,e,?_,?_⟩
-  · intro y a
-    exact ⟨O.outer l (min · (n j)) (a.2 _ (.cut _ vl) (by rw [trim_grade,gl]; exact lr)),
-      O.outer r (min · (n j)) (a.2 _ (.cut _ vr) (by rw [trim_grade,gR]; exact rr))⟩
-  obtain ⟨_,sz,light⟩ := p.variant vm
-  obtain ⟨z,g,v,jg,size,root,zero,keep,guard⟩ := R.insert n x b j jb hj bd m gm sz mid
-  obtain ⟨y,k,rm,hk,yk⟩ := pair O hj R.limit (light _ gm) peaks ready small.bound
-    done sz size root zero keep guard (fun ds tasks lt =>
-      call ih jg size ds tasks (Nat.lt_of_lt_of_le lt le))
-  exact ⟨y,k,rm,roots k hk,yk⟩
+def lang {h} (b : Nat → Bag M h) : Lang M := fun t =>
+  t.root.grade ∈ low h ∧ Readable (b t.root.grade) t
+
+def table (S : Stage B (N 1) α) (O : Order Y M) : Table M where
+  h := B.h
+  N := N
+  live s := ∃ x, α x = s
+  base s t := ∀ y v, O.img y = s → O.img v = t → O.le 0 y v
+  row n s A := Within B.h N n ∧ ∃ x b, Joint S.laws n x b ∧ α x = s ∧ lang b = A
+
+theorem enter {n x b} (h : Joint S.laws n x b) (bd : ∀ i ∈ low B.h, n i ≤ N i) :
+    ∃ m, (table S O).row m (α x) (lang b) ∧ ∀ i ∈ low B.h, m i = n i := by
+  let r := fun i => decide (i ∉ low B.h)
+  let m := TCS178.replaceN r (fun _ => 0) n
+  have jr := TCS178.reset r (fun _ => 0) h
+  have e (i) (l : i ∈ low B.h) : m i = n i := by simp [m,TCS178.replaceN,r,l]
+  refine ⟨m,⟨?_,x,_,jr,rfl,?_⟩,e⟩
+  · intro i
+    by_cases a : i ∈ low B.h
+    · rw [if_pos a,e i a]; exact bd _ a
+    · simp [m,TCS178.replaceN,r,a]
+  · funext t
+    apply propext
+    unfold lang
+    apply and_congr_right
+    intro l
+    simp [TCS178.replaceB,r,l]
+
+theorem factors {h} (f g : Nat → Bag M h) :
+    Table.Factor (lang f) (lang g) (lang (TCS178.Times f g)) := by
+  rintro t ⟨a,d,⟨r,s,l,u,v⟩,rd⟩
+  obtain ⟨j,k,z,rr,ss⟩ := rd.product l
+  obtain ⟨gj,gk⟩ := sameGrade z
+  exact ⟨j,k,z,⟨by rwa [gj],r,by rw [gj]; exact u,rr⟩,by rwa [gk],s,by rw [gk]; exact v,ss⟩
 
 include R in
-theorem solve (w : Nat) : Solve S O w := by
-  induction w with
-  | zero => intro _ _ _ _ _ _ _ lt; omega
-  | succ w ih =>
-    intro n x b h
-    induction h with
-    | diag n x =>
-      intro _ cs jobs _
-      obtain ⟨y,img⟩ := R.images x
-      refine ⟨y,img,?_⟩
-      intro v m
-      obtain ⟨_,_,d,⟨_,all⟩,rd⟩ := jobs _ m
-      exact ⟨y,O.refl _ _,O.constant (by rw [img]; exact constantRead rd all)⟩
-    | @prod n x y b f _ _ left right =>
-      intro bd cs jobs le
-      obtain ⟨a,d,e,u,v,r,s⟩ := jobs.product
-      have aa := mono B.h (N 1) (i := 1) (n := n) (n' := n)
-        (fun _ _ _ => Nat.le_refl _) (fun i _ _ => r i)
-      have dd := mono B.h (N 1) (i := 1) (n := n) (n' := n)
-        (fun _ _ _ => Nat.le_refl _) (fun i _ _ => s i)
-      rw [S.laws.hom]
-      exact O.product e (left bd a u (Nat.lt_of_le_of_lt aa le))
-        (right bd d v (Nat.lt_of_le_of_lt dd le))
-    | @lift n x b j h _ =>
-      intro bd cs jobs le
-      obtain ⟨hj,_,small⟩ := bd.before
-      obtain ⟨ds,q,less,pass⟩ := Jobs.lift (B := B) (j := j) (z := n j) (f := b) O jobs
-      have lt := decreaseOld R.limit hj small.bound less
-      obtain ⟨y,eq,u⟩ := ih _ _ _ h small ds q (Nat.lt_of_lt_of_le lt (Nat.le_of_lt_succ le))
-      exact ⟨y,eq,pass _ u⟩
-    | @expand n x b j h xx ff _ =>
-      intro bd cs jobs le
-      exact R.expansion ih h xx ff bd jobs (Nat.le_of_lt_succ le)
+theorem join {n x b j} (h : Joint S.laws n x b) (bd : Within B.h N (TCS178.inc n j)) :
+    (table S O).Join n (α x) (lang b)
+      (Readable (B.truth S.V (N 1) x j (n j+1))) j := by
+  intro t gr sz mid zs old
+  obtain ⟨hj,_,sm⟩ := bd.before
+  have jh := (low_mem.mp hj).2
+  obtain ⟨z,g,m,jg,size,root,zero,keep,guard⟩ := R.insert n x b j h hj bd t gr sz mid
+  obtain ⟨u,entry,eq⟩ := enter (O := O) jg size
+  have prior : Ready B.h N (visible B b) zs :=
+    ready_iff.mpr (fun a l => ⟨(old a l).1,(old a l).2.1,(old a l).2.2.2⟩)
+  refine ⟨u,lang g,by rw [root.2.1];exact entry,fun i l => by rw [eq i l];exact size _ l,
+    ?_,fun _ l => (root.2.2.2 _ l).2.1,fun _ => by rw [root.2.1];exact zero,?_⟩
+  · intro i
+    have e : restrictN B.h j u i = restrictN B.h j m i := by
+      unfold restrictN
+      by_cases a : i ∈ above B.h j
+      · obtain ⟨l,r⟩ := mem_above.mp a
+        rw [if_pos a,if_pos a,eq i (low_mem.mpr ⟨by omega,r⟩)]
+      rw [if_neg a,if_neg a]
+    exact e.symm ▸ root.2.2.1 i
+  · have cond : Ready B.h N (visible B g) (attach j t (shield B.h j (α x) n zs) zs) := by
+      intro a mem
+      rcases parts.mp mem with p|⟨big,rfl⟩|⟨q,l⟩
+      · have d := root.2.2.2 a p
+        have k : Sized B.h N a := by
+          cases t
+          rw [Sized,Rose.All] at sz
+          exact sz.2 a p
+        exact ⟨d.1,k,d.2.2⟩
+      · obtain ⟨d,e⟩ := capShield (s := α x) hj prior sm.bound
+        exact ⟨show j-1 ∈ low B.h from low_mem.mpr ⟨by omega,by omega⟩,d,guard big _ d e⟩
+      · obtain ⟨r,d,e⟩ := prior a q
+        have il := (low_mem.mp r).1
+        exact ⟨r,d,keep _ (low_mem.mpr ⟨il,by omega⟩) _ d e⟩
+    intro a l
+    have v := ready_iff.mp cond a l
+    exact ⟨v.1,v.2.1,v.1,v.2.2⟩
+
+include R in
+theorem build {n x b} (h : Joint S.laws n x b) (bd : Within B.h N n) :
+    (table S O).Issued n (α x) (lang b) := by
+  induction h with
+  | diag n x =>
+    refine .constant ⟨x,rfl⟩ ?_
+    rintro t ⟨_,d,⟨_,all⟩,rd⟩
+    exact constantRead rd all
+  | @prod n x y b f _ _ l r =>
+    rw [S.laws.hom]
+    exact .product (l bd) (r bd) (factors b f)
+  | @lift n x b j h ih =>
+    apply Table.Issued.raise (ih bd.before.2.2)
+    rintro t ⟨a,u⟩
+    refine ⟨a,?_⟩
+    by_cases e : t.root.grade = j
+    · rw [e,TCS178.put,if_pos rfl] at u
+      rw [e]
+      exact Read.lift (B := B) (i := j) u
+    simpa only [TCS178.put,if_neg e] using u
+  | @expand n x b j h xx ff ih =>
+    have e : TCS178.Times b b = b := funext ff
+    have a := factors b b
+    rw [e] at a
+    refine .insert (ih bd.before.2.2) ((S.laws.hom _ _).symm.trans (congrArg α xx))
+      a ?_ ?_ (R.join h bd)
+    · intro t ne f
+      exact ⟨f.1,by simpa only [TCS178.put,if_neg ne] using f.2⟩
+    rintro t eq ⟨p,v⟩
+    rw [eq,TCS178.put,if_pos rfl] at v
+    obtain ⟨l,m,r,u,f,g,a,d,k⟩ := split v
+    have gl := ((sameGrade f).1.trans (sameGrade g).1).trans eq
+    have gr := (sameGrade g).2.trans eq
+    rw [eq] at p
+    exact ⟨l,m,r,u,f,g,⟨by rwa [gl],by rw [gl];exact a⟩,⟨by rwa [gr],by rw [gr];exact d⟩,k⟩
+
+include R in
+theorem certified : (table S O).Certified := by
+  rintro n _ _ ⟨u,x,b,h,rfl,rfl⟩
+  exact ⟨u,R.build h u⟩
+
+theorem target (R : RealData S O) : (table S O).Target O where
+  depth := R.depth
+  limit := R.limit
+  points := R.points
+  images := by rintro _ ⟨x,rfl⟩;exact R.images x
+  zero _ _ g := g _ _ rfl rfl
+
+include R in
+theorem simultaneous {n x b} (h : Joint S.laws n x b) (bd : ∀ i ∈ low B.h, n i ≤ N i) :
+    ∃ y, O.Possible (α x) b
+      (fun t => t.root.grade ∈ low B.h ∧ Sized B.h N t) y := by
+  obtain ⟨_,entry,_⟩ := enter (O := O) h bd
+  obtain ⟨y,c,g⟩ := Table.sound R.target R.certified entry
+  exact ⟨y,c,fun t z s => g t ⟨z.1,z.2,z.1,s⟩⟩
 
 include R in
 theorem finite {n x b} (h : Joint S.laws n x b) (bd : ∀ i ∈ low B.h, n i ≤ N i)
     (t : Concrete M) (sz : Sized B.h N t) (root : Rooted B.h (α x) n (visible B b) 0 t) :
     ∃ y, O.Real y t := by
-  have jobs : Ready B.h N (visible B b) t.sons := by
-    intro u m
-    obtain ⟨hi,_,q⟩ := root.2.2.2 u m
-    refine ⟨hi,?_,q⟩
-    cases t
-    rw [Sized,Rose.All] at sz
-    exact sz.2 u m
-  let w := total B.h (N 1) n t.sons 1
-  obtain ⟨y,im,r⟩ := call (R.solve (w+1)) h bd t.sons jobs (Nat.lt_succ_self _)
-  exact ⟨y,O.atRoot.mpr ⟨im.trans root.2.1.symm,r⟩⟩
+  obtain ⟨y,im,r⟩ := R.simultaneous h bd
+  refine ⟨y,O.atRoot.mpr ⟨im.trans root.2.1.symm,?_⟩⟩
+  intro t' m
+  obtain ⟨hi,_,_,d,mem,q⟩ := root.2.2.2 t' m
+  apply r t' _ ⟨d,mem.2,q⟩
+  cases t
+  rw [Sized,Rose.All] at sz
+  exact ⟨hi,sz.2 t' m⟩
 
+#print axioms simultaneous
 #print axioms finite
 end Direct.Limits.RealData

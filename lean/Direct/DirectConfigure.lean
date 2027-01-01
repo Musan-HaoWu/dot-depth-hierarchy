@@ -31,16 +31,17 @@ theorem frameSetup (p t : List ℕ) (b : reps x 0 L) (d : reps x k U)
     Frame (setup x k L U p t) B (symbol b) (symbol d) (((seq x k).level B k).stage) := by
   refine ⟨⟨e,a,symbol_inj b,symbols b,mulCode_iff b⟩,rfl,symbol_inj d,symbols d,?_,?_,
     cross d d,mulCode_iff d⟩
-  · intro i hi u v
+  · intro i _ u v
     rw [(seq x k).agrees]
-    have h := (low_mem.mp hi).2.trans_eq e
-    change test x.1 i (k-1) (decodeWord (symbol d u)) (decodeWord (symbol d v)) ↔
-      Rel (quotient x k) i u v
-    rw [decode_symbol,decode_symbol,test_iff,← rel (quotient x k) h,rep_eq,rep_eq]
+    change test x i k (decodeWord (symbol d u)) (decodeWord (symbol d v)) ↔
+      (problem x).le k i u v
+    rw [decode_symbol,decode_symbol,test_iff,← (problem x).le_ev]
+    change (problem x).le k i ((quotient x k).β (rep d u)) ((quotient x k).β (rep d v)) ↔ _
+    rw [rep_eq,rep_eq]
   · intro u v
     rw [cross]
     change π x 0 0 u = _ ↔ u = π x 0 k v
-    rw [show π x 0 0 u = u from repr_eq _ _]
+    rw [πzero x u]
 
 theorem readySetup (p t : List ℕ) (b : reps x 0 L) (d : reps x k U)
     (e : B.h = x.2.1) (a : B.Exact (Carrier x)) :

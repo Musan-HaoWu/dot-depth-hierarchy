@@ -9,6 +9,12 @@ variable {X Y Z : Type} [Primcodable X] [Primcodable Y] [Primcodable Z]
 
 open Quotients
 
+noncomputable def reprWord {x : Input} {k} (q : Q x k) (t : q.M) :=
+  (q.onto t).choose
+
+theorem repr_eq {x : Input} {k} (q : Q x k) (t : q.M) :
+    q.β (reprWord q t) = t := (q.onto t).choose_spec
+
 theorem nodup_pr {A : X → List Y} (a : Primrec A) :
     PrimrecPred fun x => (A x).Nodup := by
   let P (x : X) := ∀ i < (A x).length, ∀ j < (A x).length,

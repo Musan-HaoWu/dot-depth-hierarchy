@@ -1,4 +1,4 @@
-import DirectChain
+import DirectJoinData
 namespace Direct.Cost
 set_option autoImplicit false
 open Shape
@@ -56,24 +56,6 @@ theorem mono {n n' m m' : Params} {i}
   · simp [W,show h+1-i = 0 by omega,scan]
 termination_by h+1-i
 decreasing_by omega
-
-theorem trimmed (m : Nat) (t : Concrete M) (i) :
-    weight h c (trim (min · m) t) i ≤ weight h c t i := by
-  cases t with
-  | node v cs =>
-    rw [trim,node,node]
-    apply mono h c (fun _ _ _ => Nat.min_le_left _ _)
-    intro j _ _
-    apply (peak_le h c).mpr
-    intro u mu eq
-    obtain ⟨s,hs,rfl⟩ := List.mem_map.mp mu
-    rw [trim_grade] at eq
-    exact Nat.le_trans (trimmed m s j) (atMost h c hs eq)
-termination_by sizeOf t
-decreasing_by
-  have lt := List.sizeOf_lt_of_mem hs
-  simp_wf; subst_vars; try simp only [Rose.node.sizeOf_spec]
-  omega
 
 theorem drop {n n' m m' : Params} {j} (lo : 1 ≤ j) (hi : j ≤ h)
     (a : W h c n' m' j < W h c n m j)

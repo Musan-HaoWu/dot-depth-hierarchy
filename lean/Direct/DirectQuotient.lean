@@ -69,6 +69,8 @@ def r (k : Nat) := 2^(S.seq k).points.length
 
 noncomputable def levels : Levels B M W where
   seq k := (S.seq k).level B k
+  points k := (S.seq k).points
+  allPoints k := (S.seq k).complete
   image := S.image
   img := S.images
   forget := S.proj
@@ -108,6 +110,7 @@ theorem reversal : (S.levels b).Reversal S.δ := by
 
 theorem output (k) (hk : 1 ≤ k) (depth : B.h ≤ (S.seq k).ord.depth) : (S.levels b).Output S.δ (S.seq k).ord where
   depth := depth
+  finite := ⟨(S.seq k).points,(S.seq k).complete⟩
   images w := ⟨(S.seq k).eval w,S.images _ _⟩
   zero _ _ e := (S.zero k hk _ _).mpr e
 

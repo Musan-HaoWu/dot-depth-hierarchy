@@ -14,7 +14,7 @@ def realized (c : Config) (i y : ℕ) := realCode c (supplyCode c (ht c)) i y
 def oneTree (c : Config) (i y : ℕ) (l : LabelCode) :=
   let r := radius c
   ∃ t ∈ shapes c i r, realized c i y t ∧
-    (∀ s ∈ shapes c i r, realized c i y s → mapTest (ht c) r s t) ∧ hit l i t
+    (∀ s ∈ shapes c i r, realized c i y s → mapTest (ht c) s t) ∧ hit l i t
 
 variable {M U : Type} [TCS178.Sem M] [TCS178.Sem U]
     {B : Limits} {k : ℕ} {α : U → M} {F : Stage B k α}
@@ -23,13 +23,11 @@ variable (H : Frame c B f g F) (R : Ready c T f g F)
 
 def peak (B : Limits) (F : Stage B k α) (i : ℕ) (y : U) (r : ℕ) (t : Dia M) :=
   B.fits i r t ∧ (F.V i).Real k y t ∧
-    ∀ s, B.fits i r s → (F.V i).Real k y s → into B.h id s t
+    ∀ s, B.fits i r s → (F.V i).Real k y s → into B.h s t
 include H in
 theorem compare_iff {s t} (m : i ∈ low B.h) (a : B.fits i n s) (b : B.fits i n t) :
-    mapTest (ht c) n (markTree B f B.h s) (markTree B f B.h t) ↔ into B.h id s t := by
+    mapTest (ht c) (markTree B f B.h s) (markTree B f B.h t) ↔ into B.h s t := by
   rw [height_eq H,map_iff H.base.inj (fits_actual m a) (fits_actual m b)]
-  exact ⟨B.cutSmall _ _ _ le_rfl a,fun e => into_comp _ _ _ _ _ e
-    (fixDia _ (fun _ h => Nat.min_eq_left h) b)⟩
 
 include H in
 theorem one_iff (v : Ready c (supplyCode c (ht c)) f g F)
@@ -68,6 +66,6 @@ theorem tree_pr {c : X → Config} {i y : X → ℕ} {l : X → LabelCode}
   apply prim_all (t.comp fst)
   exact prim_imp (realized_pr (p.comp (fst.comp fst)) (a.comp (fst.comp fst))
     (b.comp (fst.comp fst)) snd) (mapTest_pr ((ht_pr p).comp (fst.comp fst))
-    ((radius_pr p).comp (fst.comp fst)) snd (snd.comp fst))
+    snd (snd.comp fst))
 #print axioms one_iff
 end DirectTests.Finite

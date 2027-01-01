@@ -1,29 +1,14 @@
-import DirectRecover
+import V7Stability
 
-/-! Section 8. The search predicate does not quantify over future precisions.
-The quantifier over d is eliminated by selecting the reference precisions first. -/
+/-! A compactness argument turns stabilization along a branch into one
+reference level serving all future targets. Branches may stabilize at
+different precisions. The finite certificate checks only the chosen row. -/
 namespace Direct
 set_option autoImplicit false
 variable {X L : Type}
-def low (j : Nat) := above j 0
-
-theorem low_mem {i j} : i ∈ low j ↔ 1 ≤ i ∧ i ≤ j := mem_above
 
 namespace Tower
 variable (A : Tower X L)
-
-def Old (j : Nat) (N : Params) (p : Nat) (n : Params) (u : X) (f : Labels L) :=
-  (∀ i, if i ∈ above A.h j then n i ≤ N i else n i = 0) ∧
-  A.joint p (above A.h j) n u f
-
-def FiniteRows :=
-  ∀ j N, 1 ≤ j → j ≤ A.h → ∃ c : Nat, ∃ color : Nat → Params → Labels L → Nat,
-    (∀ p n u f, A.Old j N p n u f → color (A.α u) n f < c) ∧
-    ∀ k p n m v u f g, A.Old j N k n v f → A.Old j N p m u g →
-       color (A.α v) n f = color (A.α u) m g → A.α v = A.α u ∧ n = m ∧ f = g
-
-/-- Lemma 8.7. The same p works for all d and all bounded old rows.
-Covers quantifies over every bound in the full theory. -/
 def Ready (j : Nat) (N : Params) (p : Nat) :=
   1 ≤ p ∧ (j < A.h → N (j+1) ≤ p) ∧
   ∀ d, p ≤ d → ∀ n u f, A.Old j N p n u f →
@@ -31,45 +16,60 @@ def Ready (j : Nat) (N : Params) (p : Nat) :=
       Retain (above A.h j) f g ∧ A.Covers (low j) p u d x
 
 variable {A} (R : Requests A) (fin : A.FiniteRows) (one : A.One)
-/-- A finite type remembers the old labels which must survive. A
-projection may enlarge the currently available labels. The initial
-row witnessing the type is kept unchanged through that projection. -/
+/-- The selected path depends on the input point through a single finite
+tag, before the later precision or any old tuple is chosen. -/
+theorem continuations (R : Requests A) (fin : A.FiniteRows) (one : A.One)
+    {j : Nat} (N : Params) (lo : 1 ≤ j) (hi : j ≤ A.h) :
+    ∃ b, 1 ≤ b ∧ ∀ x, ∃ z, R.P.E.Path z ∧
+      ∀ p y, b ≤ p → R.P.E.tag b y = R.P.E.tag b x →
+      ∀ d, 1 ≤ d → A.α (z d) = A.α y ∧ A.Covers (low j) p y d (z d) ∧
+        ∀ n f, A.Old j N p n y f → ∃ g, A.joint d (above A.h j) n (z d) g ∧
+          Retain (above A.h j) f g := by
+  let I := above A.h j
+  let J := low j
+  have within : A.within J := fun _ h =>
+    ⟨(low_mem.mp h).1,Nat.le_trans (low_mem.mp h).2 hi⟩
+  let D (p : Nat) (y : X) (d : Nat) (x : X) :=
+    A.α x = A.α y ∧ A.Covers J p y d x ∧ ∀ n f, A.Old j N p n y f →
+      ∃ g, A.joint d I n x g ∧ Retain I f g
+  apply R.P.E.select D
+  · intro p q r x y z xy yz
+    refine ⟨yz.1.trans xy.1,A.covers_trans xy.2.1 yz.2.1,?_⟩
+    intro n f row
+    obtain ⟨g,jg,fg⟩ := xy.2.2 n f row
+    obtain ⟨k,jk,gk⟩ := yz.2.2 n g ⟨row.1,jg⟩
+    exact ⟨k,jk,fun i h t a => gk _ h _ (fg _ h t a)⟩
+  · intro s p y x hs sp eq
+    refine ⟨R.P.color _ _ _ hs eq.symm,?_,?_⟩
+    · exact A.covers_trans (A.covers_down within hs sp (A.covers_refl (p := p) (x := y)))
+        (A.covers_reverse (fun i _ => R.P.le _ _ _ i hs eq.symm))
+    intro n f row
+    obtain ⟨g,jg,fg⟩ := A.project s p I I n n _ _ hs sp row.2 (fun _ m => ⟨m,rfl⟩)
+    exact ⟨g,R.P.same _ _ _ _ _ _ hs eq jg,fg⟩
+  · intro z path
+    obtain ⟨u,hu,old⟩ := R.P.persistent fin path j (low_mem.mpr ⟨lo,hi⟩) N
+    obtain ⟨v,hv,stable⟩ := R.P.union J within
+      (fun i h => R.stability fin one i (low_mem.mpr (within i h)) z) path
+    refine ⟨max u v,by omega,?_⟩
+    intro d hd
+    exact ⟨R.P.color _ _ _ (by omega) (path _ d (by omega) hd),
+      A.covers_trans (R.P.shrink within path hv (Nat.le_max_right u v)) (stable d (by omega)),
+      old _ _ (Nat.le_max_left _ _) hd⟩
+
 theorem eventual_reference (R : Requests A) (fin : A.FiniteRows) (one : A.One)
     {j : Nat} (N : Params) (lo : 1 ≤ j) (hi : j ≤ A.h) :
     ∃ p₀, 1 ≤ p₀ ∧ ∀ p, p₀ ≤ p → A.Ready j N p := by
-  obtain ⟨c,color,bd,inj⟩ := fin j N lo hi
-  let I := above A.h j
-  let typed : Nat → X → Fin c → Prop := fun p x b =>
-    ∃ k n u f, A.Old j N k n u f ∧ color (A.α u) n f = b.val ∧ A.α x = A.α u ∧
-      ∃ g, A.joint p I n x g ∧ Retain I f g
-  have preserve : ∀ d k, 1 ≤ d → d ≤ k → ∀ x b, typed k x b → typed d x b := by
-    rintro d k hd dk x b ⟨a,n,u,f,old,eq,co,g,m,fg⟩
-    obtain ⟨t,mt,gt⟩ := A.project d k I I n n x g hd dk m (fun _ z => ⟨z,rfl⟩)
-    exact ⟨a,n,u,f,old,eq,co,t,mt,fun i z w h => gt i z w (fg i z w h)⟩
-  have matchPair : ∀ (p d : Nat → Nat) (x : Nat → X),
-      (∀ i, 1 ≤ p i) → (∀ i, p i ≤ d i) → (∀ i j, i < j → d i < p j) →
-      ∃ i l, ∃ _ : i < l, A.Covers (low j) (p i) (x i) (d i) (x l) := by
-    intro p d x pos pd gap
-    let a := fun i => Demand.mk (p i) (d i) (x i) (pos i) (pd i)
-    obtain ⟨i,l,lt,h⟩ := many (low j) (fun g => (A.V g).matchD (A.tree g))
-      (fun g m => (R.records one g (low_mem.mp m).1 (Nat.le_trans (low_mem.mp m).2 hi)).2) a
-    have ok : A.within (low j) :=
-      fun g m => ⟨(low_mem.mp m).1,Nat.le_trans (low_mem.mp m).2 hi⟩
-    exact ⟨i,l,lt,(A.covers_iff ok (pos i) (Nat.le_trans (pos i) (pd i))).mpr
-      (fun g m => (h g m).resolve_left (Nat.not_le.mpr (gap i l lt)))⟩
-  obtain ⟨p₀,pos,event⟩ := Selection.badIntervals (X := fun _ => X)
-    (fun _ _ _ _ x => x) typed (A.Covers (low j)) preserve matchPair
-  refine ⟨max p₀ (N (j+1)),Nat.le_trans pos (Nat.le_max_left _ _),?_⟩
+  obtain ⟨b,hb,all⟩ := continuations R fin one N lo hi
+  refine ⟨max b (N (j+1)),by omega,?_⟩
   intro p hp
-  have start := Nat.le_trans (Nat.le_max_left _ _) hp
-  refine ⟨Nat.le_trans pos start,fun _ => Nat.le_trans (Nat.le_max_right _ _) hp,?_⟩
-  intro d pd n u f old
-  let b : Fin c := ⟨color (A.α u) n f,bd _ _ _ _ old⟩
-  have m : typed p u b := ⟨p,n,u,f,old,rfl,rfl,f,old.2,fun _ _ _ h => h⟩
-  obtain ⟨x,⟨k,n',u',f',old',eq,co,g,m',fg⟩,cov⟩ := event p start d pd u b m
-  obtain ⟨same,rfl,rfl⟩ := inj _ _ _ _ _ _ _ _ old' old eq
-  exact ⟨x,g,m',co.trans same,fg,cov⟩
+  refine ⟨by omega,fun _ => by omega,?_⟩
+  intro d pd n x f g
+  obtain ⟨z,_,applyAt⟩ := all x
+  obtain ⟨color,tr,rows⟩ := applyAt p x (by omega) rfl d (by omega)
+  obtain ⟨u,h,k⟩ := rows n f g
+  exact ⟨z d,u,h,color,k,tr⟩
 
+#print axioms continuations
 #print axioms eventual_reference
 
 include R fin one in

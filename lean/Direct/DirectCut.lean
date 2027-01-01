@@ -1,4 +1,5 @@
 import DirectProject
+import V7Interleave
 namespace Direct
 open Shape
 set_option autoImplicit false
@@ -33,6 +34,18 @@ decreasing_by
   simp_wf; subst_vars; try simp only [Rose.node.sizeOf_spec]
   omega
 end Shape
+
+theorem all_both {L : Type} {P Q R : L → Prop} (t : Rose L)
+    (h : t.All P) (g : t.All Q) (f : ∀ l, P l → Q l → R l) : t.All R := by
+  cases t with
+  | node a ts =>
+    rw [Rose.All] at h g ⊢
+    exact ⟨f a h.1 g.1,fun u hu => all_both u (h.2 u hu) (g.2 u hu) f⟩
+termination_by sizeOf t
+decreasing_by
+  have lt := List.sizeOf_lt_of_mem hu
+  simp_wf; subst_vars; try simp only [Rose.node.sizeOf_spec]
+  omega
 
 namespace Limits
 variable {M X Y A : Type} [TCS178.Sem M] [TCS178.Sem X] [TCS178.Sem Y]
@@ -72,40 +85,66 @@ theorem cutLetter {i n : Nat} {l : Letter M} (hl : B.legal B.h i n l)
     exact ⟨img,rfl,rfl,fun j => (t j).1⟩
   exact reduce _ _ _ _ _ _ _ high hl
 
+omit [TCS178.Sem M] in
+theorem trimSingle (s : M) (d e : Nat) {i n : Nat} {l : Letter M}
+    (h : B.legal d i n l) (q : single s e l) : single s d l := by
+  induction d generalizing e i n l with
+  | zero => exact False.elim h
+  | succ d ih =>
+    cases e with
+    | zero => exact False.elim q
+    | succ e =>
+      rw [legal] at h
+      rw [single] at q ⊢
+      refine ⟨q.1,fun j t m => ?_⟩
+      exact all_both t ((h j).2.2 t m).2 (q.2 j t m)
+        (fun _ z w a g => ih e (z.2 a g) (w a g))
+
 namespace Stage
 variable {S : Stage B m α} {T : Stage B k β} {f : X → Y}
   {P : List M} (yes : ∀ x, x ∈ P) (unused : ∀ i n, B.h < i → B.alphabet i n = 0)
 
 include yes unused in
-theorem splitJoint (p : Projection S T f) (W : TCS178.Words A X) (x y : X)
-    (fiber : ∀ w, W.val w = x*y → ∃ a b, w = a++b ∧
+/-- At a prescribed position every request factors with the same
+middle colour. This holds for every nesting depth in the requests. -/
+theorem splitSlot (p : Projection S T f) (W : TCS178.Words A X) (o : Option A) (x y : X)
+    (fiber : ∀ w, W.val w = x*W.val o.toList*y → ∃ a b, w = Direct.Words.join o a b ∧
       f (W.val a) = f x ∧ f (W.val b) = f y)
-    {n g} (h : Joint S.laws n (x*y) g) :
-    ∃ l r, Joint T.laws n (f x) l ∧ Joint T.laws n (f y) r ∧ TCS178.Below g (TCS178.Times l r) :=
-  TCS178.jointSplit W p.map (T.periodic yes unused) x y fiber h
-
-theorem splitSlot (p : Projection S T f) (x y : X)
-    (split : ∀ {n g}, Joint S.laws n (x*y) g →
-      ∃ l r, Joint T.laws n (f x) l ∧ Joint T.laws n (f y) r ∧
-        TCS178.Below g (TCS178.Times l r))
     {i n} (nm : n ≤ m) {l : Letter M} (hl : B.legal B.h i n l)
-    (h : S.Offered i (x*y) l) :
-    ∃ a b, Letter.mul B.h a b l ∧ T.Offered i (f x) a ∧ T.Offered i (f y) b := by
+    (h : S.Offered i (x*W.val o.toList*y) l) :
+    ∃ a b, withMiddle (Letter.mul B.h) (single (α (W.val o.toList)) B.h) a b l ∧
+      T.Offered i (f x) a ∧ T.Offered i (f y) b := by
   obtain ⟨im,_,g,jg,gc⟩ := h
-  obtain ⟨r,s,jr,js,rs⟩ := split jg
-  obtain ⟨a,b,e,ia,ib,ra,sb⟩ := cutLetter hl
-    (show β (f x)*β (f y) = l.image by rw [p.im,p.im,← S.laws.hom,im]) r s
+  have up : ∀ x i k, (data S.laws).lift i k ((data S.laws).diag x i k) ≤
+      (data S.laws).diag x i (k+1) := by
+    rintro x i k t ⟨ft,u,⟨_,hu⟩,e⟩
+    exact ⟨ft,constMap (constCopy (single_copy (α x) B.h)) _ _ e hu⟩
+  obtain ⟨r,s,jr,js,rs⟩ := TCS178.jointSplit up W p.map (T.periodic yes unused) o x y fiber jg
+  let c := α (W.val o.toList)
+  let z := fun j => B.diag j (l.params j) c
+  obtain ⟨u,b,e,iu,ib,ru,sb⟩ := cutLetter hl
+    (show (β (f x)*c)*β (f y) = l.image by
+      unfold c; rw [p.im,p.im,← S.laws.hom,← S.laws.hom,im])
+    (fun j => r j * z j) s
     (fun j t ht => rs j t (gc j (Nat.le_trans (B.nested _ _ hl _).1 nm) _ ht))
-  have same : a.params = b.params ∧ a.params = l.params := by
-    generalize B.h = d at e
-    cases d with
-    | zero => exact False.elim e
-    | succ d => rw [Letter.mul] at e; exact ⟨e.2.1,e.2.2.1⟩
-  refine ⟨a,b,e,⟨ia,fun j t ht => (true_label _ jr _ _ (ra j t ht)).2,
-    r,?_,fun j _ => ra j⟩,ib,fun j t ht => (true_label _ js _ _ (sb j t ht)).2,
-    s,?_,fun j _ => sb j⟩
-  · rw [same.2]; exact jr
-  · rw [same.1.symm.trans same.2]; exact js
+  have ok := (B.legalShape _ i n e).1.mpr hl
+  obtain ⟨a,d,mul,ia,id,ra,zd⟩ := cutLetter ok iu.symm r z ru
+  have mono : single c (B.h+1) d := by
+    rw [single]
+    exact ⟨id,fun j t h => (zd _ t h).2⟩
+  have same {a b d : Letter M} (w : Letter.mul B.h a b d) :
+      a.params = d.params ∧ b.params = d.params := by
+    generalize B.h = dep at w
+    cases dep with
+    | zero => exact False.elim w
+    | succ dep =>
+      rw [Letter.mul] at w
+      exact ⟨w.2.2.1,w.2.1.symm.trans w.2.2.1⟩
+  refine ⟨a,b,⟨d,u,trimSingle c _ _ ((B.legalShape _ i n mul).2.mpr ok) mono,mul,e⟩,
+    ⟨ia,fun j t ht => (true_label _ jr _ _ (ra j t ht)).2,r,?_,fun j _ => ra j⟩,
+    ib,fun j t ht => (true_label _ js _ _ (sb j t ht)).2,s,?_,fun j _ => sb j⟩
+  · rw [(same mul).1,(same e).1]; exact jr
+  · rw [(same e).2]; exact js
 #print axioms splitSlot
 end Stage
 end Limits

@@ -1,4 +1,5 @@
-import DirectPowerLift
+import DirectCover
+import V7Seed
 namespace Direct.Limits
 open TCS178 TCS178.OrdSem
 set_option autoImplicit false
@@ -12,8 +13,9 @@ structure Alphabet (S : System M W) (b : B.Exact M) where
   first : short ε.one
   letters : ∀ w, Generated short w
   image : S.image ε.one = e.one
-  diag : ∀ i ∈ low B.h, ∀ n k, 1 ≤ k → ∀ w, short w →
-    (S.levels b).Q i n k w ≤ B.diag i n (S.image w)
+  padded : ∀ i ∈ low B.h, ∀ n k, 1 ≤ k → ∀ w, short w →
+    let Q := (S.levels b).Q i n
+    Q (System.Cuts.start S B i n k) w ≤ Q k ε.one * B.diag i n (S.image w) * Q k ε.one
 
 structure Task (S : System M W) (b : B.Exact M) (A : Type) where
   cuts : S.Cuts B.h A
@@ -59,40 +61,40 @@ theorem fromGood {n : Params} {q w} {f : Nat → Bag M B.h} (fit : ∀ i, i ≠ 
   exact (c i e _ ⟨by simpa [raiseN,put,e] using fit _ e _ m,m⟩).2
 
 def diag (B : Limits) (S : System M W) (n : Params) (w : W) := fun i => B.diag i (n i) (S.image w)
-include L in
-theorem atomic (n : Params) (q) (le : L.k ≤ q) (w) (short : L.letters.short w) :
+def start := System.Cuts.start S B L.j L.r L.k
+
+theorem start_ge : L.k ≤ L.start := System.Cuts.start_ge _ _ _
+
+theorem atomic (n : Params) (q) (le : L.start ≤ q) (w) (short : L.letters.short w) :
     L.Success n q w (diag (B := B) (S := S) n w) := by
-  have h : Joint (L.actual L.k).laws (L.raiseN n) ((S.seq L.k).eval w)
-      (diag (B := B) (S := S) (L.raiseN n) w) := by
+  let e := L.letters.ε.one
+  let E := L.letters.e
+  let N := L.raiseN n
+  have lt : L.r < N L.j := by
+    have := L.room
+    have : 0 < 2^B.diagrams L.j L.r := Nat.pow_pos (by decide)
+    simp only [N,raiseN,put,if_true]
+    omega
+  obtain ⟨f,p,keep,t⟩ := L.cuts.padding b L.letters.ε E L.letters.image L.k N L.j L.r lt
+  have h : Joint (L.actual L.k).laws N ((S.seq L.k).eval w)
+      (diag (B := B) (S := S) N w) := by
     unfold diag
     rw [← S.images L.k]
     exact .diag _ _
-  apply L.later (q := L.k) _ L.pos le
-  refine ⟨_,h,?_,?_⟩
-  · intro i ij
-    simp only [diag,raiseN,put,if_neg ij]
-    exact refl _
-  · intro t m
-    have e := L.letters.diag _ L.hj L.r _ L.pos w short t m
-    have room := L.room
-    refine ⟨fitsMono b.grow _ _ _ t ?_ e.1,e.2⟩
-    simp only [raiseN,put,if_true]; exact Nat.le_trans (Nat.le_add_right _ _) room
-
-theorem unit (n : Params) (q) (le : L.k ≤ q) :
-    L.Good n q (L.letters.ε.one,(Old.unit L.letters.e).one) := by
-  have h := L.toGood (L.atomic n _ le _ L.letters.first)
-  have e : B.old (L.raiseN n) L.j (diag (B := B) (S := S) n L.letters.ε.one) =
-      (Old.unit L.letters.e).one := by
-    apply Old.ext
-    intro i ij
-    apply Slice.ext
-    apply Bag.ext
-    intro t
-    change (B.fits i (L.raiseN n i) t ∧ (B.diag i (n i) (S.image L.letters.ε.one)).mem t) ↔
-      (B.diag i (L.raiseN n i) L.letters.e.one).mem t
-    simp only [L.letters.image,raiseN,put,if_neg ij]
-    exact ⟨And.right,fun g => ⟨g.1,g⟩⟩
-  rwa [e] at h
+  have j := TCS178.Joint.prod (TCS178.Joint.prod p h) p
+  have idw : e*w*e = w := by rw [L.letters.ε.left,L.letters.ε.right]
+  erw [← L.cuts.cat L.k e w,← L.cuts.cat L.k (e*w) e,idw] at j
+  refine ⟨_,j,?_,?_⟩
+  · intro i ne
+    change B.diag i (n i) (S.image w) ≤ f i * B.diag i (N i) (S.image w) * f i
+    have z := mono (mono (keep i ne) (refl (B.diag i (N i) (S.image w)))) (keep i ne)
+    rw [← B.diagMul,← B.diagMul,E.left,E.right] at z
+    rw [show N i = n i from if_neg ne] at z ⊢
+    exact z
+  · have u : B.diag L.j L.r (S.image w) ≤ B.diag L.j (N L.j) (S.image w) :=
+      fun d m => ⟨fitsMono b.grow _ _ _ d (Nat.le_of_lt lt) m.1,m.2⟩
+    exact trans ((S.levels b).lowerQ L.j L.r (Nat.le_trans L.pos L.start_ge) le w)
+      (trans (L.letters.padded L.j L.hj L.r L.k L.pos w short) (mono (mono t u) t))
 
 theorem generatedDiag (n : Params) (q)
     (base : ∀ w, L.letters.short w → L.Success n q w (diag B S n w)) (w : W) :

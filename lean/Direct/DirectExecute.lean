@@ -15,7 +15,7 @@ variable {x : Input} {L U V : List C} {p t : List ℕ} {j : ℕ}
 
 def target (x : Input) (z : ¬Small x) (p t : List ℕ) (j : ℕ) :=
   let P := plan x z
-  let S := P.R.S
+  let S := P.S
   let N := bounds p t
   let k := readList p j
   rowCondition (((S.seq k).level P.B k).stage) (((S.seq (N 1)).level P.B (N 1)).stage)
@@ -23,14 +23,14 @@ def target (x : Input) (z : ¬Small x) (p t : List ℕ) (j : ℕ) :=
 
 theorem room_at (z : ¬Small x) (v : admissible x p t) (w : nums x p t) (m : j ∈ low x.2.1)
     (i) (l : i ∈ low j) :
-    (plan x z).R.S.r (readList p j) ≤ bounds p t i := by
+    (plan x z).S.r (readList p j) ≤ bounds p t i := by
   let P := plan x z
   let B := P.B
-  let A := (P.R.S.levels P.b).assemble
+  let A := (P.S.levels P.b).assemble
   let N := bounds p t
   have pos : decreasing B.h (readList p) N := by rw [show B.h = x.2.1 from P.height];exact v.2.2
   have large (s) (g : 1 ≤ readList p s) :
-      readList p s < P.R.S.r (readList p s) ∧ P.R.S.r (readList p s) ≤ N s := by
+      readList p s < P.S.r (readList p s) ∧ P.S.r (readList p s) ≤ N s := by
     unfold N
     rw [bounds_eq z w]
     exact A.large _ g
@@ -54,7 +54,7 @@ theorem run_iff (z : ¬Small x) (v : admissible x p t) (w : nums x p t) (m : j �
     runAt x p t j L U V ↔ target x z p t j := by
   let P := plan x z
   let B := P.B
-  let S := P.R.S
+  let S := P.S
   let k := readList p j
   let K := bounds p t 1
   let c := setup x k L U p t
@@ -95,7 +95,7 @@ theorem performed_iff (z : ¬Small x) (v : admissible x p t) (w : nums x p t) (m
 theorem rows_iff (z : ¬Small x) :
     rowsCheck x p t ↔ ∀ j ∈ low x.2.1, target x z p t j := by
   let P := plan x z
-  have e := row_iff P.R.S P.b (readList p) (bounds p t)
+  have e := row_iff P.S P.b (readList p) (bounds p t)
   rw [P.height] at e
   exact ⟨fun ⟨_,r⟩ => e.mp r,fun r => ⟨z,e.mpr r⟩⟩
 #print axioms run_iff

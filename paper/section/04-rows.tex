@@ -1,0 +1,198 @@
+% !TeX root = ../paper.tex
+\section{Four rules for a common root}\label{sec:rows}
+
+We separate the meaning of a certificate from the way we find one.
+The aim is to take many demands, each asking for a branch above a
+point, and meet all of them at the same point. The key algebraic
+observation is elementary.
+
+\begin{lemma}[Common witness]\label{lem:common}
+Let \(P\) be a nonempty semigroup. For each of finitely many demands
+\(t\) suppose we can choose \(d_t\in P\) such that every element of
+\(P d_t P\) meets \(t\). Then some element of \(P\) meets them all.
+\end{lemma}
+\begin{proof}
+Multiply all the \(d_t\)'s in any order, with an arbitrary element of
+\(P\) at each end. The product belongs to each \(P d_t P\).
+\end{proof}
+
+\subsection{Rows and derivations}\label{sec:rules}
+
+Fix a finite semigroup \(M\) of colors, a base equivalence on colors,
+and bounds \(N_1,\ldots,N_h\) with \(N_i\le N_1=B\). A \emph{target}
+is a finite semigroup \(Y\) mapping onto \(M\) by a morphism, with
+compatible preorders \(\pr{0},\ldots,\pr{h}\) satisfying
+\eqref{eq:nested}. Base-equivalent colors imply comparison at zero.
+We require only the following insertion property for \(1\le j\le h\),
+\begin{equation}\label{eq:context}
+  y\pr{j-1}v\quad\Longrightarrow\quad
+  v^a\pr{j}v^b y v^c\quad\text{for some }a,b,c\ge1.
+\end{equation}
+Every \(U_k\) is a target by~\eqref{eq:insert}, with the base
+equivalence induced by \(\eta\).
+
+For bookkeeping, a vertex of incoming grade \(i\) in a branch carries
+a vector of nonnegative integers \(n_j\) for \(j>i\). Other entries
+are zero. Call this an \emph{annotation}. It plays no role in
+realization. We work with branches whose annotations are bounded
+coordinatewise by \(\mathbf N\). Two branches of the same ordered
+shape, grades and annotations can be multiplied by multiplying their
+colors at corresponding vertices. Write \(AC\) for all such products
+from two branch families. Compatible preorders imply
+\begin{equation}\label{eq:branchproduct}
+ u\text{ supports }s,\ v\text{ supports }t
+ \quad\Longrightarrow\quad uv\text{ supports }st
+\end{equation}
+whenever the product is defined. Simply multiply the realizing points.
+
+A \emph{row} \(r=(m,\nn,A)\) gives a root color, a vector
+\(0\le\nn\le\mathbf N\), and a family of branches, with \(A_i\) its
+grade-\(i\) part. It accepts any finite list of members of \(A\).
+We want one point of color \(m\) supporting all its branches. We allow
+the family to be infinite.
+
+To state the last rule, fix a grade \(j\), a branch \(D\) of grade
+\(j\), and an old list \(R\) accepted by \(r\). A \emph{join} of
+\(D\) and \(R\) uses the root of \(D\) as its new root and keeps all
+its children. If \(j>1\), add a child of grade \(j-1\) and color \(m\),
+annotated by \(\nn\) restricted to coordinates \(\ge j\). This child
+is the \emph{guard}. Put the members of \(R\) of grade at least
+\(j-1\) below the guard, and the rest directly at the new root.
+If \(j=1\), require the root color of \(D\) to be base-equivalent
+to \(m\) and add no branches. A row \((m',\nn',C)\) \emph{provides}
+the join when
+\begin{itemize}
+\item \(m'\) is the root color of \(D\), and for \(i>j\), \(n'_i\)
+does not exceed the \(i\)-annotation at that root,
+\item \(C\) contains each branch attached directly to the new root,
+including the guard when present.
+\end{itemize}
+The root annotation of the join is \(\nn'\). In particular its
+coordinate \(j\) need not be zero.
+
+\begin{definition}[Row certificate]\label{def:rows}
+A table of rows is certified if each of its rows admits a finite
+derivation by the following rules. Ordinary premises must be derived.
+The provider in the last rule may be any row in the table.
+Write \(\boldsymbol e_j\) for the \(j\)-th unit vector.
+\begin{enumerate}
+\item \emph{Constant.} Issue \((m,\nn,A)\) if all vertices in \(A\)
+have color \(m\).
+\item \emph{Product.} From \((m,\nn,A),(s,\nn,C)\) issue
+\((ms,\nn,F)\) if \(F\subseteq AC\).
+\item \emph{Raise.} From \((m,\nn,A)\) issue
+\((m,\nn+\boldsymbol e_j,F)\) if \(F\subseteq A\).
+\item \emph{Insertion.} From \(r=(m,\nn,A)\), with \(m^2=m\)
+and \(A\subseteq AA\), issue \((m,\nn+\boldsymbol e_j,F)\) if
+\[
+  F_i\subseteq A_i\quad(i\ne j),\qquad
+  F_j\subseteq A_j Z A_j
+\]
+for some family \(Z\) of grade-\(j\) branches. For each \(D\in Z\)
+and each finite old list \(R\) from \(A\), some table row must provide
+their join.
+\end{enumerate}
+\end{definition}
+
+The last quantifiers are \(\forall D\,\forall R\,\exists r'\).
+Thus even a provider depending on the entire old list suffices.
+The use of a table row may be circular. We next show why these
+references are sound.
+
+\subsection{A decreasing integer}\label{sec:weight}
+
+A challenge is a row with an accepted list. Treat it as a tree with
+an ungraded root carrying the row vector and with the list as children.
+For any vertex \(t\) of incoming grade \(q\), including this root with
+\(q=0\), define \(w_{h+1}(t)=0\) and, down to \(i=\max(1,q)\), put
+\begin{equation}\label{eq:cost}
+ w_i(t)=f(w_{i+1}(t))+n_i(t)+d_i(t),\qquad
+ f(u)=(B+1)3^u,\quad
+ d_i(t)=\max_{t\xrightarrow{i}v}w_i(v).
+\end{equation}
+An empty maximum is zero. At an ordinary vertex \(n_q(t)=0\).
+The cost of a challenge is \(w_1\) at its root. Only maxima matter,
+so adding any number of children below the current maxima is free.
+Factoring a branch leaves all its weights unchanged.
+
+\begin{lemma}[Decrease]\label{lem:decrease}
+Consider a challenge \(t\) to the conclusion of an insertion. Let
+\(d_i=d_i(t)\). Allow any old list \(R\) with \(i\)-maxima at most
+\(d_i\). Then the old challenge on \(R\) costs strictly less.
+For any middle factor \(D\) of a grade-\(j\) child in this challenge,
+the join with \(R\) at its provider also costs strictly less.
+\end{lemma}
+\begin{proof}
+At the old root the \(j\)-entry drops by one and all higher weights
+can only decrease. The strict drop propagates down to grade one.
+More generally, if a higher weight drops from \(w\) to \(u<w\), even
+two copies of the smaller contribution and a new annotation fit, since
+\begin{equation}\label{eq:twocopies}
+                2 f(w-1)+B < f(w) \qquad(w\ge1).
+\end{equation}
+
+Write \(t'\) for the join. From grade \(j\) upwards it has just the
+children of \(D\), and above \(j\) its annotations are no larger.
+Hence
+\[
+ w_j(t')\le w_j(D)+B\le d_j+B<w_j(t).
+\]
+This suffices for \(j=1\). Otherwise the guard \(g\) has
+\(w_j(g)<w_j(t)\) by the old-root calculation. It is the only
+grade-\((j-1)\) child of \(t'\), with \(n_{j-1}(g)=0\).
+Thus, putting \(w=w_j(t)\),
+\[
+ w_{j-1}(t')\le 2f(w-1)+B+d_{j-1}<w_{j-1}(t).
+\]
+At every smaller grade the maximum is at most the original one.
+Equation~\eqref{eq:twocopies} propagates strict decrease to the root.
+\end{proof}
+
+\subsection{Why the rules work}
+
+\begin{theorem}[Soundness of rows]\label{thm:rows}
+For each row of a certified table and every target there is one point
+of the root color supporting \emph{all} the branches in the row.
+\end{theorem}
+\begin{proof}
+In a finite target any family of demands has a finite subfamily with
+exactly the same solutions. For each point failing some demand keep
+one that it fails. Thus it suffices to solve all finite challenges.
+
+Induct on cost and, at equal cost, on the given finite derivation.
+A constant row uses any point of its color throughout. For a product,
+factor every requested branch and solve the two lists separately.
+Their costs are unchanged. Multiply the two solutions
+using~\eqref{eq:branchproduct}. A raise is solved at the old row
+with the same list and smaller cost.
+
+At an insertion use the notation of Lemma~\ref{lem:decrease}.
+Let \(P\) consist of all points of color \(m\) supporting every old
+branch \(s\in A_i\) with \(w_i(s)\le d_i\), for all \(i\). Fix a finite
+list \(R\) testing exactly these demands. The old challenge has smaller
+cost, so \(P\ne\varnothing\). It is a semigroup by \(m^2=m\),
+\(A\subseteq AA\) and~\eqref{eq:branchproduct}. Every member already
+meets the requests at grades other than \(j\).
+
+For a grade-\(j\) request \(t=LDR'\), every member of \(P\) supports
+both outside factors. Solve the join of \(D\) and \(R\) at its
+provider by the strict cost decrease. Its root \(y\) realizes \(D\).
+We claim \(y\pr{j-1}v\) for some \(v\in P\). For \(j=1\) use the
+base condition and any member of \(P\). Otherwise take the guard
+point \(v\). It supports the requests of \(R\) placed there. For each
+lower grade \(i<j-1\) we have \(v\eqv{i}y\), so it supports the
+remaining ones too.
+
+Choose \(a,b,c\ge1\) as in~\eqref{eq:context}. For all \(p,q\in P\),
+\[
+             p v^a q\ \pr{j}\ (p v^b)\,y\,(v^c q).
+\]
+The three factors on the right support \(L,D,R'\), respectively,
+since the outside factors are in \(P\). Therefore every point of
+\(P v^a P\) supports \(t\). Apply Lemma~\ref{lem:common} to the
+grade-\(j\) requests to obtain one solution in \(P\).
+\end{proof}
+
+This theorem concerns only families of branches and four rules.
+Its proof places no bound on tree sizes or the number of demands.
+We next give finite data from which the requisite rows can be read.

@@ -44,6 +44,8 @@ instance {k} (C : Level B M W k) : TCS178.Sem C.U := C.sem
 
 structure Levels (B : Limits) (M W : Type) [TCS178.Sem M] where
   seq : (k : Nat) → Level B M W k
+  points : ∀ k, List (seq k).U
+  allPoints : ∀ k y, y ∈ points k
   image : W → M
   img : ∀ k w, (seq k).img ((seq k).eval w) = image w
   forget : ∀ k m, (seq m).U → (seq k).U
@@ -102,23 +104,14 @@ theorem same (i k n) (x : W) {d : Dia M} (ok : B.fits i n d) :
 
 theorem viewGood (i k n x) : Universal.Good (frame D.growing i) ((D.view i).Real k x) n := by
   have h := (D.seq k).stage.trueGood D.growing i n ((D.seq k).eval x)
-  exact ⟨fun _ _ a b m p => (D.same i k n x a).mpr (h.1 _ _ a b m ((D.same i k n x b).mp p)),
-    fun j lt _ _ a b m p => (D.same i k (j+1) x a).mpr
-      (h.2 j lt _ _ a b m ((D.same i k j x b).mp p))⟩
+  exact fun _ _ a b m p => (D.same i k n x a).mpr (h _ _ a b m ((D.same i k n x b).mp p))
 
 theorem base (i k x) (hi : i ∈ low B.h) (hk : 1 ≤ k) :
     ∃ U, Universal.Base (frame D.growing i) ((D.view i).Real k x) (D.r k) U := by
   obtain ⟨U,h⟩ := Stage.base (D.seq k).fixed (D.space k hk) D.growing D.positive
     (D.big k hk).1 i hi ((D.seq k).eval x)
   refine ⟨U,fun n b => (D.same i k n x (h.size _ b)).mpr (h.true_tree n b),
-    h.size,fun n b _ f g => h.universal n b _ f ((D.same i k n x f).mp g),h.trunc,?_⟩
-  intro n rn d hd
-  rw [D.same i k (n+1) x hd, h.lift_eq n rn d hd]
-  constructor
-  · rintro ⟨u,hu,r,e⟩
-    exact ⟨u,hu,(D.same i k n x hu).mpr r,e⟩
-  · rintro ⟨u,hu,r,e⟩
-    exact ⟨u,hu,(D.same i k n x hu).mp r,e⟩
+    h.size,fun n b _ f g => h.universal n b _ f ((D.same i k n x f).mp g),h.decreasing⟩
 #print axioms base
 end Levels
 end Limits

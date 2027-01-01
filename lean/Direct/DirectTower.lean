@@ -5,49 +5,37 @@ set_option autoImplicit false
 variable {D : Type}
 structure Frame (D : Type) where
   fits : Nat → D → Prop
-  cut : Nat → D → D → Prop
   le : D → D → Prop
   mono : ∀ i j d, i ≤ j → fits i d → fits j d
   trans : ∀ a b c, le a b → le b c → le a c
-  cut_le : ∀ n a b c, le a b → cut n b c → cut n a c
 
 def Good (F : Frame D) (P : D → Prop) (n : Nat) :=
-  (∀ d e, F.fits n d → F.fits n e → F.le d e → P e → P d) ∧
-  ∀ m, m < n → ∀ d e, F.fits (m+1) d → F.fits m e → F.cut m d e → P e → P d
+  ∀ d e, F.fits n d → F.fits n e → F.le d e → P e → P d
 
 structure Base (F : Frame D) (T : D → Prop) (r : Nat) (U : Nat → D) : Prop where
   true_tree : ∀ n, r ≤ n → T (U n)
   size : ∀ n, r ≤ n → F.fits n (U n)
   universal : ∀ n, r ≤ n → ∀ d, F.fits n d → T d → F.le d (U n)
-  trunc : ∀ n, r ≤ n → F.cut n (U (n+1)) (U n)
-  /-- Lemma 4.12, pointwise form of the truth-set equality. -/
-  lift_eq : ∀ n, r ≤ n → ∀ d, F.fits (n+1) d →
-    (T d ↔ ∃ e, F.fits n e ∧ T e ∧ F.cut n d e)
+  decreasing : ∀ n, r ≤ n → F.le (U (n+1)) (U n)
 
 variable {F : Frame D} {T : D → Prop} {r : Nat} {U : Nat → D}
+
+/-- Every larger finite window has the same generator up to comparison. -/
+theorem Base.greatest (b : Base F T r U) (n) (rn : r ≤ n) (d) (hd : F.fits n d)
+    (td : T d) : F.le d (U r) := by
+  have cmp : F.le (U n) (U r) := by
+    clear hd
+    induction rn with
+    | refl => exact b.universal _ (Nat.le_refl _) _ (b.size _ (Nat.le_refl _)) (b.true_tree _ (Nat.le_refl _))
+    | @step n le ih => exact F.trans _ _ _ (b.decreasing n le) ih
+  exact F.trans _ _ _ (b.universal n rn d hd td) cmp
 
 theorem finite_test (b : Base F T r U) (P : D → Prop) (n : Nat)
     (valid : Good F P n) (rn : r ≤ n) :
     (∀ d, F.fits n d → T d → P d) ↔ P (U r) := by
-  constructor
-  · exact fun f => f _ (F.mono _ _ _ rn (b.size r (by omega))) (b.true_tree r (by omega))
-  · intro hp
-    have step (m : Nat) (lo : r ≤ m) (hi : m ≤ n) : ∀ d, F.fits m d → T d → P d := by
-      induction m with
-      | zero =>
-        have h : r = 0 := by omega
-        subst r
-        intro d hd td
-        exact valid.1 _ _ (F.mono _ _ _ hi hd) (F.mono _ _ _ hi (b.size _ lo)) (b.universal 0 lo d hd td) hp
-      | succ m ih =>
-        intro d hd td
-        by_cases e : r = m+1
-        · subst r
-          exact valid.1 _ _ (F.mono _ _ _ hi hd) (F.mono _ _ _ hi (b.size _ lo)) (b.universal _ lo _ hd td) hp
-        have rm : r ≤ m := by omega
-        obtain ⟨e,he,te,cut⟩ := (b.lift_eq m rm d hd).mp td
-        exact valid.2 m (by omega) _ _ hd he cut (ih rm (by omega) e he te)
-    exact step n rn (by omega)
+  have size := F.mono r n _ rn (b.size r (Nat.le_refl _))
+  exact ⟨fun f => f _ size (b.true_tree _ (Nat.le_refl _)),
+    fun h d hd td => valid _ _ hd size (b.greatest n rn d hd td) h⟩
 
 theorem point_test (b : Base F T r U) (Y : D → Prop) (ad : ∀ n, Good F Y n) :
     (∀ m d, F.fits m d → T d → Y d) ↔ Y (U r) := by
@@ -137,7 +125,7 @@ theorem covers_reverse (le : ∀ i ∈ J, (A.V i).le p x y) : A.Covers J p y p x
   fun i hi _ _ _ t => (A.V i).reanchor (le i hi) t
 end
 
-/-- Lemma 4.13 for a set of grades. -/
+/-- One canonical tree at each grade tests full inclusion. -/
 theorem covers_iff {J : Grades} {p m : Nat} {u x : X}
     (ok : A.within J) (hp : 1 ≤ p) (hm : 1 ≤ m) :
     A.Covers J p u m x ↔ A.TreeCovers J p u m x := by
@@ -156,7 +144,7 @@ theorem covers_down {J : Grades} {p m q : Nat} {u x : X}
   intro i hi a t fit real
   exact A.down i q m x t (ok i hi).1 (ok i hi).2 hq qm real
 
-/-- Lemma 8.1. Thresholds are chosen in reverse order. Every old coordinate
+/-- Thresholds are chosen in reverse order. Every old coordinate
 is retained by inclusion, also when the set of new grades is empty. -/
 theorem addAt {rate : Rate} (one : A.OneAt rate) (p k : Nat) (I J : Grades) (n : Params)
     (hp : 1 ≤ p) (hk : 1 ≤ k) (ok : A.within J) (uniq : J.Nodup)

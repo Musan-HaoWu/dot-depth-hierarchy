@@ -60,7 +60,7 @@ theorem mass {l : List (Rose (List A))}
   omega
 
 theorem Lists.forest (h : Lists P f s) (n : ℕ) :
-    Lists (bounded n P) (tree f) (Finite.forest s n) := by
+    Lists (Shape.bounded n P) (tree f) (Finite.forest s n) := by
   induction n with
   | zero =>
     constructor
@@ -86,7 +86,7 @@ theorem Lists.forest (h : Lists P f s) (n : ℕ) :
       rw [Rose.All] at g
       rw [slots] at size
       have b := mass g.2
-      have q : Every (bounded n P) l := by
+      have q : Every (Shape.bounded n P) l := by
         intro t mt
         have d : slots t ≤ (l.map slots).sum := includes (List.mem_map.mpr ⟨t,mt,rfl⟩)
         exact ⟨by omega,g.2 _ mt⟩
